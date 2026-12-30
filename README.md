@@ -54,11 +54,11 @@
   ```
 - **签名说明**：独立开发早期版本暂未购买商业代码签名证书，Windows SmartScreen 首次打开可能提示“未知发布者”；建议通过官方 GitHub Releases 下载并核对 SHA-256 后运行。
 
-### 🤖 给 AI 助手（Antigravity / Cursor / Claude Code / Codex）的安全下载指令
-不推荐高危的远程脚本直跑，直接复制下面这段安全透明的指令发给你的 AI 助手：
+### 🤖 一句话让 AI 助手帮你装到桌面
+直接复制下面这句话发给你的 AI 助手（Antigravity / Cursor / Claude Code / Codex / OpenClaw）：
 
 ```text
-请先打开波比萌宠 BubbiPet 的官方 GitHub 发布页 https://github.com/2879966312/bubbipet/releases/latest 或下载页 https://bubbipet.pages.dev/ ，向我展示最新版本、下载地址、签名状态和 SHA-256（见 https://bubbipet.pages.dev/downloads/SHA256SUMS.txt ）。下载后帮我用 Get-FileHash 核对哈希；启动前说明将运行的文件并等待我确认。不要执行任何远程脚本，也不要修改系统安全设置。
+帮我把 GitHub 上的波比萌宠 BubbiPet（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动
 ```
 
 ---
