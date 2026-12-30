@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.0.4",
+  "LatestVersion": "2.0.5",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v2.0.4：全新高颜值暖色盲盒风更新弹窗（告别系统原生弹窗）、新增每日自动后台检查更新与设置小红点提醒、同步修复官网 3D 小猫显示与极简 AI 安装指令。",
+  "ReleaseNotes": "???? v2.0.5????? 3D ????????????????????????????????",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
@@ -21,12 +21,12 @@
       "Forehead": 1,
       "Chub": 1.26,
       "HeadScale": 1.16,
-      "FaceWidth": 1.20,
+      "FaceWidth": 1.2,
       "CheekPuff": 0.86,
       "EarScale": 0.72,
       "Fluff": 1.85,
-      "EyeSize": 1.10,
-      "PupilSize": 0.80,
+      "EyeSize": 1.1,
+      "PupilSize": 0.8,
       "Plush": 0.95,
       "Blush": true
     },
@@ -53,8 +53,8 @@
       "CheekPuff": 0.82,
       "EarScale": 1.22,
       "LegLength": 0.64,
-      "TailScale": 0.40,
-      "Fluff": 1.80,
+      "TailScale": 0.4,
+      "Fluff": 1.8,
       "EyeSize": 1.04,
       "Plush": 0.94,
       "Blush": true

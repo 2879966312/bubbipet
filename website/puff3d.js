@@ -751,14 +751,14 @@
         pose.hip = mix3(lp.hip, pose.hip, kBody);
         pose.fl = mix3(lp.fl, pose.fl, kBody);
         pose.fr = mix3(lp.fr, pose.fr, kBody);
-        pose.bl = mix3(lp.bl, pose.bl, kBody);
-        pose.br = mix3(lp.br, pose.br, kBody);
+        pose.hl = mix3(lp.hl, pose.hl, kBody);
+        pose.hr = mix3(lp.hr, pose.hr, kBody);
       }
       if (!instant) {
         this._lastPose = {
           headYaw: pose.headYaw, headPitch: pose.headPitch, headRoll: pose.headRoll,
           head: [...pose.head], chest: [...pose.chest], hip: [...pose.hip],
-          fl: [...pose.fl], fr: [...pose.fr], bl: [...pose.bl], br: [...pose.br]
+          fl: [...pose.fl], fr: [...pose.fr], hl: [...pose.hl], hr: [...pose.hr]
         };
         this._lastTime = time;
       }
