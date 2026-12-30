@@ -585,9 +585,8 @@
     const e = s.ears || 1.0, back = pose.earBack;
     for (const side of [1, -1]) {
       if (animal === 2) {
-        const flop = 0.12 + back * 0.7;
-        const mid = H(-3 - 18 * flop, side * 9.5, 12 + 22 * e);
-        const tip = H(-4 - 46 * flop, side * (11.5 + 6 * flop), 10 + 46 * e * (1 - flop * 0.5));
+        const mid = H(-2 - 2 * back, side * 19, 8);
+        const tip = H(-1 - 3 * back, side * 21, -8 * e);
         addPrim(H(-1, side * 7, 11), 6.4, mid, 7.8, 8, 5.5, F, 0, 0.5, side);
         addPrim(mid, 7.8, tip, 4.6, 8, 3.5, F, 0.5, 1, side);
       } else if (animal === 3) {
@@ -606,11 +605,11 @@
         addPrim(H(-1.5, side * (12.5 + fw), 5.6), 8.0, mid, 6.0, 8, 6, F, 0, 0.5, side);
         addPrim(mid, 6.0, tip, 3.8, 8, 5, F, 0.5, 1, side);
       } else {
-        const tall = (24 - 6 * back) * e;
+        const tall = (16 - 4 * back) * e;
         const mid = H(-2.5 - 4 * back, side * (11 + 2 * back), 9 + tall * 0.5);
         const tip = H(-4 - 11 * back, side * (13 + 6 * back), 9 + tall);
         addPrim(H(-2, side * 9, 7), 10.5, mid, 6.9, 8, 6, F, 0, 0.5, side);
-        addPrim(mid, 6.9, tip, 1.8, 8, 5, F, 0.5, 1, side);
+        addPrim(mid, 6.9, tip, 4.8, 8, 5, F, 0.5, 1, side);
       }
     }
 
