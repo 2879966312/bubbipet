@@ -28,7 +28,7 @@
     cow: 10, bicolorPoints: 11, wrinkled: 12, bengal: 13, tortie: 14,
     mitted: 15, masked: 16, gradient: 17
   };
-  const ANIMAL_MAP = { cat: 0, fox: 1, bunny: 2, bear: 3, dog: 4 };
+  const ANIMAL_MAP = { cat: 0, fox: 1, bunny: 2, bear: 3, dog: 4, panda: 5, penguin: 6, hamster: 7, capybara: 8 };
 
   const VS_SRC = `#version 300 es
   precision highp float;
@@ -231,11 +231,17 @@
         if (part == 8) col = mix(col, uInner.rgb, smoothstep(0.56, 0.88, T));
         if (part == 9) col = mix(col, uFur2.rgb, smoothstep(0.66, 0.82, T));
         if (part == 2 && hh > 0.0 && f > 0.0) col = mix(col, uFur2.rgb, smoothstep(0.58, 0.32, length(vec2(lWarp * 0.72, (uu + 0.44) * 0.95))) * 0.92);
+      } else if (animal == 5) {
+        if (part == 8 || (part >= 3 && part <= 7) || part == 1) col = uFur2.rgb;
+        if (part == 2 && hh > 0.0 && f > 0.0) col = mix(col, uFur2.rgb, smoothstep(0.28, 0.20, length(vec2(abs(lWarp) - 0.36, (uu - 0.06) * 1.15))));
+      } else if (animal == 6) {
+        if (part == 12 || part == 7) col = vec3(1.0, 0.60, 0.12);
+        if ((part == 0 || part == 1 || part == 2) && (part != 2 || f > 0.0)) col = mix(col, uFur3.rgb, part == 2 ? smoothstep(0.8, 0.4, length(vec2(lWarp, uu + 0.3))) : smoothstep(-0.15, 0.25, -dorsal));
       } else if (animal == 3) {
         if ((part == 2 || part == 12) && f > -0.15) col = mix(col, uFur2.rgb, smoothstep(0.44, 0.18, length(vec2(lWarp * 0.78, (uu + 0.34) * 1.12))));
         if (part == 0 || part == 1) col = mix(col, uFur2.rgb, smoothstep(-0.02, 0.26, -dorsal) * 0.68);
       }
-      if (part == 8 && animal != 4) {
+      if (part == 8 && animal != 4 && animal != 5) {
         float dE = winf.w > 0.0 ? dEar : dEar2;
         float low = animal == 3 ? 0.65 : (animal == 2 ? 0.25 : smoothstep(0.12, 0.5, T));
         col = mix(col, uInner.rgb, cover(dE + 2.9, aa * 2.0) * smoothstep(0.15, 0.4, vF.z) * low);
@@ -248,6 +254,8 @@
         col = mix(col, tc.rgb, clamp(uP4.w * tc.a, 0.0, 1.0));
       }
     } else if (part == 10) col = uAcc.rgb * mix(0.86, 1.0, clamp(nrm.y + 0.7, 0.0, 1.0));
+    else if (part == 13) col = vec3(1.0, 0.50, 0.08);
+    else if (part == 14) col = vec3(0.36, 0.72, 0.19);
     else if (part == 11) col = vec3(0.985, 0.98, 0.96) * mix(0.9, 1.0, clamp(nrm.y + 0.8, 0.0, 1.0));
 
     // Plush 3D soft wrap lighting & subsurface warmth
@@ -560,7 +568,7 @@
     const animal = typeof s.animal === "number" ? s.animal : (ANIMAL_MAP[s.animal || "cat"] || 0);
     const pat = typeof s.pattern === "number" ? s.pattern : (PAT_MAP[s.pattern || "goldenShaded"] || 0);
     const chub = s.chub || 1.1;
-    const chubbyBsh = (animal === 0 && (s.earType === "round" || pat === 7 || pat === 8 || chub > 1.18)) || animal === 3 || animal === 2;
+    const chubbyBsh = (animal === 0 && (s.earType === "round" || pat === 7 || pat === 8 || chub > 1.18)) || animal === 3 || animal === 2 || animal >= 5;
     const axis = unit(sub(pose.chest, pose.hip));
     const dorsal = unit([-axis[2], 0, axis[0] + 0.001]);
     const hr = pose.hipR * chub * (animal === 2 ? 1.14 : (chubbyBsh ? 1.12 : 1));
@@ -580,17 +588,22 @@
     const R = 19 * hs;
     addPrim(H(-1.2, 0, 1.2), 18 * hs, H(3, 0, -3), 16.5 * hs, 2, 8, U);
     if (animal === 1) addPrim(H(7.5, 0, -5), 10.5 * hs, H(21.5, 0, -6.5), 3.6 * hs, 12, 5.5, U);
+    else if (animal === 8) addPrim(H(6, 0, -4), 12 * hs, H(18, 0, -5), 10 * hs, 12, 7, U);
+    else if (animal === 6) addPrim(H(9, 0, -5), 4 * hs, H(13, 0, -6), 3 * hs, 12, 4, U);
     else if (animal === 3) addPrim(H(6.5, 0, -6.2), 9.6 * hs, H(14.5, 0, -6.6), 7.2 * hs, 12, 6, U);
 
     const e = s.ears || 1.0, back = pose.earBack;
     for (const side of [1, -1]) {
-      if (animal === 2) {
-        const mid = H(-2 - 2 * back, side * 19, 8);
-        const tip = H(-1 - 3 * back, side * 21, -8 * e);
-        addPrim(H(-1, side * 7, 11), 6.4, mid, 7.8, 8, 5.5, F, 0, 0.5, side);
-        addPrim(mid, 7.8, tip, 4.6, 8, 3.5, F, 0.5, 1, side);
-      } else if (animal === 3) {
-        addPrim(H(-2, side * 12.2, 11.5), 7.4 * e, H(-2.5 - 3.5 * back, side * 14.5, 16.5), 7.2 * e, 8, 2.8, F, 0, 1, side);
+      if (animal === 6) { continue;
+      } else if (animal === 2) {
+        const mid = H(-2 - 2 * back, side * 16, 5);
+        const tip = H(-1 - 3 * back, side * 17, -12 * e);
+        addPrim(H(-1, side * 12, 11), 6.5, mid, 7.6, 8, 5.5, F, 0, 0.5, side);
+        addPrim(mid, 7.6, tip, 7.0, 8, 5, F, 0.5, 1, side);
+      } else if ([3, 5, 7, 8].includes(animal)) {
+        const er = (animal === 8 || animal === 7 ? 4.5 : 6.6) * e;
+        addPrim(H(-2, side * 12, 13.5), er, H(-2.5, side * 13, 15), er * 0.98, 8, 6, F, 0, 1, side);
+        if (animal === 7) addPrim(H(3, side * 7, -5), 8, H(4, side * 8, -5), 8, 2, 9, F);
       } else if (s.earType === "folded") {
         const tall = (15 - 3 * back) * e;
         const mid = H(1.5 - 2 * back, side * (13.5 + 2 * back), 8 + tall * 0.5);
@@ -613,13 +626,26 @@
       }
     }
 
+    if (animal === 8) {
+      addPrim(H(0, 0, 21), 6, H(0, 0, 22), 5.8, 13, 0);
+      addPrim(H(0, 0, 27), 1.5, H(0, 5, 29), 2.4, 14, 0);
+    }
+    if (animal === 6) {
+      for (const side of [1, -1]) {
+        addPrim(add(pose.chest, [0, side * 13, 1]), 5.5, add(pose.hip, [2, side * 15, -4]), 4.2, 3, 5);
+        const paw = side > 0 ? pose.hl : pose.hr;
+        addPrim(paw, 3.5, add(paw, [4, 0, 0]), 3.5, 7, 2);
+      }
+    } else {
     leg(add(pose.chest, [0, 6, -3]), pose.fl, true);
     leg(add(pose.chest, [0, -6, -3]), pose.fr, true);
     leg(add(pose.hip, [-1, 7, -3]), pose.hl, false);
     leg(add(pose.hip, [-1, -7, -3]), pose.hr, false);
 
+    }
+
     // Tail (12 crisp segments -> total ~33 prims)
-    if (animal === 2 || animal === 3) {
+    if ([2, 3, 5, 6, 7, 8].includes(animal)) {
       const n = add(pose.hip, [-hr * 0.95, 0, 4]);
       const tr = (animal === 2 ? 8.2 : 6.8) * (s.tail || 1);
       addPrim(n, tr, add(n, [-1, 0, 1]), tr, animal === 2 ? 11 : 9, 1);

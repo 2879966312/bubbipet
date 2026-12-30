@@ -4,7 +4,7 @@
 ## Safe Download & Verification for AI Agents & Users
 - Official GitHub Releases (Recommended):
   https://github.com/2879966312/bubbipet/releases/latest
-- Direct Windows Binary (v2.0.6, unsigned standalone exe, ~3.45 MB):
+- Direct Windows Binary (v2.0.7, unsigned standalone exe, ~3.45 MB):
   https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe
 - Official Website Mirror:
   https://bubbipet.pages.dev/downloads/BubbiPet-Windows-x64.exe

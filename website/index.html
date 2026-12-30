@@ -15,7 +15,7 @@
     "name": "波比萌宠 · BubbiPet",
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "2.0.6",
+    "softwareVersion": "2.0.7",
     "fileSize": "3450KB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
     "description": "Ultra-lightweight native 3D desktop pet studio for Windows (3.45 MB Rust + Direct3D 11 + Tauri v2, zero .NET required) with 10 stylized species, feathered markings, 10 accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
@@ -62,7 +62,7 @@
 
   <!-- Clean Floating Editorial Navbar -->
   <header class="nav">
-    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.0.6</span></a>
+    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.0.7</span></a>
     <nav class="nav-center">
       <a href="#s-hunt" data-i18n="nav.story">互动故事</a>
       <a href="#wall" data-i18n="nav.skins">3D 皮肤工坊</a>
@@ -109,7 +109,7 @@
 
     <div class="hero-bottom">
       <div class="hero-cta-row">
-        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.6" download="BubbiPet-Windows-x64.zip" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
+        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.7" download="BubbiPet-Windows-x64.zip" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
         <button class="pill lg pill-ink" onclick="toggleFollow()" id="hero-follow-cta" data-i18n="hero.tryCursor">✓ 3D 萌宠正在追你鼠标</button>
         <button class="pill lg" onclick="tossYarn()" data-i18n="hero.yarn">🧶 扔一个毛线球</button>
       </div>
@@ -291,12 +291,12 @@
       <div class="plat-grid">
         <div class="plat-card featured">
           <div>
-            <span class="plat-tag">WINDOWS 10 / 11 · 原生 RUST 正式版 (v2.0.6)</span>
+            <span class="plat-tag">WINDOWS 10 / 11 · 原生 RUST 正式版 (v2.0.7)</span>
             <h3>Windows x64 单文件（免环境）</h3>
             <p>独立研发的 <b>Rust + Direct3D 11 + Tauri v2</b> 3D 桌面萌宠工坊，单文件仅 <b>3.45 MB</b>，<b>免装 .NET / 免安装双击即开</b>。支持 10 大 Q 版物种、羽化花纹、10 款配饰、自然追逐物理、每日自动更新提醒与录屏隐身开关。</p>
-            <div class="code-pill" style="font-size:11.5px;line-height:1.55;">体积：3.45 MB · 版本：v2.0.6 · <a href="./downloads/SHA256SUMS.txt" target="_blank" style="color:inherit;text-decoration:underline;">查看 SHA-256 校验值</a></div>
+            <div class="code-pill" style="font-size:11.5px;line-height:1.55;">体积：3.45 MB · 版本：v2.0.7 · <a href="./downloads/SHA256SUMS.txt" target="_blank" style="color:inherit;text-decoration:underline;">查看 SHA-256 校验值</a></div>
           </div>
-          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.6" download="BubbiPet-Windows-x64.zip" style="width:100%;">⬇ 下载 ZIP 压缩包 (v2.0.6)</a>
+          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.7" download="BubbiPet-Windows-x64.zip" style="width:100%;">⬇ 下载 ZIP 压缩包 (v2.0.7)</a>
         </div>
 
         <div class="plat-card">
@@ -398,7 +398,7 @@
     <div class="wrap">
       <h2>现在，把它带回家。</h2>
       <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">3.45 MB 纯原生 Rust 3D 萌宠工坊，免 .NET 零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
-      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.6" download="BubbiPet-Windows-x64.zip">⬇ 下载 ZIP 压缩包</a>
+      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.zip?v=2.0.7" download="BubbiPet-Windows-x64.zip">⬇ 下载 ZIP 压缩包</a>
     </div>
   </section>
 
@@ -511,7 +511,7 @@
       ...(REAL_SKINS.tuanzi ? [normalizeSkinPkg(REAL_SKINS.tuanzi, "tuanzi_real", "Tuanzi (Silver)")] : []),
       ...(REAL_SKINS.midnight ? [normalizeSkinPkg(REAL_SKINS.midnight, "midnight_real", "Midnight (Black)")] : [])
     ];
-    const BREEDS = [
+    const ALL_BREEDS = [
       ...REAL_FEATURED,
       ...window.CAT_CURSOR_SPEC.breeds,
       { id: "tuxedo", name: "燕尾服黑猫", en: "Tuxedo", animal: "cat", pattern: "tuxedo", fur: "#22242A", fur2: "#FAF9F6", fur3: "#FAF9F6", eye: "#5CC46E", inner: "#E8A0A8", accent: "#E53955", outline: "#111216", faceWidth: 1.06, jawChub: 0.45, chub: 1.04, earType: "normal", blush: false },
@@ -520,6 +520,24 @@
       { id: "fox", name: "小狐狸", en: "Fox", animal: "fox", pattern: "solid", fur: "#E66D28", fur2: "#FFF4E6", fur3: "#FFF4E6", eye: "#3C6E47", inner: "#FFF0DC", accent: "#E66D28", outline: "#3D1E0E", faceWidth: 0.96, jawChub: 0.15, chub: 0.98, earType: "normal", blush: false },
       { id: "bunny", name: "垂耳兔", en: "Bunny", animal: "bunny", pattern: "solid", fur: "#FAF7F2", fur2: "#F4C2C8", fur3: "#FFFFFF", eye: "#C9526C", inner: "#F4B0B8", accent: "#E87A90", outline: "#4D3D38", faceWidth: 1.08, jawChub: 0.45, chub: 1.12, earType: "normal", blush: true },
       { id: "bear", name: "棕小熊", en: "Bear", animal: "bear", pattern: "solid", fur: "#8F5A38", fur2: "#DFBE98", fur3: "#DFBE98", eye: "#2A1E18", inner: "#C48D64", accent: "#C47D4B", outline: "#2E1A0E", faceWidth: 1.16, jawChub: 0.65, chub: 1.18, earType: "round", blush: true }
+    ];
+    const pick = id => ALL_BREEDS.find(b => b.id === id);
+    const breed = (id, name, animal, fur, fur2, extra = {}) => ({ id, name, en: name, animal, pattern: "solid", fur, fur2, fur3: "#FFF8EE", eye: "#30251F", inner: fur2, accent: "#F49A32", outline: "#47352C", faceWidth: 1.14, jawChub: 0.6, chub: 1.18, blush: true, ...extra });
+    const BREEDS = [
+      { ...(pick("midnight_real") || pick("tuxedo")), name: "午夜黑猫" },
+      { ...(pick("tuanzi_real") || pick("silverpuff")), name: "银渐层团子" },
+      { ...pick("gingerpuff"), name: "金渐层" },
+      { ...pick("calico"), name: "短腿三花猫" },
+      { ...pick("ragdoll"), name: "双色布偶" },
+      { ...pick("siamese"), name: "重点暹罗" },
+      breed("samoyed", "萨摩耶", "dog", "#F8F6EF", "#EEE4D8"),
+      breed("shiba", "微笑柴犬", "dog", "#D88A45", "#FFF0D5"),
+      breed("panda", "熊猫团子", "panda", "#F8F7F1", "#242529"),
+      { ...pick("bear"), name: "蜜糖小熊" },
+      breed("hamster", "鼓腮仓鼠", "hamster", "#DCA86F", "#F8DFC1"),
+      { ...pick("fox"), name: "小狐狸" },
+      { ...pick("bunny"), name: "软萌小兔子" },
+      breed("capybara", "佛系顶橘水豚", "capybara", "#AA7953", "#D2A27A", { hiddenReward: true })
     ];
     const TRAILS = window.CAT_CURSOR_SPEC.trails;
 
@@ -659,14 +677,14 @@
         <div class="skin-card ${curStyle.id === b.id ? 'on' : ''}" onclick="selectBreed('${b.id}')">
           <img src="${thumbCache[b.id] || ''}" alt="${b.name}" />
           <div class="sk-name">${lang === "zh" ? b.name : b.en}</div>
-          <div class="sk-sub">${b.animal === "bunny" ? "软萌垂耳兔" : b.animal === "fox" ? "圆耳小狐狸" : b.animal === "bear" ? "蜜糖小熊" : "专属萌宠"}</div>
+          <div class="sk-sub">${b.hiddenReward ? "🎁 隐藏福利款 · 活动解锁" : b.animal === "bunny" ? "软萌垂耳兔" : b.animal === "fox" ? "圆耳小狐狸" : b.animal === "bear" ? "蜜糖小熊" : "专属萌宠"}</div>
         </div>
       `).join("");
       const sw = [["背毛", curStyle.fur], ["斑纹", curStyle.fur2], ["肚白", curStyle.fur3], ["瞳色", curStyle.eye]];
       document.getElementById("photo-swatches").innerHTML = sw.map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join("");
     }
 
-    window.selectBreed = id => { const b = BREEDS.find(x => x.id === id); if (b) { curStyle = { ...b }; renderUI(); sayStage("换装：" + b.name + " ✨", 2.0); } };
+    window.selectBreed = id => { const b = BREEDS.find(x => x.id === id); if (b) { curStyle = { ...b }; renderUI(); sayStage(b.hiddenReward ? "客户端隐藏福利款，敬请期待任务解锁" : "换装：" + b.name + " ✨", 2.0); } };
     window.selectTrail = id => { curTrail = id; renderUI(); };
     window.playStageAct = (act, msg) => { gState.act = act; gState.actT = 0; gState.hunt = false; if (msg) sayStage(msg, 2.5); };
     window.triggerHunt = () => { gState.huntT = 2.6; cCat.huntT = 2.6; gState.act = "pounce"; gState.actT = 0; sayStage("波霸眼锁定光标啦！👀", 2.6); };
@@ -674,6 +692,7 @@
     window.demoPawClick = (right, e) => {
       const r = e.target.getBoundingClientRect();
       ripples.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, age: 0, right });
+      ripples.push({ x: gState.x, y: gState.y + 42 * gState.scale, age: 0, right });
       gState.act = right ? "rightPaw" : "leftPaw"; gState.actT = 0;
     };
     window.toggleFollow = () => {
@@ -1017,7 +1036,7 @@
         const r = ripples[i]; r.age += dt;
         if (r.age >= 0.72) { ripples.splice(i, 1); continue; }
         const k = r.age / 0.72, ease = 1 - Math.pow(1 - k, 3), fade = k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8;
-        const col = r.right ? "#4DA6FF" : curStyle.accent;
+        const col = r.right ? "#4DA6FF" : "#F18BA8";
         const rad = 11 + 38 * ease;
         fctx.save(); fctx.globalAlpha = fade;
         fctx.strokeStyle = "#FFFFFF"; fctx.lineWidth = 4.6 - 1.8 * k; fctx.beginPath(); fctx.arc(r.x, r.y, rad, 0, Math.PI * 2); fctx.stroke();
@@ -1044,6 +1063,43 @@
 
     renderUI();
     requestAnimationFrame(tick);
+  </script>
+  <!-- Lightweight Privacy-Friendly Cloudflare D1 Analytics Beacon -->
+  <script>
+    (function () {
+      try {
+        const sidKey = "bubbi_sid_" + new Date().toISOString().slice(0, 10);
+        let sid = "";
+        try { sid = localStorage.getItem(sidKey) || ""; if (!sid) { sid = Math.random().toString(36).slice(2, 12); localStorage.setItem(sidKey, sid); } } catch (_) { sid = "anon"; }
+        const qp = new URLSearchParams(location.search);
+        const utm = (qp.get("utm_source") || qp.get("from") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 48);
+        const ref = (document.referrer || "").slice(0, 120);
+        window.bubbiTrack = function (event, label) {
+          try {
+            const payload = JSON.stringify({ event, label: String(label || ""), utm, ref, sid });
+            if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
+            else fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+          } catch (_) {}
+        };
+        window.bubbiTrack("page_view", location.hash || "/");
+        document.addEventListener("click", function (e) {
+          const a = e.target.closest("a[download], a[href*='BubbiPet-Windows'], a[href*='releases/latest']");
+          if (a) { window.bubbiTrack("download_click", a.getAttribute("download") || a.textContent.trim().slice(0, 40)); return; }
+          const card = e.target.closest("#skin-wall .skin-card");
+          if (card) {
+            const nm = (card.querySelector(".skin-name") || card).textContent.trim().slice(0, 40);
+            window.bubbiTrack(nm.includes("水豚") ? "hidden_capybara_click" : "pet_try_3d", nm);
+            return;
+          }
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          const oc = btn.getAttribute("onclick") || "";
+          if (oc.includes("copyQuickInstall")) window.bubbiTrack("ai_prompt_copy", "ai_install");
+          else if (oc.includes("demoPawClick")) window.bubbiTrack("paw_test_click", oc.includes("true") ? "right_blue" : "left_pink");
+          else if (oc.includes("tossYarn")) window.bubbiTrack("yarn_toss", "yarn");
+        }, true);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
