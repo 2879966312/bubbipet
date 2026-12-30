@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.0.0",
+  "LatestVersion": "2.0.1",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v2.0.0 纯原生 Rust + Direct3D 11 + Tauri v2 正式版：仅 3.3 MB，彻底告别 .NET 依赖，双击即开，100% 保留全部 10 大物种、水彩花纹、10 款配饰、10 位离线短码与录屏隐身！",
+  "ReleaseNotes": "波比萌宠 v2.0.1 纯原生 Rust 修复版（3.45 MB，零 .NET 依赖）：修复右侧捏宠面板卡片滚动裁切问题、修复高 DPI 下桌宠与鼠标光标距离偏移、优化滑条并发响应与暗夜模式按钮对比度。",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
