@@ -1,18 +1,18 @@
 <div align="center">
 
-<a href="https://2879966312.github.io/bubbipet/">
+<a href="https://bubbipet.pages.dev/">
   <img src="./website/assets/logo_blackcat.png" width="88" height="88" alt="波比萌宠 BubbiPet" />
 </a>
 
 <h1>波比萌宠 · BubbiPet</h1>
 
 <p>
-  <b>仅 1.1 MB 的纯原生 3D 桌面萌宠工坊。</b><br/>
-  不套 Electron · 预编译 Direct3D 11 / Metal 秒启 · 10 大物种 · 录屏截图一键隐身
+  <b>仅 3.45 MB 的纯原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
+  零 .NET 依赖 · 双击即开 · 10 大原创物种 · 录屏截图一键隐身 · 支持 AI 大模型一句话安装
 </p>
 
 <p>
-  <a href="https://2879966312.github.io/bubbipet/">
+  <a href="https://bubbipet.pages.dev/">
     <img src="https://img.shields.io/badge/🎮_3_秒免下载在线试玩-WebGL2_追光标官网-E86A42?style=for-the-badge" alt="Live Demo" />
   </a>
   <a href="https://github.com/2879966312/bubbipet/releases/latest">
@@ -25,17 +25,15 @@
 
 <p>
   <b>
-    <a href="https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe">⬇ 下载 Windows 单文件版 (1.1 MB)</a>
+    <a href="https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe">⬇ 下载 Windows 纯原生 Rust 单文件版 (3.45 MB · 免环境)</a>
     &nbsp;&nbsp;•&nbsp;&nbsp;
-    <a href="https://github.com/2879966312/bubbipet/releases/latest">🍎 获取 macOS 原生版</a>
-    &nbsp;&nbsp;•&nbsp;&nbsp;
-    <a href="https://2879966312.github.io/bubbipet/">🌐 打开网页版 3D 追光标试玩</a>
+    <a href="https://bubbipet.pages.dev/">🌐 打开网页版 3D 追光标试玩</a>
   </b>
 </p>
 
 <br/>
 
-<a href="https://2879966312.github.io/bubbipet/">
+<a href="https://bubbipet.pages.dev/">
   <img src="./assets/demo_hero.gif" width="640" alt="波比萌宠 3D 实时动态演示" />
 </a>
 
@@ -43,6 +41,26 @@
 <sub>👆 真实客户端 GPU 渲染直出 · 点击动图立即进入浏览器 3D 追光标互动体验</sub>
 
 </div>
+
+<br/>
+
+## ⚡ 3 秒极速安装（支持 AI 大模型 / 命令行一键安装）
+
+### 🤖 给 AI 大模型（Antigravity / Cursor / Claude Code / Codex / OpenClaw）的一句话指令
+直接复制下面这句话发给你的 AI 助手，它会自动完成下载、创建桌面快捷方式并启动：
+
+```text
+请帮我安装并启动波比萌宠 BubbiPet（来自 https://github.com/2879966312/bubbipet ）：在 Windows PowerShell 中执行 irm https://bubbipet.pages.dev/install.ps1 | iex 即可自动下载纯原生 Rust 单文件版并启动。
+```
+
+### 💻 Windows PowerShell 一行安装命令
+```powershell
+irm https://bubbipet.pages.dev/install.ps1 | iex
+```
+
+> 也可以直接点击上方链接下载 `BubbiPet-Windows-x64.exe`（仅 **3.45 MB**，纯原生 Rust + Direct3D 11，**无需安装 .NET 或任何运行库**，双击即用）。
+
+---
 
 <br/>
 
@@ -79,11 +97,11 @@
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>⚡ 为什么只有 1.1 MB？</h3>
+      <h3>⚡ 为什么选择纯原生 Rust + Direct3D 11？</h3>
       <table>
-        <tr><th>对比项</th><th>波比萌宠</th><th>Electron 桌宠</th></tr>
-        <tr><td>安装包体积</td><td><b>~1.1 MB</b></td><td>120–180 MB</td></tr>
-        <tr><td>启动速度</td><td><b>预编译 DXBC 秒启</b></td><td>3–6 秒</td></tr>
+        <tr><th>对比项</th><th>波比萌宠 (Rust)</th><th>Electron 桌宠</th></tr>
+        <tr><td>单文件体积</td><td><b>3.45 MB（零 .NET）</b></td><td>120–180 MB</td></tr>
+        <tr><td>启动与跟手</td><td><b>预编译 DXBC 秒启</b></td><td>3–6 秒</td></tr>
         <tr><td>闲置降帧</td><td><b>60→30→18→9Hz</b></td><td>常驻高耗电</td></tr>
         <tr><td>联网隐私</td><td><b>100% 纯本地运行</b></td><td>依赖内嵌浏览器</td></tr>
       </table>

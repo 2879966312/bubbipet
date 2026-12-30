@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>波比萌宠 · BubbiPet — 3.3 MB 纯原生 Rust 3D 桌面萌宠工坊（Windows / macOS）</title>
-  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 3.3 MB 的纯原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（免 .NET / 免安装双击即开），支持 10 大原创物种、羽化花纹与 10 款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标、点击肉垫波纹与番茄钟护眼陪伴。" />
+  <title>波比萌宠 · BubbiPet — 3.45 MB 纯原生 Rust 3D 桌面萌宠工坊（免 .NET 双击即用）</title>
+  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 3.45 MB 的纯原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（免 .NET / 免安装双击即开），支持 10 大原创物种、羽化花纹与 10 款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标、点击肉垫波纹与番茄钟护眼陪伴。" />
   <meta name="theme-color" content="#FAD266" />
   <link rel="icon" type="image/png" href="./assets/logo_blackcat.png" />
   <link rel="stylesheet" href="./site.css" />
@@ -15,10 +15,10 @@
     "name": "波比萌宠 · BubbiPet",
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "1.0.0",
-    "fileSize": "1150KB",
+    "softwareVersion": "2.0.2",
+    "fileSize": "3450KB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-    "description": "Ultra-lightweight pure-native 3D desktop pet studio for Windows (1.1 MB Win32 + Direct3D 11) with 10 original species, feathered markings, 10 designer accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
+    "description": "Ultra-lightweight pure-native 3D desktop pet studio for Windows (3.45 MB Rust + Direct3D 11 + Tauri v2, zero .NET required) with 10 original species, feathered markings, 10 designer accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
   }
   </script>
 </head>
@@ -62,7 +62,7 @@
 
   <!-- Clean Floating Editorial Navbar -->
   <header class="nav">
-    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v1.0</span></a>
+    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.0.2</span></a>
     <nav class="nav-center">
       <a href="#s-hunt" data-i18n="nav.story">互动故事</a>
       <a href="#wall" data-i18n="nav.skins">3D 皮肤工坊</a>
@@ -101,7 +101,7 @@
   <section class="scene hero" id="top" data-gx="50" data-gy="52" data-scale="1.04" data-act="idle">
     <div class="hero-top">
       <div class="hero-kicker" data-i18n="hero.kicker">✨ 纯原生 3D WebGL2 实时渲染 · 10 大原创物种 · 羽化花纹 &amp; 10 款精致配饰 · 10 位短码扫码领养</div>
-      <h1 class="hero-h" data-i18n-html="hero.h1">一只 3.3 MB 纯原生 Rust 3D 萌宠，<br/>免环境双击即开，追着光标满屏跑。</h1>
+      <h1 class="hero-h" data-i18n-html="hero.h1">一只 3.45 MB 纯原生 Rust 3D 萌宠，<br/>免环境双击即开，追着光标满屏跑。</h1>
     </div>
 
     <!-- Open space where the live gliding 3D Cat stands dead-center! -->
@@ -239,7 +239,7 @@
   <!-- SECTION 8: Modular Lightweight Skills Bento (KuroCat .plugins style) -->
   <section class="plugins-sec" id="plugins">
     <div class="wrap">
-      <h2 class="sec-h" data-i18n="plug.h">纯原生 Rust 仅 3.3 MB，免装任何运行库。</h2>
+      <h2 class="sec-h" data-i18n="plug.h">纯原生 Rust 仅 3.45 MB，免装任何运行库。</h2>
       <p class="sec-p" style="color:var(--ink-2);" data-i18n="plug.p">所有桌面生产力技能与趣味模式全部内置独立开关，不开启时零打扰、零额外内存开销。</p>
       <div class="bento">
         <div class="bento-card">
@@ -291,69 +291,76 @@
       <div class="plat-grid">
         <div class="plat-card featured">
           <div>
-            <span class="plat-tag">WINDOWS 10 / 11 · 纯原生旗舰版</span>
-            <h3>Windows x64 单文件</h3>
-            <p>100% 原创自研 Win32 + Direct3D 11 预编译着色器（.NET 8 现代 3 栏盲盒工作台），单文件仅 <b>1.10 MB</b>，双击免安装秒启。完整包含 10 大原创物种、羽化花纹、10 款精致配饰、10 位短码二维码分享卡、录屏截图隐身开关与 <code>.puffcat</code> / <code>.catcursor</code> 拖放换肤。</p>
-            <div class="code-pill">单文件体积：~1.10 MB · 内置预编译 DXBC 秒启 · 100% 纯离线</div>
+            <span class="plat-tag">WINDOWS 10 / 11 · 纯原生 RUST 旗舰版 (v2.0.2)</span>
+            <h3>Windows x64 单文件（零依赖）</h3>
+            <p>100% 原创自研 <b>Rust + 原生 Direct3D 11 + Tauri v2</b> 现代 3 栏盲盒工作台，单文件仅 <b>3.45 MB</b>，<b>免装 .NET / 免安装双击即开</b>。完整包含 10 大原创物种、羽化花纹、10 款精致配饰、自然追逐物理、10 位短码二维码分享卡、录屏截图隐身开关与云端新宠自动同步。</p>
+            <div class="code-pill">单文件体积：3.45 MB · 0 .NET 依赖 · 预编译 DXBC 秒启</div>
           </div>
-          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 BubbiPet-Windows-x64.exe</a>
+          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 BubbiPet-Windows-x64.exe (v2.0.2)</a>
         </div>
 
         <div class="plat-card">
           <div>
-            <span class="plat-tag">MACOS 13+ · 原生 SWIFT + METAL</span>
-            <h3>macOS 苹果原生版</h3>
-            <p>100% 原创自研原生 Swift + Metal 桌宠客户端（Apple Silicon），支持透明无边框穿透跟随、7 款热门水彩物种切换与原生 <code>NSWindow.sharingType</code> 录屏/截图隐身开关。</p>
-            <div class="code-pill">100% 原创 Swift + Metal 源码 · 终端运行 ./build.sh 5 秒生成 .app</div>
+            <span class="plat-tag">AI AGENT / 终端 · 一句话极速安装</span>
+            <h3>🤖 大模型 / 命令行一键安装</h3>
+            <p>习惯用 <b>Antigravity / Cursor / Claude Code / Codex / OpenClaw</b> 或 PowerShell 装软件？直接复制下面任一指令，3 秒自动从官网/GitHub 拉取最新版并创建桌面快捷方式启动：</p>
+            <div class="code-pill" style="font-size:11.5px;line-height:1.5;word-break:break-all;">PowerShell：irm https://bubbipet.pages.dev/install.ps1 | iex</div>
+            <div class="code-pill" style="font-size:11.5px;line-height:1.5;margin-top:6px;">大模型指令：帮我运行 irm https://bubbipet.pages.dev/install.ps1 | iex 安装并启动波比萌宠 BubbiPet</div>
           </div>
-          <a class="pill lg pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="width:100%;">🍎 获取 macOS 原生版 (v1.0.0)</a>
+          <div style="display:flex;gap:8px;width:100%;">
+            <button class="pill sm pill-ink" style="flex:1;" onclick="copyQuickInstall('ai', this)">🤖 复制给大模型</button>
+            <button class="pill sm pill-soft" style="flex:1;" onclick="copyQuickInstall('ps', this)">⚡ 复制命令</button>
+          </div>
         </div>
 
         <div class="plat-card">
           <div>
-            <span class="plat-tag">BROWSER · 跨平台皮肤工坊</span>
-            <h3>Web 3D 捏猫工坊</h3>
-            <p>Windows / Mac / Linux 打开浏览器就能实时 3D 试玩、上传自家猫照提取配色，一键导出便携 <code>.catcursor</code> 皮肤文件分享给朋友，拖入桌面端秒换装。</p>
-            <div class="code-pill">单文件规范：shared/rig-spec.json<br/>AI 检索支持：llms.txt &amp; llms-full.txt</div>
+            <span class="plat-tag">GITHUB &amp; WEB · 跨平台皮肤工坊</span>
+            <h3>GitHub 发布页 &amp; 网页工坊</h3>
+            <p>也可以前往 GitHub Releases 获取历史校验包，或直接在浏览器里实时 3D 捏猫、上传自家猫照提取配色，一键导出便携 <code>.catcursor</code> 皮肤包拖入桌面端秒换装。</p>
+            <div class="code-pill">GitHub：github.com/2879966312/bubbipet<br/>AI 检索规范：https://bubbipet.pages.dev/llms.txt</div>
           </div>
-          <a class="pill lg pill-soft" href="#wall" style="width:100%;">🎨 立即去工坊制作皮肤</a>
+          <div style="display:flex;gap:8px;width:100%;">
+            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">📦 GitHub 下载</a>
+            <a class="pill sm pill-soft" href="#wall" style="flex:1;">🎨 网页捏猫</a>
+          </div>
         </div>
       </div>
 
       <div class="bench-wrap">
-        <h3 style="margin:0 0 12px;font-size:19px;font-weight:900;">硬核实测：纯原生 vs Tauri v2 vs Electron</h3>
+        <h3 style="margin:0 0 12px;font-size:19px;font-weight:900;">硬核实测：波比萌宠（纯原生 Rust + D3D11）vs 传统桌宠架构</h3>
         <table>
           <thead>
             <tr>
               <th>维度</th>
-              <th class="win-c">波比萌宠 · BubbiPet（纯原生 D3D11 预编译）</th>
-              <th>Tauri v2（Rust + WebView2）</th>
+              <th class="win-c">波比萌宠 · BubbiPet（Rust + 原生 D3D11）</th>
+              <th>传统 C# / .NET 桌宠</th>
               <th>Electron（Chromium）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Windows 单文件体积</td>
-              <td class="win-c">1.10 MB（预编译 DXBC 秒启）</td>
-              <td>8 – 185 MB（需 Edge WebView2）</td>
-              <td>80 – 150 MB+</td>
+              <td class="win-c">3.45 MB（零 .NET 依赖，双击秒启）</td>
+              <td>需额外装 150MB+ .NET 运行库</td>
+              <td>80 – 180 MB+</td>
             </tr>
             <tr>
-              <td>跟手延迟与渲染</td>
-              <td class="win-c">Raw Input + 硬件光标 0 延迟 · 60Hz</td>
-              <td>透明 WebView 高频跟随易拖影</td>
-              <td>合成开销极高</td>
+              <td>桌面渲染与跟手延迟</td>
+              <td class="win-c">独立原生 Win32 + D3D11 层 · Raw Input 0 延迟</td>
+              <td>依赖托管 GC，偶发掉帧</td>
+              <td>透明浏览器合成开销极高</td>
             </tr>
             <tr>
               <td>后台内存与省电</td>
-              <td class="win-c">关闭设置窗回收缓存 · 9–60Hz 降帧</td>
-              <td>WebView2 常驻 60–150 MB</td>
+              <td class="win-c">关设置窗仅留极简 D3D11 桌宠 · 9–60Hz 降帧</td>
+              <td>常驻 CLR 内存开销</td>
               <td>常驻 150–300 MB+</td>
             </tr>
             <tr>
-              <td>全屏游戏与直播</td>
-              <td class="win-c">全屏自动退让 + OBS 纯绿幕</td>
-              <td>多屏 DPI 与点击穿透偶发兼容坑</td>
+              <td>全屏游戏与隐私</td>
+              <td class="win-c">全屏自动退让 + 录屏截图一键隐身</td>
+              <td>多数缺少录屏隐身与防遮挡</td>
               <td>易抢占窗口焦点</td>
             </tr>
           </tbody>
@@ -391,8 +398,8 @@
   <section class="closing">
     <div class="wrap">
       <h2>现在，把它带回家。</h2>
-      <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">1.10 MB 纯原生 3D 萌宠工坊，零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
-      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe">⬇ 下载 BubbiPet-Windows-x64.exe (1.10 MB)</a>
+      <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">3.45 MB 纯原生 Rust 3D 萌宠工坊，免 .NET 零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
+      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe">⬇ 下载 BubbiPet-Windows-x64.exe (3.45 MB)</a>
     </div>
   </section>
 
@@ -433,6 +440,17 @@
       const mood=pop(3),chub=pop(2),acc=pop(3),fh=pop(3),wh=pop(3),mth=pop(3),ear=pop(2),eye=pop(4),mk=pop(4),pri=pop(5),pat=pop(5),sp=pop(4),ver=pop(2);
       if(ver!==1) throw new Error("版本不支持");
       return {code:s.slice(0,5)+"-"+s.slice(5),sp:PUFF_SP[sp]||"萌宠",pat:PUFF_PAT[pat]||"纯色",pri:PUFF_PRI[pri%32],mk:PUFF_MK[mk%16],eye:PUFF_EYE[eye%16],traits:[PUFF_EAR[ear],PUFF_MTH[mth],PUFF_WH[wh],PUFF_FH[fh],PUFF_ACC[acc]]};
+    }
+    function copyQuickInstall(kind, btn){
+      const txt = kind === 'ai'
+        ? '请帮我安装并启动波比萌宠 BubbiPet（来自 https://github.com/2879966312/bubbipet ）：在 Windows PowerShell 中执行 irm https://bubbipet.pages.dev/install.ps1 | iex 即可自动下载纯原生 Rust 单文件版并启动。'
+        : 'irm https://bubbipet.pages.dev/install.ps1 | iex';
+      navigator.clipboard?.writeText(txt);
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = '✓ 已复制！';
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      }
     }
     function openShortCodeAdopt(raw){
       const pop=document.getElementById("adopt-pop");
