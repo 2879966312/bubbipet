@@ -4,19 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-en="BubbiPet · A little friend for your desktop">波比萌宠 BubbiPet · 你的桌面小跟班</title>
-  <meta name="description" content="在网页上逗逗小猫，看它追着鼠标跑，点一下还会留下小爪印。挑一只喜欢的萌宠，或用自家猫咪的照片定制毛色。免费下载 Windows 版，双击就能用。" data-en="Play with a cat that follows your cursor and leaves tiny paw prints. Pick a pet or use a photo to match your cat’s coat. Download free for Windows and double-click to start." />
+  <meta name="description" content="在网页上逗逗小猫，看它追着鼠标跑，点一下还会留下小爪印。挑一只喜欢的萌宠，或用自家猫咪的照片定制毛色。免费下载 Windows 或 macOS 版。" data-en="Play with a cat that follows your cursor and leaves tiny paw prints. Pick a pet or use a photo to match your cat’s coat. Download free for Windows or macOS." />
   <meta name="theme-color" content="#FAD266" />
   <link rel="icon" type="image/png" href="./assets/logo_blackcat.png" />
-  <link rel="stylesheet" href="./site.css?v=2.1.0-hero" />
+  <link rel="stylesheet" href="./site.css?v=2.1.0-mac" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "波比萌宠 · BubbiPet",
-    "operatingSystem": "Windows 10, Windows 11",
+    "operatingSystem": "Windows 10, Windows 11, macOS 13+ (Apple Silicon)",
     "applicationCategory": "UtilitiesApplication",
     "softwareVersion": "2.1.0",
-    "fileSize": "3450KB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
     "description": "A free desktop pet that follows your cursor, takes breaks with you and can wear colors from your own cat’s photo."
   }
@@ -109,7 +108,7 @@
           <a class="pill lg pill-ink win-download" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
           <button class="yarn-button" onclick="tossYarn()" data-en="Toss some yarn">扔个毛线球</button>
         </div>
-        <small data-en="Double-click to start. No plugins needed.">下载后双击就能用，不用装插件。</small>
+        <small><a href="#mac-download" data-en="Get the macOS app · Apple Silicon ↓">下载 macOS 版 · Apple Silicon ↓</a></small>
       </div>
       <div class="hero-stage">
         <div class="hero-stage-spacer" aria-hidden="true">
@@ -235,9 +234,9 @@
         </div>
         <div>
           <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;" data-en="Bring your own cat to the desktop">把家里的它带到桌面上</h3>
-          <p style="margin:0 0 14px;font-size:14px;opacity:.8;" data-en="We sample fur and eye colors here on your device. Your photo stays private. Save the skin and drag it into the desktop app.">照片只在当前设备上取色，不会上传。预览满意后，保存皮肤包，拖进桌面版就能用。</p>
+          <p style="margin:0 0 14px;font-size:14px;opacity:.8;" data-en="We sample fur and eye colors here on your device. Your photo stays private. Save the skin and drag it into the Windows app.">照片只在当前设备上取色，不会上传。预览满意后，保存皮肤包，拖进 Windows 版就能用。</p>
           <div class="drop-area" id="photo-drop" onclick="document.getElementById('photo-input').click()">
-            <input type="file" id="photo-input" accept="image/*,.bubbipet,.puffcat,.catcursor,.json" style="display:none" />
+            <input type="file" id="photo-input" accept="image/*,.bubbipet,.json" style="display:none" />
             <strong style="font-size:14.5px;" data-en="Choose a photo or skin file, or drop it here">点这里选照片或皮肤包，也可以直接拖进来</strong>
           </div>
           <div class="swatches" id="photo-swatches"></div>
@@ -254,7 +253,7 @@
   <section class="plugins-sec" id="plugins">
     <div class="wrap">
       <h2 class="sec-h" data-en="Little things that help">它还能帮点小忙</h2>
-      <p class="sec-p" data-en="Turn on just the tools you want in the desktop app.">桌面版里，想用哪一项就打开哪一项。</p>
+      <p class="sec-p" data-en="Turn on just the tools you want in the Windows app.">Windows 版里，想用哪一项就打开哪一项。</p>
       <div class="bento">
         <div class="bento-card">
           <h3 data-en="Focus timer">番茄钟</h3>
@@ -287,13 +286,13 @@
   <section class="dl-sec" id="download">
     <div class="wrap">
       <h2 class="sec-h" data-en="Bring your pet home">把小跟班带回桌面</h2>
-      <p class="sec-p" data-en="On Windows, download the file and double-click to start.">用 Windows 的话，下载后双击打开，就能见到它。</p>
+      <p class="sec-p" data-en="Choose the version for your computer.">选一个适合你电脑的版本。</p>
       <div class="plat-grid">
         <div class="plat-card featured">
           <div>
             <span class="plat-tag">Windows 10 / 11 · x64</span>
             <h3 data-en="Windows app">Windows 版</h3>
-            <p data-en="One file. No unpacking or extra plugins.">只有一个文件，不用解压，也不用装插件。</p>
+            <p data-en="Double-click to start. No unpacking or plugins needed.">下载后双击就能用，不用解压或装插件。</p>
             <div class="file-info">v2.1.0 · 3.45 MB<br />
               <a href="./downloads/SHA256SUMS.txt" target="_blank" data-en="SHA-256 checksums">SHA-256 校验</a>
               <a href="./downloads/BubbiPet-Windows-x64.zip?v=2.1.0" download="BubbiPet-Windows-x64.zip" data-en="ZIP archive">ZIP 备用包</a>
@@ -301,9 +300,22 @@
           </div>
           <a class="pill pill-gold win-download" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
         </div>
+        <div class="plat-card" id="mac-download">
+          <div>
+            <span class="plat-tag" data-en="macOS 13+ · Apple Silicon (M-series)">macOS 13+ · Apple Silicon（M 系列芯片）</span>
+            <h3 data-en="macOS app">macOS 版</h3>
+            <p data-en="Unzip and open BubbiPet. Pick one of 13 pets from the menu bar.">解压后打开 BubbiPet，在菜单栏里挑一只萌宠，13 款随时换。</p>
+            <p data-en="Ad hoc signed, not notarized. If macOS can’t verify the developer, right-click and choose Open, or check Privacy &amp; Security.">临时签名，未公证。首次若提示开发者未验证，可右键选「打开」，或在「隐私与安全性」中确认。</p>
+            <div class="file-info">v2.1.0 · ZIP · 74.3 KB<br />
+              <a href="https://github.com/2879966312/bubbipet/releases/download/v2.1.0/SHA256SUMS.txt" data-en="SHA-256 checksums">SHA-256 校验</a>
+              <a href="#wall" data-en="Design online">网页换装</a>
+            </div>
+          </div>
+          <a class="pill pill-ink mac-download" href="https://github.com/2879966312/bubbipet/releases/download/v2.1.0/BubbiPet-macOS-AppleSilicon.zip" download="BubbiPet-macOS-AppleSilicon.zip" data-en="Free for macOS">免费下载 macOS 版</a>
+        </div>
         <div class="plat-card">
           <div>
-            <span class="plat-tag" data-en="Optional">可选</span>
+            <span class="plat-tag" data-en="Windows · Optional">Windows · 可选</span>
             <h3 data-en="Ask an AI assistant">请 AI 帮忙安装</h3>
             <p data-en="Copy the request below for your assistant.">复制下面这句话，发给你常用的助手。</p>
             <p class="ai-tools">WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code</p>
@@ -314,21 +326,10 @@
             <a class="pill sm pill-soft" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" data-en="GitHub releases">GitHub 发布页</a>
           </div>
         </div>
-        <div class="plat-card">
-          <div>
-            <span class="plat-tag" data-en="Mac &amp; web">Mac 和网页版</span>
-            <h3 data-en="Using a Mac?">在用 Mac？</h3>
-            <p data-en="The macOS native version is in development; an installer is not yet available. You can design your pet on the web in the meantime.">macOS 原生版正在适配，安装包尚未发布。你可以先在网页上给萌宠换装。</p>
-          </div>
-          <div class="dl-actions">
-            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" data-en="View releases">查看发布页</a>
-            <a class="pill sm pill-soft" href="#wall" data-en="Design online">网页换装</a>
-          </div>
-        </div>
       </div>
       <details class="bench-wrap">
         <summary data-en="Technical details">技术参数</summary>
-        <p data-en="Windows graphics use Rust and Direct3D 11. The interactive web preview requires a browser with WebGL2 enabled.">Windows 版使用 Rust 和 Direct3D 11。网页互动预览需要浏览器支持并开启 WebGL2。</p>
+        <p data-en="Windows uses Rust and Direct3D 11. macOS uses Swift and Metal. The interactive web preview requires a browser with WebGL2 enabled.">Windows 版使用 Rust 和 Direct3D 11，macOS 版使用 Swift 和 Metal。网页互动预览需要浏览器支持并开启 WebGL2。</p>
       </details>
     </div>
   </section>
@@ -343,15 +344,15 @@
         </details>
         <details>
           <summary data-en="How do I use a saved skin?">保存的皮肤包怎么用？</summary>
-          <p data-en="Drag the .bubbipet file into the desktop app. To preview it again, drop it into the photo area on this page.">把保存的 .bubbipet 文件拖进桌面版就能换装。也可以拖回网页的照片区，重新预览。</p>
+          <p data-en="Drag the .bubbipet file into the Windows app. To preview it again, drop it into the photo area on this page.">把保存的 .bubbipet 文件拖进 Windows 版就能换装。也可以拖回网页的照片区，重新预览。</p>
         </details>
         <details>
           <summary data-en="Will my pet get in the way?">会挡住我点鼠标、打字吗？</summary>
-          <p data-en="Clicks go through the desktop pet. It moves aside when you type. Press Ctrl+Alt+Shift+G to toggle game mode.">桌面上的小猫不会拦住鼠标点击，打字时也会让到一边。按 Ctrl+Alt+Shift+G 可以开关游戏免打扰。</p>
+          <p data-en="Clicks go through the desktop pet. On Windows, it moves aside when you type. Press Ctrl+Alt+Shift+G to toggle game mode.">桌面上的小猫不会拦住鼠标点击，Windows 版还会在打字时让到一边。按 Ctrl+Alt+Shift+G 可以开关游戏免打扰。</p>
         </details>
         <details>
           <summary data-en="Where do my photos and notes go?">猫咪照片和便签存在哪儿？</summary>
-          <p data-en="The browser samples colors on your device without uploading the photo. The desktop app keeps notes and bonding progress on your computer.">网页直接在你的设备上从照片里取色，不上传原图。桌面版的便签和亲密度记录保存在电脑上。</p>
+          <p data-en="The browser samples colors on your device without uploading the photo. The Windows app keeps notes and bonding progress on your computer.">网页直接在你的设备上从照片里取色，不上传原图。Windows 版的便签和亲密度记录保存在电脑上。</p>
         </details>
       </div>
     </div>
@@ -809,10 +810,12 @@
 
     // Photo-to-3D Workshop + Skin Package Import (with coatPngBase64 rendering!)
     const rgbHex = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
-    function handlePhoto(file) {
+    async function handlePhoto(file) {
       if (!file) return;
       const lower = (file.name || "").toLowerCase();
-      if (lower.endsWith(".bubbipet") || lower.endsWith(".puffcat") || lower.endsWith(".catcursor") || lower.endsWith(".json")) {
+      // Recognize older JSON skin packages by content when dropped onto the page.
+      const jsonSkin = !file.type.startsWith("image/") && /^\s*\{/.test(await file.slice(0, 128).text());
+      if (lower.endsWith(".bubbipet") || lower.endsWith(".json") || jsonSkin) {
         const rd = new FileReader();
         rd.onload = () => {
           try {

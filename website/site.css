@@ -185,6 +185,7 @@ body:has(:is(a, button, input, summary, .skin-card):hover) #cursor-cat3d { opaci
   max-width: 21em; margin: 24px 0 32px; text-wrap: balance;
 }
 .hero-top small { display: block; margin-top: 14px; color: var(--ink-2); font-size: 13px; }
+.hero-top small a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
 .hero-cta-row, .yarn-button { display: flex; align-items: center; }
 .hero-cta-row { gap: clamp(14px, 2vw, 32px); flex-wrap: wrap; }
 .win-download::before {
@@ -378,6 +379,8 @@ body:has(:is(a, button, input, summary, .skin-card):hover) #cursor-cat3d { opaci
   box-shadow: 0 14px 36px rgba(27,21,18,0.10);
 }
 .plat-card.featured { background: var(--ink); color: var(--cream); }
+#mac-download { scroll-margin-top: 96px; }
+#mac-download .file-info { color: var(--ink-2); }
 .plat-card.featured p { color: rgba(255,251,242,0.78); }
 .plat-tag { display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: rgba(27,21,18,0.09); margin-bottom: 12px; }
 .plat-card.featured .plat-tag { background: rgba(250,210,102,0.18); color: var(--stage); }
