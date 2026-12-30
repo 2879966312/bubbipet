@@ -55,7 +55,7 @@
 - **签名说明**：独立开发早期版本暂未购买商业代码签名证书，Windows SmartScreen 首次打开可能提示“未知发布者”；建议通过官方 GitHub Releases 下载并核对 SHA-256 后运行。
 
 ### 🤖 一句话让 AI 助手帮你装到桌面
-直接复制下面这句话发给你的 AI 助手（Antigravity / Cursor / Claude Code / Codex / OpenClaw）：
+直接复制下面这句话发给你的 AI 助手（WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code）：
 
 ```text
 帮我把 GitHub 上的波比萌宠 BubbiPet（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动
