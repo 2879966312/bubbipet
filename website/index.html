@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>波比萌宠 · BubbiPet — 1.1 MB 纯原生 3D 桌面萌宠工坊（Windows）</title>
+  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 1.1 MB 的纯原生 3D 桌面萌宠工坊（Win32 + Direct3D 11 预编译着色器），支持 10 大原创物种、羽化花纹与 10 款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标、点击肉垫波纹与番茄钟护眼陪伴。" />
+  <meta name="theme-color" content="#FAD266" />
+  <link rel="icon" type="image/png" href="./assets/logo_blackcat.png" />
+  <link rel="stylesheet" href="./site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "波比萌宠 · BubbiPet",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.0.0",
+    "fileSize": "1150KB",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "description": "Ultra-lightweight pure-native 3D desktop pet studio for Windows (1.1 MB Win32 + Direct3D 11) with 10 original species, feathered markings, 10 designer accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
+  }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen 2D trail, click paw-print ripples, yarn ball & hunting halo -->
+  <canvas id="fx-overlay"></canvas>
+  <!-- Optional front-facing 3D WebGL2 cursor follower cat (exact Follower.cs physics!) -->
+  <canvas id="cursor-cat3d" width="316" height="290"></canvas>
+
+  <!-- THE GLIDING LIVE 3D CAT LAYER (glides seamlessly Center -> Right -> Left -> Right as you scroll, just like kurocat.cc!) -->
+  <div class="cat-layer" id="cat-layer">
+    <div class="cat-place" id="cat-place">
+      <div class="stage-bubble" id="stage-bubble"></div>
+      <canvas id="gliding-cat3d" width="900" height="825"></canvas>
+    </div>
+  </div>
+
+  <!-- Double-click Quick Notes floating bubble demo -->
+  <div id="note-pop">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:13.5px;">🐾 桌面瞬时便签 &amp; 常用短语</strong>
+      <button class="pill sm pill-soft" onclick="closeNoteDemo()">✕</button>
+    </div>
+    <div class="snip" onclick="copySnippet('yourname@company.com')"><span><b>工作邮箱</b> · yourname@company.com</span><b style="color:var(--coral)">复制</b></div>
+    <div class="snip" onclick="copySnippet('EMP-000123')"><span><b>我的工号</b> · EMP-000123</span><b style="color:var(--coral)">复制</b></div>
+    <div class="snip" onclick="copySnippet('https://meeting.example.com/room')"><span><b>会议室</b> · meeting.example.com</span><b style="color:var(--coral)">复制</b></div>
+    <div class="snip" onclick="copySnippet('收到，马上查看处理~')"><span><b>快捷回复</b> · 收到，马上查看处理~</span><b style="color:var(--coral)">复制</b></div>
+    <div id="copy-msg" style="font-size:12px;color:var(--emerald);font-weight:800;min-height:18px;text-align:right;"></div>
+  </div>
+
+  <!-- 20-20-20 Eye Care preview modal -->
+  <div id="eyecare-demo" onclick="if(event.target===this)closeEyeDemo()">
+    <div class="eye-card">
+      <div style="font-size:13px;font-weight:800;color:#FAD266;margin-bottom:6px;">20-20-20 护眼 + 伸懒腰组合技</div>
+      <h3 style="margin:0 0 8px;font-size:23px;">小猫先帮你捂住屏幕 20 秒~</h3>
+      <p style="margin:0 0 18px;color:#C4CCE0;font-size:14px;">远眺 6 米外放松双眼，顺便站起来伸个懒腰，完成后亲密度 +5 XP！</p>
+      <div id="eye-sec" style="font-size:46px;font-weight:900;margin-bottom:16px;">20s</div>
+      <button class="pill sm" onclick="closeEyeDemo()">跳过 / 提前结束 (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Clean Floating Editorial Navbar -->
+  <header class="nav">
+    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v1.0</span></a>
+    <nav class="nav-center">
+      <a href="#s-hunt" data-i18n="nav.story">互动故事</a>
+      <a href="#wall" data-i18n="nav.skins">3D 皮肤工坊</a>
+      <a href="#plugins" data-i18n="nav.skills">效率技能</a>
+      <a href="#download" data-i18n="nav.dl">免费下载</a>
+    </nav>
+    <div class="nav-end">
+      <button class="pill sm on" id="follow-btn" onclick="toggleFollow()" data-i18n="nav.followOn">🐾 3D 追鼠标: 开</button>
+      <button class="pill sm" onclick="openShortCodeAdopt('83G00-G8318')">🔗 10位短码</button>
+      <button class="pill sm" id="lang-btn" onclick="toggleLang()">EN</button>
+      <a class="pill sm pill-ink" href="#download" data-i18n="nav.get">免费下载</a>
+    </div>
+  </header>
+
+  <!-- Floating 10-Char Short-Code QR Adopt Modal -->
+  <div id="adopt-pop" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(27,21,18,0.68);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:#FFFBF2;color:#1B1512;max-width:440px;width:100%;border-radius:28px;padding:28px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.34);position:relative;">
+      <button onclick="document.getElementById('adopt-pop').style.display='none'" style="position:absolute;top:14px;right:14px;border:0;background:rgba(27,21,18,0.08);width:32px;height:32px;border-radius:999px;cursor:pointer;font-weight:900;">✕</button>
+      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(229,57,85,0.12);color:#E53955;font-size:12px;font-weight:800;margin-bottom:8px;">✨ 10 位离线短码 · 扫码领养</div>
+      <h3 id="adopt-title" style="margin:0 0 10px;font-size:22px;font-weight:900;">包子脸萌猫 · 金渐层</h3>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="adopt-input" value="83G00-G8318" maxlength="14" style="flex:1;height:42px;border-radius:999px;border:1.5px solid rgba(27,21,18,0.16);padding:0 16px;font-family:var(--mono);font-size:16px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:0.08em;" />
+        <button class="pill sm pill-coral" onclick="openShortCodeAdopt(document.getElementById('adopt-input').value)">识别</button>
+      </div>
+      <div id="adopt-swatches" style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;"></div>
+      <div id="adopt-traits" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px;font-size:12.5px;font-weight:800;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="pill sm pill-coral" id="adopt-copy-btn" onclick="copyAdoptCode()">📋 复制 10 位短码</button>
+        <a class="pill sm pill-ink" href="#download" onclick="document.getElementById('adopt-pop').style.display='none'">⬇ 下载客户端领养</a>
+      </div>
+      <p style="font-size:12px;color:#523F33;margin:12px 0 0;">在 波比萌宠 · BubbiPet 客户端点击「分享 / 导出」粘贴 10 位短码即可 100% 离线领养！</p>
+    </div>
+  </div>
+
+  <!-- SCENE 1: Monumental Full-Bleed Hero (Giant Floating 3D Cat in Center, ZERO clunky boxes!) -->
+  <section class="scene hero" id="top" data-gx="50" data-gy="52" data-scale="1.04" data-act="idle">
+    <div class="hero-top">
+      <div class="hero-kicker" data-i18n="hero.kicker">✨ 纯原生 3D WebGL2 实时渲染 · 10 大原创物种 · 羽化花纹 &amp; 10 款精致配饰 · 10 位短码扫码领养</div>
+      <h1 class="hero-h" data-i18n-html="hero.h1">一只 1.1 MB 的 3D 萌宠，<br/>追着你的光标满屏跑。</h1>
+    </div>
+
+    <!-- Open space where the live gliding 3D Cat stands dead-center! -->
+    <div class="hero-stage-spacer"></div>
+
+    <div class="hero-bottom">
+      <div class="hero-cta-row">
+        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
+        <button class="pill lg pill-ink" onclick="toggleFollow()" id="hero-follow-cta" data-i18n="hero.tryCursor">✓ 3D 萌宠正在追你鼠标</button>
+        <button class="pill lg" onclick="tossYarn()" data-i18n="hero.yarn">🧶 扔一个毛线球</button>
+      </div>
+      <div class="hero-dock">
+        <span style="font-size:12px;font-weight:800;padding:0 8px;opacity:.7;" data-i18n="hero.pickCoat">秒换 3D 品种</span>
+        <div id="hero-breed-dots" style="display:flex;gap:6px;align-items:center;"></div>
+        <span style="width:1.5px;height:18px;background:rgba(27,21,18,0.14);margin:0 4px;"></span>
+        <div id="hero-trail-pills" style="display:flex;gap:4px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: Hunting Mode (Cat glides smoothly to RIGHT!) -->
+  <section class="scene story-scene cat-right s-hunt" id="s-hunt" data-gx="73" data-gy="53" data-scale="1.0" data-act="pounce" data-hunt="1">
+    <div class="story-wrap">
+      <div class="story-copy">
+        <span class="tag">01 · HUNTING MODE</span>
+        <h2 data-i18n="s1.h">甩一下鼠标，<br/>秒变狩猎波霸眼。</h2>
+        <p data-i18n="s1.p">在双屏 4K 桌面找不到鼠标？左右轻轻一晃，小猫瞳孔瞬间放大变超萌波霸眼，光标周围亮起金色脉冲定位光圈，0.1 秒锁死指针位置。</p>
+        <div class="controls">
+          <button class="pill pill-coral" onclick="triggerHunt()">👀 立即触发波霸眼 + 光圈</button>
+          <button class="pill pill-soft" onclick="selectTrail('laser')">🔴 激光笔</button>
+          <button class="pill pill-soft" onclick="selectTrail('wand')">🪶 逗猫棒</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: Click Paw-Print Ripples (Cat glides smoothly to LEFT!) -->
+  <section class="scene story-scene cat-left s-click" id="s-click" data-gx="27" data-gy="53" data-scale="1.0" data-act="leftPaw">
+    <div class="story-wrap">
+      <div class="story-copy">
+        <span class="tag">02 · PAW RIPPLES</span>
+        <h2 data-i18n="s2.h">每一次点击，<br/>都是肉垫轻拍与波纹。</h2>
+        <p data-i18n="s2.p">左键拍左爪，右键拍右爪，点击瞬间弹出带白边描边的 Q 弹肉垫印记与扩散光环——100% 穿透窗口，绝不拦截点击或拖拽。</p>
+        <div class="controls">
+          <button class="pill pill-ink" onclick="demoPawClick(false, event)">🐾 点我测试左爪 + 粉肉垫</button>
+          <button class="pill" onclick="demoPawClick(true, event)">💙 点我测试右爪 + 蓝肉垫</button>
+          <button class="pill pill-soft" onclick="selectTrail('ribbon')">🌈 彩虹彩带</button>
+          <button class="pill pill-soft" onclick="selectTrail('paws')">🐾 脚印尾迹</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: Intimacy XP × Habit Unlocks (Cat glides RIGHT!) -->
+  <section class="scene story-scene cat-right s-habit" id="s-habit" data-gx="73" data-gy="53" data-scale="1.0" data-act="bellyUp">
+    <div class="story-wrap">
+      <div class="story-copy">
+        <span class="tag">03 · INTIMACY XP · LV.1 – LV.6+</span>
+        <h2 data-i18n="s3.h">陪你越久越粘人，<br/>还会解锁隐藏动作。</h2>
+        <p data-i18n="s3.p">日常陪伴、拍爪、呼噜、完成番茄钟都在涨亲密度。从 Lv.1「初见试探」升级到 Lv.6「灵魂猫主」，小猫会坐得更近，解锁舔爪、招财招手、翻肚皮求摸、开心蹦跳与金色星光歪头贴贴。</p>
+        <div class="controls">
+          <button class="pill sm" onclick="playStageAct('headTilt','Lv.1 歪头看你')">Lv.1 歪头</button>
+          <button class="pill sm" onclick="playStageAct('lickPaw','Lv.2 舔爪洗脸')">Lv.2 舔爪</button>
+          <button class="pill sm" onclick="playStageAct('wave','Lv.3 招财招手')">Lv.3 招财</button>
+          <button class="pill sm pill-ink" onclick="playStageAct('bellyUp','Lv.4 翻肚皮求摸！')">Lv.4 翻肚皮</button>
+          <button class="pill sm" onclick="playStageAct('happyHop','Lv.5 开心蹦跳！')">Lv.5 蹦跳</button>
+          <button class="pill sm pill-coral" onclick="playStageAct('nuzzle','Lv.6 歪头贴贴~')">Lv.6 贴贴</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: Office Productivity Companion (Cat glides LEFT!) -->
+  <section class="scene story-scene cat-left s-work" id="s-work" data-gx="27" data-gy="54" data-scale="1.0" data-act="studyNap">
+    <div class="story-wrap">
+      <div class="story-copy">
+        <span class="tag">04 · WORK BUDDY</span>
+        <h2 data-i18n="s4.h">不抢戏，<br/>但关键时刻管住节奏。</h2>
+        <p data-i18n="s4.p">专注期间它乖乖进入「伏案陪读」趴睡模式；25 分钟一到立刻跳起扑抓喊你喝水。更有 20-20-20 护眼小憩与双击猫头瞬时便签，帮你告别久坐与重复复制粘贴。</p>
+        <div class="controls">
+          <button class="pill pill-coral" onclick="triggerPomoDemo()">🍅 体验番茄钟到点扑抓</button>
+          <button class="pill" onclick="openEyeDemo()">👀 预览 20 秒护眼浮层</button>
+          <button class="pill pill-ink" onclick="openNoteDemo()">📋 呼出瞬时便签气泡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: OBS Chroma Green Co-Host (Full-bleed Vivid Chroma Green + Cat glides RIGHT!) -->
+  <section class="scene story-scene cat-right s-obs" id="s-obs" data-gx="73" data-gy="53" data-scale="1.05" data-act="wave">
+    <div class="story-wrap">
+      <div class="story-copy">
+        <span class="tag">05 · OBS &amp; CAPTURE PRIVACY</span>
+        <h2 data-i18n="s5.h">开播录屏是 3D 副主持，<br/>想隐身一键从截图消失。</h2>
+        <p data-i18n="s5.p">Studio 内置一键 OBS 纯绿幕舞台（#00FF00），直播/录教程秒抠像；更内置原生「录屏 / 截图展示开关」，关闭后在微信截图、腾讯会议、飞书投屏中自动隐身，自己桌面依然可见！</p>
+        <div class="controls">
+          <button class="pill pill-ink" onclick="document.getElementById('s-obs').classList.toggle('obs-soft')">切换深色 / 纯绿幕背景</button>
+          <button class="pill" onclick="playStageAct('wave','直播间的小伙伴大家好喵~')">👋 招手打招呼</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: Real 3D Skin Wall & Photo-to-3D Workshop -->
+  <section class="wall-sec" id="wall">
+    <div class="wrap">
+      <h2 class="sec-h" style="color:var(--stage);" data-i18n="wall.h">换一件新毛衣，还是你的 3D 猫。</h2>
+      <p class="sec-p" data-i18n="wall.p">以下每张卡片均由内置 WebGL2 实时渲染生成。点击任意品种立即换装，或者直接拖入你家小猫的照片，导出便携 <code>.catcursor</code> 皮肤包拖进桌面端热切换！</p>
+
+      <div class="skin-wall" id="skin-wall"></div>
+
+      <div class="workshop-panel">
+        <div class="ws-preview-stage">
+          <canvas id="ws-cat3d" width="520" height="476"></canvas>
+          <div style="font-size:12px;opacity:.65;margin-top:4px;">拖动可 360° 预览你定制的 3D 小猫</div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;">📸 浏览器端传猫照 · 导入 / 导出 .catcursor</h3>
+          <p style="margin:0 0 14px;font-size:14px;opacity:.8;">纯浏览器本地提取主子毛色与瞳色（照片永不上传），也支持直接拖入 <code>.catcursor</code> 皮肤包（含烘焙贴图）实时 3D 预览并一键导出！</p>
+          <div class="drop-area" id="photo-drop" onclick="document.getElementById('photo-input').click()">
+            <input type="file" id="photo-input" accept="image/*,.catcursor,.json" style="display:none" />
+            <strong style="font-size:14.5px;">点击或拖入自家小猫照片 (PNG / JPG) 或 .catcursor 皮肤包</strong>
+          </div>
+          <div class="swatches" id="photo-swatches"></div>
+          <input id="skin-name" value="我的金渐层团子" style="width:100%;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(255,251,242,0.22);background:rgba(0,0,0,0.28);color:#fff;font-size:14px;font-weight:700;margin-bottom:14px;" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="pill pill-coral" onclick="exportSkin()">⬇ 导出 .catcursor 皮肤包</button>
+            <button class="pill pill-gold" onclick="selectBreed('gingerpuff')">↺ 恢复金渐层</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Modular Lightweight Skills Bento (KuroCat .plugins style) -->
+  <section class="plugins-sec" id="plugins">
+    <div class="wrap">
+      <h2 class="sec-h" data-i18n="plug.h">核心仅 1.1 MB，只开你需要的。</h2>
+      <p class="sec-p" style="color:var(--ink-2);" data-i18n="plug.p">所有桌面生产力技能与趣味模式全部内置独立开关，不开启时零打扰、零额外内存开销。</p>
+      <div class="bento">
+        <div class="bento-card">
+          <div class="bento-icon">🍅</div>
+          <h3>番茄钟 × 猫猫专心陪读</h3>
+          <p>支持 25+5 / 45+10 档位。专注期间静卧陪写，结束立刻扑抓弹出“该休息啦，起身接杯水~”，奖励 +15 XP。</p>
+          <span class="bento-badge">独立开关 · +15 XP</span>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">👀</div>
+          <h3>20-20-20 护眼 + 伸懒腰</h3>
+          <p>每 20 分钟小猫以柔和毛玻璃浮层帮你捂住屏幕中心小憩 20 秒，随时按 Esc 秒退不耽误急事。</p>
+          <span class="bento-badge">独立开关 · +5 XP</span>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">📋</div>
+          <h3>双击猫头 · 瞬时便签剪贴板</h3>
+          <p>双击猫头或按 <code>Ctrl+Alt+Shift+N</code> 呼出无任务栏气泡，临时待办与邮箱/工号/会议链接一键复制自动收起。</p>
+          <span class="bento-badge">独立开关 · 随手即用</span>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🐱</div>
+          <h3>10 位短码 &amp; 拍立得二维码</h3>
+          <p>一键生成高清拍立得二维码分享卡与 10 位离线短码（如 <code>83G00-G8318</code>），扫码或粘贴即可领养好友同款并导出 4 秒循环 GIF。</p>
+          <span class="bento-badge">10 位短码 · 扫码领养</span>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🎨</div>
+          <h3>3D 猫身手绘笔刷 &amp; 一句话捏猫</h3>
+          <p>直接在 3D 猫脸和背部涂抹泪痣、通天白或专属花斑，或输入“包子脸大眼睛折耳吐舌头”一句话微调。</p>
+          <span class="bento-badge">实时 UV 涂装</span>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3>4 级自适应降帧 &amp; 游戏退让</h3>
+          <p>活跃 60Hz → 静坐 30Hz → 伏案 18Hz → 休眠 9Hz；关闭设置窗自动回收缓存，全屏游戏自动隐身。</p>
+          <span class="bento-badge">纯原生 0 WebView</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: Pick Your System (Windows + macOS Universal + Web Workshop) -->
+  <section class="dl-sec" id="download">
+    <div class="wrap">
+      <h2 class="sec-h" data-i18n="dl.h">选择你的系统，完全免费。</h2>
+      <p class="sec-p" style="color:var(--ink-2);" data-i18n="dl.p">双端纯原生架构，不套 Electron，不绑全家桶，代码公开透明，隐私 100% 留在本机。</p>
+
+      <div class="plat-grid">
+        <div class="plat-card featured">
+          <div>
+            <span class="plat-tag">WINDOWS 10 / 11 · 纯原生旗舰版</span>
+            <h3>Windows x64 单文件</h3>
+            <p>100% 原创自研 Win32 + Direct3D 11 预编译着色器（.NET 8 现代 3 栏盲盒工作台），单文件仅 <b>1.10 MB</b>，双击免安装秒启。完整包含 10 大原创物种、羽化花纹、10 款精致配饰、10 位短码二维码分享卡、录屏截图隐身开关与 <code>.puffcat</code> / <code>.catcursor</code> 拖放换肤。</p>
+            <div class="code-pill">单文件体积：~1.10 MB · 内置预编译 DXBC 秒启 · 100% 纯离线</div>
+          </div>
+          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 BubbiPet-Windows-x64.exe</a>
+        </div>
+
+        <div class="plat-card">
+          <div>
+            <span class="plat-tag">MACOS 13+ · 原生 SWIFT + METAL</span>
+            <h3>macOS 苹果原生版</h3>
+            <p>100% 原创自研原生 Swift + Metal 桌宠客户端（Apple Silicon），支持透明无边框穿透跟随、7 款热门水彩物种切换与原生 <code>NSWindow.sharingType</code> 录屏/截图隐身开关。</p>
+            <div class="code-pill">100% 原创 Swift + Metal 源码 · 终端运行 ./build.sh 5 秒生成 .app</div>
+          </div>
+          <a class="pill lg pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="width:100%;">🍎 获取 macOS 原生版 (v1.0.0)</a>
+        </div>
+
+        <div class="plat-card">
+          <div>
+            <span class="plat-tag">BROWSER · 跨平台皮肤工坊</span>
+            <h3>Web 3D 捏猫工坊</h3>
+            <p>Windows / Mac / Linux 打开浏览器就能实时 3D 试玩、上传自家猫照提取配色，一键导出便携 <code>.catcursor</code> 皮肤文件分享给朋友，拖入桌面端秒换装。</p>
+            <div class="code-pill">单文件规范：shared/rig-spec.json<br/>AI 检索支持：llms.txt &amp; llms-full.txt</div>
+          </div>
+          <a class="pill lg pill-soft" href="#wall" style="width:100%;">🎨 立即去工坊制作皮肤</a>
+        </div>
+      </div>
+
+      <div class="bench-wrap">
+        <h3 style="margin:0 0 12px;font-size:19px;font-weight:900;">硬核实测：纯原生 vs Tauri v2 vs Electron</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th class="win-c">波比萌宠 · BubbiPet（纯原生 D3D11 预编译）</th>
+              <th>Tauri v2（Rust + WebView2）</th>
+              <th>Electron（Chromium）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows 单文件体积</td>
+              <td class="win-c">1.10 MB（预编译 DXBC 秒启）</td>
+              <td>8 – 185 MB（需 Edge WebView2）</td>
+              <td>80 – 150 MB+</td>
+            </tr>
+            <tr>
+              <td>跟手延迟与渲染</td>
+              <td class="win-c">Raw Input + 硬件光标 0 延迟 · 60Hz</td>
+              <td>透明 WebView 高频跟随易拖影</td>
+              <td>合成开销极高</td>
+            </tr>
+            <tr>
+              <td>后台内存与省电</td>
+              <td class="win-c">关闭设置窗回收缓存 · 9–60Hz 降帧</td>
+              <td>WebView2 常驻 60–150 MB</td>
+              <td>常驻 150–300 MB+</td>
+            </tr>
+            <tr>
+              <td>全屏游戏与直播</td>
+              <td class="win-c">全屏自动退让 + OBS 纯绿幕</td>
+              <td>多屏 DPI 与点击穿透偶发兼容坑</td>
+              <td>易抢占窗口焦点</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-sec" id="faq">
+    <div class="wrap">
+      <h2 class="sec-h">常见问题。</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>为什么网页里的小猫和桌面端长得一模一样，还是真 3D 的？</summary>
+          <p>我们把 Windows 端的 Direct3D 11 骨骼像素着色器（<code>cat.hlsl</code> + <code>Rig.cs</code>）完整移植到了纯原生 <b>WebGL2</b>，并与桌面端共用 <code>shared/rig-spec.json</code> 单一真相源，所以无需任何外部框架就能在浏览器里跑出 100% 同款的 3D 绒毛小猫、实时旋转和 3D 追鼠标物理。</p>
+        </details>
+        <details>
+          <summary>macOS 版本如何获取或自行编译？</summary>
+          <p>当前版本为 Windows 10/11 原生 Direct3D 11 旗舰单文件版，macOS 原生版将在 Windows 新内核与 10 大物种全面稳定后同步推出。</p>
+        </details>
+        <details>
+          <summary>会挡住点击、打字、或者玩全屏游戏吗？</summary>
+          <p>绝不会。桌宠与肉垫波纹层均为系统级硬件穿透（<code>WS_EX_TRANSPARENT</code>），不挡点击不抢焦点；打字自动让边；进入全屏游戏/PPT 自动隐身恢复默认箭头；随时按 <code>Ctrl+Alt+Shift+G</code> 一键开关游戏防打扰。</p>
+        </details>
+        <details>
+          <summary>我的便签、猫照和键鼠记录会上传到服务器吗？</summary>
+          <p>绝对不会。本软件 100% 纯本地运行、不联网、不读取任何键盘文字内容，所有便签、亲密度记录和自定义猫照都只保存在你自己的电脑上。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <div class="wrap">
+      <h2>现在，把它带回家。</h2>
+      <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">1.10 MB 纯原生 3D 萌宠工坊，零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
+      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe">⬇ 下载 BubbiPet-Windows-x64.exe (1.10 MB)</a>
+    </div>
+  </section>
+
+  <footer>
+    波比萌宠 · BubbiPet · 100% Original Pure Native Win32/D3D11 · WebGL2 Live 3D Showcase
+    <div style="margin-top:10px;">
+      <a href="#top">回到顶部</a>
+      <a href="#wall">3D 皮肤工坊</a>
+      <a href="#download">免费下载</a>
+    </div>
+  </footer>
+
+  <script src="./spec.js"></script>
+  <script src="./skins/real-cats.js"></script>
+  <script src="./puff3d.js"></script>
+  <script>
+    // 波比萌宠 · BubbiPet 10-Char Crockford Base32 Offline Short-Code Decoder (mirrors CompanionHub.cs!)
+    const PUFF_B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    const PUFF_SP = ["包子脸萌猫","萨摩耶 / 柴犬","国宝熊猫","糯米垂耳兔","小狐狸","顶橘水豚","贴纸","蜜糖小熊","短腿柯基","呆萌企鹅","鼓腮仓鼠"];
+    const PUFF_PAT = ["纯色","经典虎斑","礼服奶牛","奶牛花斑","暹罗重点","小豹点","加白虎斑","金渐层","银渐层","三花","乳牛斑","双色布偶","褶皱无毛","玫瑰豹纹","玳瑁碎花","白手套","面具侠","梦幻渐变","美短螺旋纹","鱼骨虎斑"];
+    const PUFF_EAR = ["尖立耳","圆萌耳","甜美折耳","俏皮卷耳"];
+    const PUFF_MTH = ["经典猫嘴","甜美微笑","俏皮吐舌","傲娇撇嘴","开心大笑","嘟嘴亲亲","小虎牙","惊讶O嘴"];
+    const PUFF_WH  = ["无胡须","纤细羽须","优雅微翘","软萌短须","长须猫爷"];
+    const PUFF_FH  = ["自动匹配","纯净无纹","羽化虎斑M纹","布偶羽化倒V","云朵额斑","额头爱心","呆萌八字眉"];
+    const PUFF_ACC = ["无配饰","金铃铛项圈","丝带蝴蝶结","头顶小橘子","头顶嫩竹叶","宝石小皇冠","头顶小雏菊","针织小围巾","法式贝雷帽","复古圆眼镜","天使光环"];
+    const PUFF_PRI = ["#F5A442","#DCE2E8","#101216","#FAF5EE","#EEDBC4","#EB8E3A","#8BB174","#E45238","#FCFBF8","#E69A4B","#FAF9F5","#FFE6EC","#E4C39C","#9B7454","#D96D36","#C88A4B","#EAA56C","#829FB5","#E9C78E","#FFFFFF","#D4A373","#A67C52","#6F4E37","#3B2F2F","#B8C4D0","#8E9AAF","#F6BD60","#F28482","#F5CAC3","#A8DADC","#CDB4DB","#FFE5B4"];
+    const PUFF_MK  = ["#CF621A","#7D8794","#1F2126","#5B4033","#B99B7C","#FBF7F0","#FAF8F2","#F6C84C","#C5732A","#F49CB2","#A87C51","#725138","#A34C28","#536E84","#BC8956","#3B271D"];
+    const PUFF_EYE = ["#4B9E56","#68A86E","#F4B83A","#56A4E8","#DF9832","#5A3D2B","#2E231D","#221D1A","#B94664","#281D16","#F4C948","#3B2820","#7D5A38","#4A7C59","#6D597A","#2B4C7E"];
+    function puffCrc7(p43){let c=0n;for(let i=42n;i>=0n;i--){const b=((p43>>i)&1n)^((c>>6n)&1n);c=((c<<1n)&0x7Fn)^(b!==0n?0x09n:0n);}return c&0x7Fn;}
+    function decodePuffCode(raw){
+      let s=(raw||"").trim().toUpperCase().replace(/[-\s]/g,"");
+      const ix=s.indexOf("CODE="); if(ix>=0) s=s.slice(ix+5);
+      s=s.replace(/O/g,"0").replace(/[IL]/g,"1");
+      if(s.length!==10) throw new Error("短码需为 10 位字符");
+      let f50=0n; for(const ch of s){const v=PUFF_B32.indexOf(ch); if(v<0) throw new Error("包含无效字符"); f50=(f50<<5n)|BigInt(v);}
+      let p=f50>>7n; if(puffCrc7(p)!==(f50&0x7Fn)) throw new Error("短码校验未通过");
+      const pop=(n)=>{const m=(1n<<BigInt(n))-1n;const v=Number(p&m);p>>=BigInt(n);return v;};
+      const mood=pop(3),chub=pop(2),acc=pop(3),fh=pop(3),wh=pop(3),mth=pop(3),ear=pop(2),eye=pop(4),mk=pop(4),pri=pop(5),pat=pop(5),sp=pop(4),ver=pop(2);
+      if(ver!==1) throw new Error("版本不支持");
+      return {code:s.slice(0,5)+"-"+s.slice(5),sp:PUFF_SP[sp]||"萌宠",pat:PUFF_PAT[pat]||"纯色",pri:PUFF_PRI[pri%32],mk:PUFF_MK[mk%16],eye:PUFF_EYE[eye%16],traits:[PUFF_EAR[ear],PUFF_MTH[mth],PUFF_WH[wh],PUFF_FH[fh],PUFF_ACC[acc]]};
+    }
+    function openShortCodeAdopt(raw){
+      const pop=document.getElementById("adopt-pop");
+      pop.style.display="flex";
+      const inp=document.getElementById("adopt-input");
+      if(raw) inp.value=raw.replace(/^#?code=/i,"");
+      try{
+        const d=decodePuffCode(inp.value);
+        inp.value=d.code;
+        document.getElementById("adopt-title").textContent=d.sp+" · "+d.pat;
+        document.getElementById("adopt-swatches").innerHTML=[d.pri,d.mk,d.eye].map(c=>`<span style="width:28px;height:28px;border-radius:999px;background:${c};border:2px solid rgba(27,21,18,0.16);display:inline-block;"></span>`).join("");
+        document.getElementById("adopt-traits").innerHTML=d.traits.map(t=>`<span style="background:rgba(27,21,18,0.07);padding:4px 10px;border-radius:999px;">${t}</span>`).join("");
+      }catch(e){
+        document.getElementById("adopt-title").textContent="✕ "+e.message;
+      }
+    }
+    function copyAdoptCode(){
+      const v=document.getElementById("adopt-input").value;
+      navigator.clipboard?.writeText(v);
+      const b=document.getElementById("adopt-copy-btn");
+      b.textContent="✓ 已复制！"; setTimeout(()=>b.textContent="📋 复制 10 位短码",1600);
+    }
+    window.addEventListener("load",()=>{ if(location.hash.toUpperCase().includes("CODE=")) openShortCodeAdopt(location.hash); });
+    window.addEventListener("hashchange",()=>{ if(location.hash.toUpperCase().includes("CODE=")) openShortCodeAdopt(location.hash); });
+  </script>
+  <script>
+    const PAT_NAMES = ["solid","tabby","tuxedo","patches","points","spots","bicolorTabby","goldenShaded","silverShaded","calico3","cow","bicolorPoints","wrinkled","bengal","tortie","mitted","masked","gradient"];
+    function normalizeSkinPkg(pkg, fallbackId, enName) {
+      const s = (pkg && pkg.style) ? pkg.style : (pkg || {});
+      const hx = (v, d) => { const c = String(v || d).replace("#", ""); return "#" + c.padEnd(6, "0").slice(0, 6).toUpperCase(); };
+      const pat = typeof s.pattern === "number" ? (PAT_NAMES[s.pattern] || "silverShaded") : (s.pattern || "silverShaded");
+      const fur = hx(s.fur, "DCE2E8");
+      let outline = hx(s.outline, "4A515B");
+      if (fur === "#050505" && outline === "#6B3E23") outline = "#3E4554";
+      return {
+        id: fallbackId || s.id || "imported",
+        name: s.name || "导入小猫",
+        en: enName || s.name || "Imported Cat",
+        animal: s.animal || "cat",
+        pattern: pat,
+        fur, fur2: hx(s.fur2, "7D8794"), fur3: hx(s.fur3, "F9FBFE"),
+        eye: hx(s.eye, "68A86E"), eye2: s.eye2 ? hx(s.eye2, "68A86E") : "",
+        pupil: hx(s.pupil, "141A10"), pupilSize: s.pupilSize || 0.72,
+        eyeSize: s.eyeSize || 1.0, eyeSpacing: s.eyeSpacing || 1.06,
+        inner: hx(s.inner, "F2B2B6"), accent: hx(s.accent, "8CBCE6"),
+        outline, outlineWidth: s.outlineWidth != null ? s.outlineWidth : 0.28,
+        faceWidth: s.faceWidth || 1.16, jawChub: s.jawChub != null ? s.jawChub : 0.82,
+        chub: s.chub || 1.26, head: s.head || 1.14, ears: s.ears || 0.68,
+        tail: s.tail || 0.94, fluff: s.fluff || 1.7, earType: s.earType || "round",
+        blush: s.blush !== false, whiskers: s.whiskers !== false,
+        plush: s.plush != null ? s.plush : 0.92,
+        photoBlend: s.photoBlend != null ? s.photoBlend : 0.75,
+        coatPngBase64: (pkg && pkg.coatPngBase64) || s.coatPngBase64 || ""
+      };
+    }
+    const REAL_SKINS = window.REAL_CAT_SKINS || {};
+    const REAL_FEATURED = [
+      ...(REAL_SKINS.tuanzi ? [normalizeSkinPkg(REAL_SKINS.tuanzi, "tuanzi_real", "Tuanzi (Silver)")] : []),
+      ...(REAL_SKINS.midnight ? [normalizeSkinPkg(REAL_SKINS.midnight, "midnight_real", "Midnight (Black)")] : [])
+    ];
+    const BREEDS = [
+      ...REAL_FEATURED,
+      ...window.CAT_CURSOR_SPEC.breeds,
+      { id: "tuxedo", name: "燕尾服黑猫", en: "Tuxedo", animal: "cat", pattern: "tuxedo", fur: "#22242A", fur2: "#FAF9F6", fur3: "#FAF9F6", eye: "#5CC46E", inner: "#E8A0A8", accent: "#E53955", outline: "#111216", faceWidth: 1.06, jawChub: 0.45, chub: 1.04, earType: "normal", blush: false },
+      { id: "siamese", name: "重点色暹罗", en: "Siamese", animal: "cat", pattern: "points", fur: "#F5ECE0", fur2: "#4A3628", fur3: "#FAF6F0", eye: "#4DA6FF", inner: "#C49E88", accent: "#4DA6FF", outline: "#33241A", faceWidth: 0.96, jawChub: 0.22, chub: 0.96, earType: "normal", blush: false },
+      { id: "calico", name: "经典三花", en: "Calico", animal: "cat", pattern: "calico3", fur: "#F08C2E", fur2: "#FFFFFF", fur3: "#282220", eye: "#62A858", inner: "#F4A6A6", accent: "#F08C2E", outline: "#2B1B12", faceWidth: 1.08, jawChub: 0.55, chub: 1.06, earType: "normal", blush: true },
+      { id: "fox", name: "小狐狸", en: "Fox", animal: "fox", pattern: "solid", fur: "#E66D28", fur2: "#FFF4E6", fur3: "#FFF4E6", eye: "#3C6E47", inner: "#FFF0DC", accent: "#E66D28", outline: "#3D1E0E", faceWidth: 0.96, jawChub: 0.15, chub: 0.98, earType: "normal", blush: false },
+      { id: "bunny", name: "垂耳兔", en: "Bunny", animal: "bunny", pattern: "solid", fur: "#FAF7F2", fur2: "#F4C2C8", fur3: "#FFFFFF", eye: "#C9526C", inner: "#F4B0B8", accent: "#E87A90", outline: "#4D3D38", faceWidth: 1.08, jawChub: 0.45, chub: 1.12, earType: "normal", blush: true },
+      { id: "bear", name: "棕小熊", en: "Bear", animal: "bear", pattern: "solid", fur: "#8F5A38", fur2: "#DFBE98", fur3: "#DFBE98", eye: "#2A1E18", inner: "#C48D64", accent: "#C47D4B", outline: "#2E1A0E", faceWidth: 1.16, jawChub: 0.65, chub: 1.18, earType: "round", blush: true }
+    ];
+    const TRAILS = window.CAT_CURSOR_SPEC.trails;
+
+    let curStyle = { ...BREEDS[0] };
+    let curTrail = "laser";
+    let followOn = window.innerWidth > 860;
+    let lang = "zh";
+
+    // Three real WebGL2 3D renderers: Gliding Story Cat, Workshop 3D Turntable, and Front-Facing 3D Cursor Follower!
+    const glidingCanvas = document.getElementById("gliding-cat3d");
+    const gliding3d = new Cat3DRenderer(glidingCanvas);
+    const wsCanvas = document.getElementById("ws-cat3d");
+    const ws3d = new Cat3DRenderer(wsCanvas);
+    const cursorCanvas = document.getElementById("cursor-cat3d");
+    const cursor3d = new Cat3DRenderer(cursorCanvas);
+    cursorCanvas.style.display = followOn ? "block" : "none";
+
+    // Pre-render REAL 3D portraits for every breed in the Skin Wall!
+    const thumbCache = {};
+    (function buildThumbs() {
+      const c = document.createElement("canvas"); c.width = 240; c.height = 220;
+      const r = new Cat3DRenderer(c);
+      if (r.ok) BREEDS.forEach(b => { thumbCache[b.id] = r.snapshot(b, "sit", -2.02); });
+    })();
+
+    // Fullscreen 2D overlay for trails, click paw-print ripples, hunting halo, hearts & interactive Yarn Ball!
+    const fx = document.getElementById("fx-overlay");
+    const fctx = fx.getContext("2d");
+    let dpr = window.devicePixelRatio || 1;
+    function resizeFx() {
+      dpr = window.devicePixelRatio || 1;
+      fx.width = window.innerWidth * dpr; fx.height = window.innerHeight * dpr;
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
+
+    // Gliding 3D Cat choreography state
+    const catLayer = document.getElementById("cat-layer");
+    const catPlace = document.getElementById("cat-place");
+    const stageBubble = document.getElementById("stage-bubble");
+    const gState = {
+      x: window.innerWidth * 0.5, y: window.innerHeight * 0.52, scale: 1.04,
+      gx: 50, gy: 52, gScale: 1.04,
+      heading: -2.02, act: "idle", actT: 0, hunt: false, huntT: 0, bubbleT: 0,
+      dragging: false, lastX: 0
+    };
+    const wsState = { heading: -2.02, dragging: false, lastX: 0 };
+
+    // Mouse + Fixed Front-Facing Follower.cs Physics State!
+    const mouse = { x: window.innerWidth * 0.56, y: 260, lx: window.innerWidth * 0.56, ly: 260, idle: 0 };
+    const cCat = {
+      x: window.innerWidth * 0.52, y: 220,
+      trailX: window.innerWidth * 0.56, trailY: 260,
+      heading: -2.15, wanted: -2.15, phase: 0, act: "idle", actT: 0, huntT: 0
+    };
+    const trailPts = [], ripples = [], hearts = [], revs = [];
+    let dirX = 0, runX = 0, runStart = 0, lastHeadClick = 0;
+
+    // Interactive Bouncing Yarn Ball!
+    const yarn = { on: false, x: 300, y: 260, vx: 380, vy: -220, spin: 0 };
+    window.tossYarn = () => {
+      yarn.on = true;
+      yarn.x = window.innerWidth * 0.5;
+      yarn.y = window.innerHeight * 0.36;
+      yarn.vx = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 240);
+      yarn.vy = -240 - Math.random() * 140;
+      sayStage("毛线球来啦！看我的眼神追踪 🧶", 2.8);
+    };
+
+    function sayStage(txt, sec = 3.0) {
+      stageBubble.textContent = txt;
+      stageBubble.classList.add("show");
+      gState.bubbleT = sec;
+    }
+
+    // Drag to rotate 360° or click to pet the gliding 3D cat!
+    let dragDist = 0;
+    glidingCanvas.addEventListener("pointerdown", e => { gState.dragging = true; gState.lastX = e.clientX; dragDist = 0; glidingCanvas.setPointerCapture(e.pointerId); });
+    glidingCanvas.addEventListener("pointermove", e => {
+      if (!gState.dragging) return;
+      const dx = e.clientX - gState.lastX; dragDist += Math.abs(dx);
+      gState.heading += dx * 0.015; gState.lastX = e.clientX;
+    });
+    glidingCanvas.addEventListener("pointerup", e => {
+      gState.dragging = false;
+      if (dragDist < 6) {
+        gState.act = "nuzzle"; gState.actT = 0;
+        for (let i = 0; i < 6; i++) hearts.push({ x: gState.x + (Math.random() - 0.5) * 90, y: gState.y - 60, vx: (Math.random() - 0.5) * 35, vy: -50 - Math.random() * 45, age: 0 });
+        sayStage("呼噜呼噜~ 亲密度 +3 💛", 2.2);
+      }
+    });
+    wsCanvas.addEventListener("pointerdown", e => { wsState.dragging = true; wsState.lastX = e.clientX; wsCanvas.setPointerCapture(e.pointerId); });
+    wsCanvas.addEventListener("pointermove", e => { if (!wsState.dragging) return; wsState.heading += (e.clientX - wsState.lastX) * 0.015; wsState.lastX = e.clientX; });
+    wsCanvas.addEventListener("pointerup", () => { wsState.dragging = false; });
+
+    // Scroll choreography: smoothly move the ONE living 3D cat across Hero -> Scene 2..6, hide cleanly on Skin Wall
+    const scenes = Array.from(document.querySelectorAll(".scene[data-gx]"));
+    const wallEl = document.getElementById("wall");
+    function updateScrollTargets() {
+      const wallTop = wallEl.getBoundingClientRect().top;
+      const hidden = wallTop < window.innerHeight * 0.55;
+      catLayer.classList.toggle("is-gone", hidden);
+      if (hidden) return;
+      const mid = window.innerHeight * 0.5;
+      let best = scenes[0], bestD = 1e9;
+      for (const sc of scenes) {
+        const r = sc.getBoundingClientRect();
+        const c = (r.top + r.bottom) * 0.5;
+        const d = Math.abs(c - mid);
+        if (d < bestD) { bestD = d; best = sc; }
+      }
+      gState.gx = parseFloat(best.dataset.gx || "50");
+      gState.gy = parseFloat(best.dataset.gy || "52");
+      gState.gScale = parseFloat(best.dataset.scale || "1");
+      if (gState.sceneId !== best.id) {
+        gState.sceneId = best.id;
+        gState.act = best.dataset.act || "idle";
+        gState.actT = 0;
+        gState.hunt = best.dataset.hunt === "1";
+        gState.heading = gState.gx > 60 ? -2.25 : (gState.gx < 40 ? -1.05 : -2.02);
+      }
+    }
+    window.addEventListener("scroll", updateScrollTargets, { passive: true });
+    window.addEventListener("resize", updateScrollTargets);
+    updateScrollTargets();
+
+    // Controls rendering
+    function renderUI() {
+      document.getElementById("hero-breed-dots").innerHTML = BREEDS.slice(0, 7).map(b =>
+        `<button class="breed-dot ${curStyle.id === b.id ? 'on' : ''}" title="${b.name}" style="background:linear-gradient(135deg,${b.fur} 55%,${b.fur2} 55%)" onclick="selectBreed('${b.id}')"></button>`
+      ).join("");
+      document.getElementById("hero-trail-pills").innerHTML = TRAILS.slice(0, 4).map(t =>
+        `<button class="pill sm ${curTrail === t.id ? 'on' : 'pill-soft'}" onclick="selectTrail('${t.id}')">${t.name}</button>`
+      ).join("");
+      document.getElementById("skin-wall").innerHTML = BREEDS.map(b => `
+        <div class="skin-card ${curStyle.id === b.id ? 'on' : ''}" onclick="selectBreed('${b.id}')">
+          <img src="${thumbCache[b.id] || ''}" alt="${b.name}" />
+          <div class="sk-name">${lang === "zh" ? b.name : b.en}</div>
+          <div class="sk-sub">${b.pattern}</div>
+        </div>
+      `).join("");
+      const sw = [["背毛", curStyle.fur], ["斑纹", curStyle.fur2], ["肚白", curStyle.fur3], ["瞳色", curStyle.eye]];
+      document.getElementById("photo-swatches").innerHTML = sw.map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join("");
+    }
+
+    window.selectBreed = id => { const b = BREEDS.find(x => x.id === id); if (b) { curStyle = { ...b }; renderUI(); sayStage("换装：" + b.name + " ✨", 2.0); } };
+    window.selectTrail = id => { curTrail = id; renderUI(); };
+    window.playStageAct = (act, msg) => { gState.act = act; gState.actT = 0; gState.hunt = false; if (msg) sayStage(msg, 2.5); };
+    window.triggerHunt = () => { gState.huntT = 2.6; cCat.huntT = 2.6; gState.act = "pounce"; gState.actT = 0; sayStage("波霸眼锁定光标啦！👀", 2.6); };
+    window.triggerPomoDemo = () => { gState.act = "pounce"; gState.actT = 0; sayStage("该休息啦，起身接杯水~ (+15 XP)", 3.8); };
+    window.demoPawClick = (right, e) => {
+      const r = e.target.getBoundingClientRect();
+      ripples.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, age: 0, right });
+      gState.act = right ? "rightPaw" : "leftPaw"; gState.actT = 0;
+    };
+    window.toggleFollow = () => {
+      followOn = !followOn;
+      cursorCanvas.style.display = followOn ? "block" : "none";
+      const nb = document.getElementById("follow-btn");
+      const hb = document.getElementById("hero-follow-cta");
+      nb.classList.toggle("on", followOn);
+      nb.textContent = followOn ? (lang === "zh" ? "3D 追鼠标: 开" : "3D Cursor: ON") : (lang === "zh" ? "3D 追鼠标: 关" : "3D Cursor: OFF");
+      hb.textContent = followOn ? (lang === "zh" ? "✓ 3D 小猫正在追你鼠标" : "✓ 3D Cat Following You") : (lang === "zh" ? "🐾 开启 3D 追光标试玩" : "🐾 Try 3D Cat Cursor");
+      if (followOn) {
+        cCat.x = mouse.x - 26; cCat.y = mouse.y - 16;
+        cCat.trailX = mouse.x; cCat.trailY = mouse.y;
+        cCat.heading = cCat.wanted = -2.15;
+        sayStage("3D 小猫已跳到你鼠标旁！双击猫头试便签~", 3.2);
+      }
+    };
+
+    // Quick Notes & Eye Care demos
+    const notePop = document.getElementById("note-pop");
+    window.openNoteDemo = (x, y) => {
+      notePop.style.left = Math.min(window.innerWidth - 340, Math.max(14, (x || window.innerWidth * 0.5) - 160)) + "px";
+      notePop.style.top = Math.min(window.innerHeight - 250, Math.max(78, (y || 210) + 18)) + "px";
+      notePop.classList.add("open");
+    };
+    window.closeNoteDemo = () => notePop.classList.remove("open");
+    window.copySnippet = txt => {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      document.getElementById("copy-msg").textContent = "✓ 已复制：" + txt;
+      setTimeout(() => { document.getElementById("copy-msg").textContent = ""; closeNoteDemo(); }, 550);
+    };
+    let eyeTimer = null, eyeLeft = 20;
+    window.openEyeDemo = () => {
+      eyeLeft = 20; document.getElementById("eye-sec").textContent = "20s";
+      document.getElementById("eyecare-demo").classList.add("open");
+      clearInterval(eyeTimer);
+      eyeTimer = setInterval(() => {
+        eyeLeft--;
+        if (eyeLeft <= 0) { closeEyeDemo(); sayStage("眼睛放松好啦，亲密度 +5~", 3.0); }
+        else document.getElementById("eye-sec").textContent = eyeLeft + "s";
+      }, 1000);
+    };
+    window.closeEyeDemo = () => { clearInterval(eyeTimer); document.getElementById("eyecare-demo").classList.remove("open"); };
+    window.addEventListener("keydown", e => { if (e.key === "Escape") { closeEyeDemo(); closeNoteDemo(); } });
+
+    // ZH / EN switch
+    const EN = {
+      "nav.story": "Story", "nav.skins": "3D Skins", "nav.skills": "Skills", "nav.dl": "Win & Mac", "nav.get": "Download",
+      "hero.kicker": "✨ Live WebGL2 3D Shader · Drag to spin · Pet its head · Shake mouse for Boba Eyes",
+      "hero.dl": "⬇ Free Download (Win & Mac)", "hero.tryCursor": "🐾 Try 3D Cat Cursor", "hero.yarn": "🧶 Toss Yarn Ball",
+      "hero.pickCoat": "3D Coat",
+      "s1.h": "Flick the mouse — instant Boba-Eye hunting.", "s2.h": "Every click pops a soft paw-print ripple.",
+      "s3.h": "Higher intimacy unlocks habits & new 3D moves.", "s4.h": "Quiet while you focus, helpful when it counts.",
+      "s5.h": "OBS Chroma co-host & automatic Game Mode.",
+      "wall.h": "New coat, same 3D cat.", "plug.h": "1.38 MB core. Toggle only what you want.", "dl.h": "Pick your system. It's free."
+    };
+    const ZH = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => ZH[el.dataset.i18n] = el.textContent);
+    window.toggleLang = () => {
+      lang = lang === "zh" ? "en" : "zh";
+      document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "中文";
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; el.textContent = lang === "en" ? (EN[k] || ZH[k]) : ZH[k]; });
+      document.querySelector("[data-i18n-html='hero.h1']").innerHTML = lang === "en"
+        ? `A 1.38 MB 3D Cat,<br/>Chasing Your Cursor Everywhere.`
+        : `一只 1.38 MB 的 3D 小猫，<br/>追着你的光标满屏跑。`;
+      renderUI();
+    };
+
+    // Photo-to-3D Workshop + .catcursor Import (with coatPngBase64 rendering!)
+    const rgbHex = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+    function handlePhoto(file) {
+      if (!file) return;
+      const lower = (file.name || "").toLowerCase();
+      if (lower.endsWith(".catcursor") || lower.endsWith(".json")) {
+        const rd = new FileReader();
+        rd.onload = () => {
+          try {
+            const parsed = JSON.parse(rd.result);
+            curStyle = normalizeSkinPkg(parsed, "imported_" + Date.now().toString(36));
+            document.getElementById("skin-name").value = curStyle.name;
+            renderUI();
+            sayStage("已导入皮肤包：" + curStyle.name + " ✨", 2.8);
+          } catch (err) {
+            sayStage("皮肤包解析失败，请确认是有效的 .catcursor 文件", 3.0);
+          }
+        };
+        rd.readAsText(file, "utf-8");
+        return;
+      }
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"), w = 96, h = Math.max(48, Math.round(img.height / img.width * 96));
+        c.width = w; c.height = h; const g = c.getContext("2d"); g.drawImage(img, 0, 0, w, h);
+        const d = g.getImageData(0, 0, w, h).data, pts = [];
+        for (let y = Math.floor(h * 0.12); y < h * 0.88; y += 2) {
+          for (let x = Math.floor(w * 0.15); x < w * 0.85; x += 2) {
+            const i = (y * w + x) * 4; if (d[i + 3] < 180) continue;
+            const r = d[i], gr = d[i + 1], b = d[i + 2], lum = 0.299 * r + 0.587 * gr + 0.114 * b;
+            if (lum > 246) continue;
+            pts.push({ r, g: gr, b, lum, sat: Math.max(r, gr, b) - Math.min(r, gr, b) });
+          }
+        }
+        if (pts.length > 20) {
+          pts.sort((a, b) => a.lum - b.lum);
+          const dk = pts[Math.floor(pts.length * 0.18)], md = pts[Math.floor(pts.length * 0.52)], lt = pts[Math.floor(pts.length * 0.88)];
+          const viv = [...pts].sort((a, b) => b.sat - a.sat)[0];
+          curStyle = {
+            ...curStyle, id: "custom-photo", animal: "cat",
+            name: document.getElementById("skin-name").value || "我的专属小猫", en: "My Cat",
+            fur: rgbHex(md.r, md.g, md.b), fur2: rgbHex(dk.r, dk.g, dk.b),
+            fur3: rgbHex(Math.min(255, lt.r + 12), Math.min(255, lt.g + 10), Math.min(255, lt.b + 8)),
+            eye: viv && viv.sat > 45 ? rgbHex(viv.r, viv.g, viv.b) : curStyle.eye,
+            accent: rgbHex(md.r, md.g, md.b)
+          };
+          renderUI();
+        }
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+    document.getElementById("photo-input").addEventListener("change", e => handlePhoto(e.target.files[0]));
+    const dz = document.getElementById("photo-drop");
+    dz.addEventListener("dragover", e => e.preventDefault());
+    dz.addEventListener("drop", e => { e.preventDefault(); handlePhoto(e.dataTransfer.files[0]); });
+
+    window.exportSkin = () => {
+      const clean = h => (h || "#F5BE68").replace("#", "").toUpperCase();
+      const name = (document.getElementById("skin-name").value || curStyle.name).trim();
+      const pkg = {
+        format: "catcursor-skin-v1", exportedAt: new Date().toISOString(),
+        style: {
+          id: "WEB-" + Math.random().toString(16).slice(2, 10).toUpperCase(), name,
+          animal: curStyle.animal || "cat", pattern: curStyle.pattern || "goldenShaded",
+          fur: clean(curStyle.fur), fur2: clean(curStyle.fur2), fur3: clean(curStyle.fur3),
+          eye: clean(curStyle.eye), eye2: curStyle.eye2 ? clean(curStyle.eye2) : "", pupil: clean(curStyle.pupil || "111111"), inner: clean(curStyle.inner),
+          outline: clean(curStyle.outline), outlineWidth: curStyle.outlineWidth != null ? curStyle.outlineWidth : 0.28, accent: clean(curStyle.accent),
+          faceWidth: curStyle.faceWidth || 1.18, jawChub: curStyle.jawChub != null ? curStyle.jawChub : 0.85,
+          chub: curStyle.chub || 1.14, earType: curStyle.earType || "round", blush: !!curStyle.blush, plush: curStyle.plush != null ? curStyle.plush : 0.78,
+          photoBlend: curStyle.coatPngBase64 ? (curStyle.photoBlend != null ? curStyle.photoBlend : 0.75) : 0, word: "MEOW!"
+        }
+      };
+      if (curStyle.coatPngBase64) pkg.coatPngBase64 = curStyle.coatPngBase64;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" }));
+      a.download = name + ".catcursor"; a.click();
+    };
+
+    // Mouse Input (Shake-to-Hunt, Trails, Click Paw Ripples, Double-Click Cat Head)
+    window.addEventListener("mousemove", e => {
+      const now = performance.now() / 1000;
+      const dx = e.clientX - mouse.lx, dy = e.clientY - mouse.ly;
+      mouse.x = mouse.lx = e.clientX; mouse.y = mouse.ly = e.clientY; mouse.idle = 0;
+      if (dx !== 0) {
+        if (dx * dirX < 0) {
+          if (Math.abs(runX) > 16 && now - runStart < 0.55) revs.push({ t: now });
+          runX = 0; runStart = now;
+        }
+        if (runX === 0) runStart = now;
+        runX += dx; dirX = dx;
+      }
+      while (revs.length && now - revs[0].t > 1.0) revs.shift();
+      if (revs.length >= 3 && gState.huntT <= 0.1) { revs.length = 0; triggerHunt(); }
+      if (Math.hypot(dx, dy) > 2.5) { trailPts.push({ x: mouse.x, y: mouse.y, age: 0 }); if (trailPts.length > 26) trailPts.shift(); }
+    });
+
+    window.addEventListener("mousedown", e => {
+      ripples.push({ x: e.clientX, y: e.clientY, age: 0, right: e.button === 2 });
+      cCat.act = e.button === 2 ? "rightPaw" : "leftPaw"; cCat.actT = 0;
+      if (yarn.on && Math.hypot(e.clientX - yarn.x, e.clientY - yarn.y) < 34) {
+        yarn.vx = (Math.random() - 0.5) * 650; yarn.vy = -420;
+      }
+      const now = performance.now() / 1000;
+      if (followOn && Math.hypot(e.clientX - cCat.x, e.clientY - (cCat.y - 26)) < 44) {
+        if (now - lastHeadClick < 0.45) { lastHeadClick = 0; openNoteDemo(e.clientX, e.clientY); }
+        else lastHeadClick = now;
+      }
+    });
+
+    function drawPaw(ctx, x, y, r, color, fade, whiteHalo) {
+      ctx.save(); ctx.globalAlpha = fade;
+      if (whiteHalo) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath(); ctx.ellipse(x, y + r * 0.2, r * 0.85, r * 0.66, 0, 0, Math.PI * 2); ctx.fill();
+        [[-0.82, -0.62], [-0.28, -0.96], [0.28, -0.96], [0.82, -0.62]].forEach(([ox, oy]) => { ctx.beginPath(); ctx.arc(x + ox * r, y + oy * r, r * 0.38, 0, Math.PI * 2); ctx.fill(); });
+      }
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.ellipse(x, y + r * 0.2, r * 0.68, r * 0.50, 0, 0, Math.PI * 2); ctx.fill();
+      [[-0.82, -0.62], [-0.28, -0.96], [0.28, -0.96], [0.82, -0.62]].forEach(([ox, oy]) => { ctx.beginPath(); ctx.arc(x + ox * r, y + oy * r, r * 0.28, 0, Math.PI * 2); ctx.fill(); });
+      ctx.restore();
+    }
+
+    // Main 60fps Loop
+    let lastMs = performance.now();
+    function tick(nowMs) {
+      const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastMs) / 1000));
+      lastMs = nowMs;
+      const time = nowMs / 1000;
+      mouse.idle += dt;
+
+      // 1. Gliding 3D Cat smooth spring interpolation across scenes!
+      const glLerp = 1 - Math.exp(-8.5 * dt);
+      gState.x += (window.innerWidth * gState.gx / 100 - gState.x) * glLerp;
+      gState.y += (window.innerHeight * gState.gy / 100 - gState.y) * glLerp;
+      gState.scale += (gState.gScale - gState.scale) * glLerp;
+      catPlace.style.transform = `translate3d(${gState.x.toFixed(1)}px, ${gState.y.toFixed(1)}px, 0) scale(${gState.scale.toFixed(3)})`;
+      gState.actT += dt;
+      if (gState.huntT > 0) gState.huntT = Math.max(0, gState.huntT - dt);
+      if (gState.bubbleT > 0) { gState.bubbleT = Math.max(0, gState.bubbleT - dt); if (gState.bubbleT <= 0) stageBubble.classList.remove("show"); }
+      if ((gState.act === "leftPaw" || gState.act === "rightPaw") && gState.actT > 0.42) gState.act = "idle";
+      if (gState.act === "nuzzle" && gState.actT > 2.0 && gState.sceneId === "top") gState.act = "idle";
+
+      if (!catLayer.classList.contains("is-gone")) {
+        const focusX = yarn.on ? yarn.x : mouse.x;
+        const focusY = yarn.on ? yarn.y : mouse.y;
+        const gx = Math.max(-1, Math.min(1, (focusX - gState.x) / 340));
+        const gy = Math.max(-1, Math.min(1, (gState.y - 35 - focusY) / 280));
+        gliding3d.render({
+          style: curStyle, act: gState.act, t: gState.actT, time, heading: gState.heading,
+          phase: (time * 1.5) % 1, eyeLookX: gx * 0.28, eyeLookY: gy * 0.22,
+          trackYaw: gx * 0.26, trackPitch: gy * 0.16,
+          preyFocus: (gState.hunt || gState.huntT > 0 || yarn.on) ? 1.0 : 0.25
+        });
+      }
+
+      // 2. Workshop 3D Turntable (only render when visible in viewport)
+      const wr = wsCanvas.getBoundingClientRect();
+      if (wr.bottom > 0 && wr.top < window.innerHeight) {
+        if (!wsState.dragging) wsState.heading += dt * 0.22;
+        ws3d.render({ style: curStyle, act: "sit", t: time, time, heading: wsState.heading, phase: 0, shadow: 0.9, preyFocus: 0.3 });
+      }
+
+      // 3. FIXED FRONT-FACING 3D Cursor Follower Cat (exact Follower.cs leash + ProjectGround!)
+      if (cCat.huntT > 0) cCat.huntT = Math.max(0, cCat.huntT - dt);
+      if (followOn) {
+        const kScale = 0.68;
+        // Leash dragged behind mouse in y-UP coordinates (so cat faces direction of motion, NEVER stuck facing away!)
+        const lx = mouse.x - cCat.trailX, ly = -(mouse.y - cCat.trailY);
+        const leash = Math.hypot(lx, ly), reach = 14 * kScale;
+        if (leash > reach) {
+          cCat.trailX = mouse.x - (lx / leash) * reach;
+          cCat.trailY = mouse.y + (ly / leash) * reach;
+          let rawAngle = Math.atan2(ly / 0.62, lx);
+          // Keep face visible: bias slightly toward front 3/4 view when chasing gently upward!
+          if (rawAngle > 0.45 && rawAngle < Math.PI - 0.45) rawAngle = rawAngle < Math.PI / 2 ? 0.38 : Math.PI - 0.38;
+          cCat.wanted = rawAngle;
+        } else if (mouse.idle > 0.28) {
+          // Immediately settle into adorable 3/4 FRONT view facing the viewer!
+          cCat.wanted = Math.cos(cCat.wanted) <= 0 ? -2.35 : -0.8;
+        }
+        let turn = cCat.wanted - cCat.heading;
+        while (turn > Math.PI) turn -= Math.PI * 2;
+        while (turn < -Math.PI) turn += Math.PI * 2;
+        // Always turn through the FRONT arc so its face stays visible!
+        if (Math.abs(turn) > 2.2 && Math.sin(cCat.wanted) < 0.4 && Math.sin(cCat.heading + turn / 2) > 0.1)
+          turn -= turn > 0 ? Math.PI * 2 : -Math.PI * 2;
+        cCat.heading += turn * (1 - Math.exp(-15 * dt));
+
+        // Exact Rig.ProjectGround: paws rest right at mouse pointer, body sits ABOVE/BEHIND so face looks right at you!
+        const gxOff = Math.cos(cCat.heading) * 33 * kScale;
+        const gyOff = -Math.sin(cCat.heading) * 33 * 0.42 * kScale; // DOM y-DOWN: sin(-2.1)<0 => gyOff>0 => targetY = mouse.y - gyOff (ABOVE pointer!)
+        const ex = (mouse.x - gxOff) - cCat.x;
+        const ey = (mouse.y - gyOff) - cCat.y;
+        const fPull = 1 - Math.exp(-11 * dt);
+        cCat.x += ex * fPull; cCat.y += ey * fPull;
+        const sp = Math.hypot(ex * fPull / dt, ey * fPull / dt);
+
+        cCat.actT += dt;
+        const timedDone = (cCat.act === "leftPaw" || cCat.act === "rightPaw") ? cCat.actT > 0.38 : true;
+        if (timedDone) {
+          if (sp > 230) cCat.act = "run";
+          else if (sp > 26) cCat.act = "walk";
+          else if (mouse.idle > 4.5) cCat.act = "sit";
+          else cCat.act = "idle";
+        }
+        cCat.phase = (cCat.phase + (cCat.act === "run" ? 2.7 : 1.7) * dt) % 1;
+        // Ground origin in 240x220 canvas is (120, 58 from bottom => 162 from top) => scaled to 158x145 is (79, 107)
+        cursorCanvas.style.transform = `translate3d(${Math.round(cCat.x - 79)}px, ${Math.round(cCat.y - 107)}px, 0)`;
+        const gx = Math.max(-1, Math.min(1, (mouse.x - cCat.x) / 80));
+        const gy = Math.max(-1, Math.min(1, (cCat.y - 26 - mouse.y) / 80));
+        cursor3d.render({
+          style: curStyle, act: cCat.act, t: cCat.actT, time, heading: cCat.heading,
+          phase: cCat.phase, shadow: 0.72, eyeLookX: gx * 0.25, eyeLookY: gy * 0.20,
+          trackYaw: gx * 0.22, trackPitch: gy * 0.16, preyFocus: cCat.huntT > 0 ? 1 : (curTrail === "laser" ? 0.75 : 0.25)
+        });
+      }
+
+      // 4. Render 2D FX: Yarn Ball, Trails, Paw-Print Click Ripples, Hearts & Hunting Halo
+      fctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      if (yarn.on) {
+        yarn.vy += 860 * dt;
+        yarn.x += yarn.vx * dt; yarn.y += yarn.vy * dt;
+        yarn.spin += yarn.vx * dt / 22;
+        if (yarn.x < 24) { yarn.x = 24; yarn.vx = Math.abs(yarn.vx) * 0.78; }
+        if (yarn.x > window.innerWidth - 24) { yarn.x = window.innerWidth - 24; yarn.vx = -Math.abs(yarn.vx) * 0.78; }
+        if (yarn.y > window.innerHeight - 26) { yarn.y = window.innerHeight - 26; yarn.vy = -Math.abs(yarn.vy) * 0.72; yarn.vx *= 0.94; }
+        if (Math.hypot(mouse.x - yarn.x, mouse.y - yarn.y) < 30) { yarn.vx += (yarn.x - mouse.x) * 18; yarn.vy = -260; }
+        fctx.save(); fctx.translate(yarn.x, yarn.y); fctx.rotate(yarn.spin);
+        fctx.fillStyle = "#E53955"; fctx.strokeStyle = "#1B1512"; fctx.lineWidth = 3;
+        fctx.beginPath(); fctx.arc(0, 0, 20, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+        fctx.strokeStyle = "rgba(255,255,255,0.5)"; fctx.lineWidth = 2;
+        for (let i = -1; i <= 1; i++) { fctx.beginPath(); fctx.arc(i * 6, 0, 14, -1, 1); fctx.stroke(); }
+        fctx.restore();
+      }
+
+      for (let i = trailPts.length - 1; i >= 0; i--) { trailPts[i].age += dt; if (trailPts[i].age > 0.4) trailPts.splice(i, 1); }
+      if (curTrail === "laser") {
+        for (let i = 1; i < trailPts.length; i++) {
+          const life = 1 - trailPts[i].age / 0.4;
+          fctx.strokeStyle = `rgba(229,57,85,${life * 0.72})`; fctx.lineWidth = 4.2 * life + 1.2; fctx.lineCap = "round";
+          fctx.beginPath(); fctx.moveTo(trailPts[i - 1].x, trailPts[i - 1].y); fctx.lineTo(trailPts[i].x, trailPts[i].y); fctx.stroke();
+        }
+        fctx.fillStyle = "rgba(229,57,85,0.26)"; fctx.beginPath(); fctx.arc(mouse.x, mouse.y, 10, 0, Math.PI * 2); fctx.fill();
+        fctx.fillStyle = "#FF3655"; fctx.beginPath(); fctx.arc(mouse.x, mouse.y, 4.4, 0, Math.PI * 2); fctx.fill();
+      } else if (curTrail === "ribbon") {
+        const cols = ["#FF6C8A", "#FFC25C", "#78D79B", "#69B9FF", "#C487FF"];
+        for (let i = 1; i < trailPts.length; i++) {
+          const life = 1 - trailPts[i].age / 0.4;
+          fctx.strokeStyle = cols[i % cols.length]; fctx.globalAlpha = life * 0.85; fctx.lineWidth = 6 * life + 1; fctx.lineCap = "round";
+          fctx.beginPath(); fctx.moveTo(trailPts[i - 1].x, trailPts[i - 1].y); fctx.lineTo(trailPts[i].x, trailPts[i].y); fctx.stroke();
+        }
+        fctx.globalAlpha = 1;
+      } else if (curTrail === "wand") {
+        for (let i = 1; i < trailPts.length; i++) {
+          const life = 1 - trailPts[i].age / 0.4;
+          fctx.strokeStyle = `rgba(255,130,165,${life * 0.78})`; fctx.lineWidth = 3 * life + 0.8; fctx.lineCap = "round";
+          fctx.beginPath(); fctx.moveTo(trailPts[i - 1].x, trailPts[i - 1].y); fctx.lineTo(trailPts[i].x, trailPts[i].y); fctx.stroke();
+        }
+        fctx.strokeStyle = "#8C5E3C"; fctx.lineWidth = 2.6; fctx.beginPath(); fctx.moveTo(mouse.x + 3, mouse.y + 3); fctx.lineTo(mouse.x + 22, mouse.y + 22); fctx.stroke();
+        fctx.fillStyle = "#F5C842"; fctx.beginPath(); fctx.arc(mouse.x + 3, mouse.y + 3, 3.6, 0, Math.PI * 2); fctx.fill();
+      } else if (curTrail === "paws") {
+        for (let i = 0; i < trailPts.length; i += 2) {
+          const n = trailPts[i], life = 1 - n.age / 0.4;
+          drawPaw(fctx, n.x, n.y - n.age * 16, 5.2 * (0.65 + 0.35 * life), curStyle.accent, life * 0.8, false);
+        }
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i]; r.age += dt;
+        if (r.age >= 0.72) { ripples.splice(i, 1); continue; }
+        const k = r.age / 0.72, ease = 1 - Math.pow(1 - k, 3), fade = k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8;
+        const col = r.right ? "#4DA6FF" : curStyle.accent;
+        const rad = 11 + 38 * ease;
+        fctx.save(); fctx.globalAlpha = fade;
+        fctx.strokeStyle = "#FFFFFF"; fctx.lineWidth = 4.6 - 1.8 * k; fctx.beginPath(); fctx.arc(r.x, r.y, rad, 0, Math.PI * 2); fctx.stroke();
+        fctx.strokeStyle = col; fctx.lineWidth = 2.6 - 1.0 * k; fctx.beginPath(); fctx.arc(r.x, r.y, rad, 0, Math.PI * 2); fctx.stroke();
+        fctx.restore();
+        drawPaw(fctx, r.x, r.y - (8 + 22 * ease), 9.5 + 2.5 * ease, col, fade * 0.94, true);
+      }
+
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i]; h.age += dt; h.x += h.vx * dt; h.y += h.vy * dt;
+        if (h.age > 1.1) { hearts.splice(i, 1); continue; }
+        fctx.save(); fctx.globalAlpha = 1 - h.age / 1.1; fctx.font = "20px sans-serif"; fctx.fillText("💖", h.x, h.y); fctx.restore();
+      }
+
+      const hp = Math.max(gState.huntT, cCat.huntT);
+      if (hp > 0) {
+        const w = (nowMs / 420) % 1;
+        fctx.strokeStyle = `rgba(255,200,56,${(1 - w) * Math.min(1, hp)})`; fctx.lineWidth = 3.2;
+        fctx.beginPath(); fctx.arc(mouse.x, mouse.y, 16 + 34 * w, 0, Math.PI * 2); fctx.stroke();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    renderUI();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
