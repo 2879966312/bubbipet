@@ -673,18 +673,29 @@
       document.getElementById("hero-trail-pills").innerHTML = TRAILS.slice(0, 4).map(t =>
         `<button class="pill sm ${curTrail === t.id ? 'on' : 'pill-soft'}" onclick="selectTrail('${t.id}')">${t.name}</button>`
       ).join("");
-      document.getElementById("skin-wall").innerHTML = BREEDS.map(b => `
+      document.getElementById("skin-wall").innerHTML = BREEDS.map(b => b.hiddenReward ? `
+        <div class="skin-card" onclick="selectBreed('${b.id}')" style="border-style:dashed;border-color:rgba(244,154,50,0.55);background:linear-gradient(145deg,rgba(255,246,225,0.14),rgba(232,106,66,0.12));">
+          <div style="width:96px;height:96px;margin:10px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FFE08A,#E86A42);box-shadow:0 10px 24px rgba(232,106,66,0.32);font-size:46px;font-weight:900;color:#FFFBF2;">?</div>
+          <div class="sk-name">神秘隐藏福利款</div>
+          <div class="sk-sub">🎁 活动 / 任务解锁 · 敬请期待</div>
+        </div>
+      ` : `
         <div class="skin-card ${curStyle.id === b.id ? 'on' : ''}" onclick="selectBreed('${b.id}')">
-          <img src="${thumbCache[b.id] || ''}" alt="${b.name}" />
+          <img src="./assets/cards/${b.id}.png" onerror="this.src=thumbCache['${b.id}']||''" alt="${b.name}" style="object-fit:contain;" />
           <div class="sk-name">${lang === "zh" ? b.name : b.en}</div>
-          <div class="sk-sub">${b.hiddenReward ? "🎁 隐藏福利款 · 活动解锁" : b.animal === "bunny" ? "软萌垂耳兔" : b.animal === "fox" ? "圆耳小狐狸" : b.animal === "bear" ? "蜜糖小熊" : "专属萌宠"}</div>
+          <div class="sk-sub">${b.animal === "bunny" ? "软萌垂耳兔" : b.animal === "fox" ? "圆耳小狐狸" : b.animal === "bear" ? "蜜糖小熊" : b.animal === "panda" ? "国宝熊猫" : b.animal === "hamster" ? "鼓腮仓鼠" : b.animal === "dog" ? "元气萌犬" : "客户端同款 3D"}</div>
         </div>
       `).join("");
       const sw = [["背毛", curStyle.fur], ["斑纹", curStyle.fur2], ["肚白", curStyle.fur3], ["瞳色", curStyle.eye]];
       document.getElementById("photo-swatches").innerHTML = sw.map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join("");
     }
 
-    window.selectBreed = id => { const b = BREEDS.find(x => x.id === id); if (b) { curStyle = { ...b }; renderUI(); sayStage(b.hiddenReward ? "客户端隐藏福利款，敬请期待任务解锁" : "换装：" + b.name + " ✨", 2.0); } };
+    window.selectBreed = id => {
+      const b = BREEDS.find(x => x.id === id);
+      if (!b) return;
+      if (b.hiddenReward) { sayStage("🎁 神秘隐藏福利款 · 后续完成任务/活动即可解锁，敬请期待！", 3.0); return; }
+      curStyle = { ...b }; renderUI(); sayStage("换装：" + b.name + " ✨", 2.0);
+    };
     window.selectTrail = id => { curTrail = id; renderUI(); };
     window.playStageAct = (act, msg) => { gState.act = act; gState.actT = 0; gState.hunt = false; if (msg) sayStage(msg, 2.5); };
     window.triggerHunt = () => { gState.huntT = 2.6; cCat.huntT = 2.6; gState.act = "pounce"; gState.actT = 0; sayStage("波霸眼锁定光标啦！👀", 2.6); };

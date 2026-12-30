@@ -14,9 +14,9 @@ export async function onRequestGet(context) {
 
   const url = new URL(request.url);
   const key = (url.searchParams.get("key") || request.headers.get("x-admin-key") || "").trim();
-  const expected = (env && env.ADMIN_KEY) ? String(env.ADMIN_KEY) : "bubbi2026";
-  if (key !== expected) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers });
+  const expected = (env && env.ADMIN_KEY) ? String(env.ADMIN_KEY) : "";
+  if (!expected || key !== expected) {
+    return new Response(JSON.stringify({ ok: false, error: expected ? "unauthorized" : "ADMIN_KEY not configured" }), { status: 401, headers });
   }
 
   if (!env || !env.DB) {
