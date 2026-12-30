@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "1.0.0",
+  "LatestVersion": "2.0.0",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v1.0.0 正式版：支持水彩布偶/渐层花纹、10 款精致配饰、10 位离线短码扫码领养与录屏截图一键隐身。",
+  "ReleaseNotes": "波比萌宠 v2.0.0 纯原生 Rust + Direct3D 11 + Tauri v2 正式版：仅 3.3 MB，彻底告别 .NET 依赖，双击即开，100% 保留全部 10 大物种、水彩花纹、10 款配饰、10 位离线短码与录屏隐身！",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
