@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.0.3",
+  "LatestVersion": "2.0.4",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v2.0.3（3.45 MB 纯原生 Rust 免环境版）：新增独立左下角「设置」板块并优化导航分区，修复官网下载文件名与演示小猫停驻平滑度，补齐 SHA-256 哈希校验与 macOS 原生构建流程。",
+  "ReleaseNotes": "波比萌宠 v2.0.4：全新高颜值暖色盲盒风更新弹窗（告别系统原生弹窗）、新增每日自动后台检查更新与设置小红点提醒、同步修复官网 3D 小猫显示与极简 AI 安装指令。",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
