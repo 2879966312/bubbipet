@@ -8,7 +8,7 @@
 /site.css
   Cache-Control: public, max-age=3600
 
-/cat3d.js
+/puff3d.js
   Cache-Control: public, max-age=3600
 
 /spec.js
@@ -16,17 +16,13 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=3600
-
-/llms-full.txt
-  Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=300
 
 /downloads/*.exe
   Content-Type: application/octet-stream
-  Content-Disposition: attachment; filename="CatCursor-Windows-x64.exe"
-  Cache-Control: public, max-age=86400
+  Content-Disposition: attachment; filename="BubbiPet-Windows-x64.exe"
+  Cache-Control: public, max-age=60, must-revalidate
 
 /downloads/SHA256SUMS.txt
   Content-Type: text/plain; charset=utf-8
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=60, must-revalidate

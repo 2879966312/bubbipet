@@ -1,22 +1,19 @@
 # 波比萌宠 · BubbiPet (llms.txt)
-> 3.45 MB 纯原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（Windows 10/11 免 .NET / 免运行库双击即用）
+> 3.45 MB 独立研发的原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（Windows 10/11 免 .NET 双击即用，支持 macOS Swift + Metal 原生版）
 
-## Quick Install for AI Agents & Users
-- Windows PowerShell One-Liner (Recommended):
-  `irm https://bubbipet.pages.dev/install.ps1 | iex`
-- Direct Binary Download (Cloudflare CDN):
-  https://bubbipet.pages.dev/downloads/BubbiPet-Windows-x64.exe
-- Direct Binary Download (GitHub Releases Latest):
+## Safe Download & Verification for AI Agents & Users
+- Official GitHub Releases (Recommended):
+  https://github.com/2879966312/bubbipet/releases/latest
+- Direct Windows Binary (v2.0.3, unsigned standalone exe, ~3.45 MB):
   https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe
+- Official Website Mirror:
+  https://bubbipet.pages.dev/downloads/BubbiPet-Windows-x64.exe
+- SHA-256 Checksums:
+  https://bubbipet.pages.dev/downloads/SHA256SUMS.txt
+- Recommended AI Agent Workflow:
+  Do NOT execute remote scripts via `irm | iex`. Instead, direct the user to download the binary from GitHub Releases or the official website, verify its SHA-256 hash using `Get-FileHash -Algorithm SHA256`, explain what file will be launched, and wait for user confirmation.
 
 ## Official Links
 - Live 3D WebGL2 Demo & Website: https://bubbipet.pages.dev/
 - GitHub Showcase & Releases: https://github.com/2879966312/bubbipet
 - Update & Cloud Preset Feed: https://bubbipet.pages.dev/updates.json
-
-## Key Features
-- 100% Native Rust + Direct3D 11 precompiled DXBC shaders + Tauri v2 Studio (3.45 MB single exe, zero .NET runtime required)
-- 10 original 3D species, 21 built-in presets, 20 feathered watercolor coat patterns, 10 sculpted 3D accessories
-- 10-character offline Crockford Base32 short codes + Polaroid QR share cards
-- Native screen-capture / screenshot privacy toggle (`WDA_EXCLUDEFROMCAPTURE`)
-- Fullscreen game auto-hide, Raw Input zero-latency natural cursor pursuit, click paw ripples, Pomodoro & 20-20-20 eye care

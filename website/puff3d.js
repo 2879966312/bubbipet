@@ -1,4 +1,4 @@
-// Real-time 3D Procedural Cat Renderer (WebGL2 port of windows/Rig.cs + windows/Pose.cs + windows/cat.hlsl).
+// BubbiPet WebGL2 Real-Time 3D Procedural Pet Renderer.
 // Zero external dependencies. Runs at 60fps for both the 3D Stage and the 3D Cursor Follower.
 (function (global) {
   "use strict";
@@ -735,8 +735,33 @@
     render(opts) {
       if (!this.ok) return;
       const gl = this.gl;
-      const { style, act = "idle", t = 0, time = 0, heading = -2.05, phase = 0, shadow = 1, eyeLookX = 0, eyeLookY = 0, trackYaw = 0, trackPitch = 0, preyFocus = 0 } = opts;
+      const { style, act = "idle", t = 0, time = 0, heading = -2.05, phase = 0, shadow = 1, eyeLookX = 0, eyeLookY = 0, trackYaw = 0, trackPitch = 0, preyFocus = 0, instant = false } = opts;
       const { pose, eyeMode } = evalPose(act, t, time, heading, phase, trackYaw, trackPitch);
+      // Smooth pose transitions (especially headYaw/headPitch & neck/head) so stopping never twitches like a robot!
+      if (!instant && this._lastPose && this._lastTime != null) {
+        const dt = clamp(time - this._lastTime, 0.001, 0.05);
+        const kHead = 1 - Math.exp(-10.0 * dt);
+        const kBody = 1 - Math.exp(-14.0 * dt);
+        const lp = this._lastPose;
+        pose.headYaw = lp.headYaw + (pose.headYaw - lp.headYaw) * kHead;
+        pose.headPitch = lp.headPitch + (pose.headPitch - lp.headPitch) * kHead;
+        pose.headRoll = lp.headRoll + (pose.headRoll - lp.headRoll) * kHead;
+        pose.head = mix3(lp.head, pose.head, kBody);
+        pose.chest = mix3(lp.chest, pose.chest, kBody);
+        pose.hip = mix3(lp.hip, pose.hip, kBody);
+        pose.fl = mix3(lp.fl, pose.fl, kBody);
+        pose.fr = mix3(lp.fr, pose.fr, kBody);
+        pose.bl = mix3(lp.bl, pose.bl, kBody);
+        pose.br = mix3(lp.br, pose.br, kBody);
+      }
+      if (!instant) {
+        this._lastPose = {
+          headYaw: pose.headYaw, headPitch: pose.headPitch, headRoll: pose.headRoll,
+          head: [...pose.head], chest: [...pose.chest], hip: [...pose.hip],
+          fl: [...pose.fl], fr: [...pose.fr], bl: [...pose.bl], br: [...pose.br]
+        };
+        this._lastTime = time;
+      }
       const rig = buildRig(pose, style, heading, eyeMode, time, shadow, eyeLookX, eyeLookY, preyFocus);
 
       const n = Math.min(64, rig.prims.length);
@@ -794,7 +819,7 @@
 
     snapshot(style, act = "sit", heading = -2.02) {
       if (!this.ok) return "";
-      this.render({ style, act, t: 0.4, time: 0.4, heading, phase: 0, shadow: 0.85, preyFocus: 0.25 });
+      this.render({ style, act, t: 0.4, time: 0.4, heading, phase: 0, shadow: 0.85, preyFocus: 0.25, instant: true });
       return this.canvas.toDataURL("image/png");
     }
   }

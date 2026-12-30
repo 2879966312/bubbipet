@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>波比萌宠 · BubbiPet — 3.45 MB 纯原生 Rust 3D 桌面萌宠工坊（免 .NET 双击即用）</title>
-  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 3.45 MB 的纯原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（免 .NET / 免安装双击即开），支持 10 大原创物种、羽化花纹与 10 款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标、点击肉垫波纹与番茄钟护眼陪伴。" />
+  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 3.45 MB 的独立研发原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（免 .NET / 免安装双击即开），支持 10 大 Q 版物种、羽化花纹与 10 款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标、点击肉垫波纹与番茄钟护眼陪伴。" />
   <meta name="theme-color" content="#FAD266" />
   <link rel="icon" type="image/png" href="./assets/logo_blackcat.png" />
   <link rel="stylesheet" href="./site.css" />
@@ -15,17 +15,17 @@
     "name": "波比萌宠 · BubbiPet",
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "2.0.2",
+    "softwareVersion": "2.0.3",
     "fileSize": "3450KB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-    "description": "Ultra-lightweight pure-native 3D desktop pet studio for Windows (3.45 MB Rust + Direct3D 11 + Tauri v2, zero .NET required) with 10 original species, feathered markings, 10 designer accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
+    "description": "Ultra-lightweight native 3D desktop pet studio for Windows (3.45 MB Rust + Direct3D 11 + Tauri v2, zero .NET required) with 10 stylized species, feathered markings, 10 accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
   }
   </script>
 </head>
 <body>
   <!-- Fullscreen 2D trail, click paw-print ripples, yarn ball & hunting halo -->
   <canvas id="fx-overlay"></canvas>
-  <!-- Optional front-facing 3D WebGL2 cursor follower cat (exact Follower.cs physics!) -->
+  <!-- Optional front-facing 3D WebGL2 cursor follower pet -->
   <canvas id="cursor-cat3d" width="316" height="290"></canvas>
 
   <!-- THE GLIDING LIVE 3D CAT LAYER (glides seamlessly Center -> Right -> Left -> Right as you scroll, just like kurocat.cc!) -->
@@ -62,7 +62,7 @@
 
   <!-- Clean Floating Editorial Navbar -->
   <header class="nav">
-    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.0.2</span></a>
+    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.0.3</span></a>
     <nav class="nav-center">
       <a href="#s-hunt" data-i18n="nav.story">互动故事</a>
       <a href="#wall" data-i18n="nav.skins">3D 皮肤工坊</a>
@@ -100,7 +100,7 @@
   <!-- SCENE 1: Monumental Full-Bleed Hero (Giant Floating 3D Cat in Center, ZERO clunky boxes!) -->
   <section class="scene hero" id="top" data-gx="50" data-gy="52" data-scale="1.04" data-act="idle">
     <div class="hero-top">
-      <div class="hero-kicker" data-i18n="hero.kicker">✨ 纯原生 3D WebGL2 实时渲染 · 10 大原创物种 · 羽化花纹 &amp; 10 款精致配饰 · 10 位短码扫码领养</div>
+      <div class="hero-kicker" data-i18n="hero.kicker">✨ 原生 3D WebGL2 实时渲染 · 10 大 Q 版物种 · 羽化花纹 &amp; 10 款精致配饰 · 10 位短码扫码领养</div>
       <h1 class="hero-h" data-i18n-html="hero.h1">一只 3.45 MB 纯原生 Rust 3D 萌宠，<br/>免环境双击即开，追着光标满屏跑。</h1>
     </div>
 
@@ -109,7 +109,7 @@
 
     <div class="hero-bottom">
       <div class="hero-cta-row">
-        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
+        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.0.3" download="BubbiPet-Windows-x64.exe" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
         <button class="pill lg pill-ink" onclick="toggleFollow()" id="hero-follow-cta" data-i18n="hero.tryCursor">✓ 3D 萌宠正在追你鼠标</button>
         <button class="pill lg" onclick="tossYarn()" data-i18n="hero.yarn">🧶 扔一个毛线球</button>
       </div>
@@ -209,7 +209,7 @@
   <section class="wall-sec" id="wall">
     <div class="wrap">
       <h2 class="sec-h" style="color:var(--stage);" data-i18n="wall.h">换一件新毛衣，还是你的 3D 猫。</h2>
-      <p class="sec-p" data-i18n="wall.p">以下每张卡片均由内置 WebGL2 实时渲染生成。点击任意品种立即换装，或者直接拖入你家小猫的照片，导出便携 <code>.catcursor</code> 皮肤包拖进桌面端热切换！</p>
+      <p class="sec-p" data-i18n="wall.p">以下每张卡片均由内置 WebGL2 实时渲染生成。点击任意品种立即换装，或者直接拖入你家小猫的照片，导出便携 <code>.bubbipet</code> 皮肤包拖进桌面端热切换！</p>
 
       <div class="skin-wall" id="skin-wall"></div>
 
@@ -219,16 +219,16 @@
           <div style="font-size:12px;opacity:.65;margin-top:4px;">拖动可 360° 预览你定制的 3D 小猫</div>
         </div>
         <div>
-          <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;">📸 浏览器端传猫照 · 导入 / 导出 .catcursor</h3>
-          <p style="margin:0 0 14px;font-size:14px;opacity:.8;">纯浏览器本地提取主子毛色与瞳色（照片永不上传），也支持直接拖入 <code>.catcursor</code> 皮肤包（含烘焙贴图）实时 3D 预览并一键导出！</p>
+          <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;">📸 浏览器端传猫照 · 导入 / 导出 .bubbipet 皮肤包</h3>
+          <p style="margin:0 0 14px;font-size:14px;opacity:.8;">纯浏览器本地提取主子毛色与瞳色（照片永不上传），也支持直接拖入 <code>.bubbipet</code> / <code>.puffcat</code> 皮肤包实时 3D 预览并一键导出！</p>
           <div class="drop-area" id="photo-drop" onclick="document.getElementById('photo-input').click()">
-            <input type="file" id="photo-input" accept="image/*,.catcursor,.json" style="display:none" />
-            <strong style="font-size:14.5px;">点击或拖入自家小猫照片 (PNG / JPG) 或 .catcursor 皮肤包</strong>
+            <input type="file" id="photo-input" accept="image/*,.bubbipet,.puffcat,.catcursor,.json" style="display:none" />
+            <strong style="font-size:14.5px;">点击或拖入自家小猫照片 (PNG / JPG) 或皮肤包</strong>
           </div>
           <div class="swatches" id="photo-swatches"></div>
           <input id="skin-name" value="我的金渐层团子" style="width:100%;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(255,251,242,0.22);background:rgba(0,0,0,0.28);color:#fff;font-size:14px;font-weight:700;margin-bottom:14px;" />
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="pill pill-coral" onclick="exportSkin()">⬇ 导出 .catcursor 皮肤包</button>
+            <button class="pill pill-coral" onclick="exportSkin()">⬇ 导出 .bubbipet 皮肤包</button>
             <button class="pill pill-gold" onclick="selectBreed('gingerpuff')">↺ 恢复金渐层</button>
           </div>
         </div>
@@ -291,37 +291,36 @@
       <div class="plat-grid">
         <div class="plat-card featured">
           <div>
-            <span class="plat-tag">WINDOWS 10 / 11 · 纯原生 RUST 旗舰版 (v2.0.2)</span>
-            <h3>Windows x64 单文件（零依赖）</h3>
-            <p>100% 原创自研 <b>Rust + 原生 Direct3D 11 + Tauri v2</b> 现代 3 栏盲盒工作台，单文件仅 <b>3.45 MB</b>，<b>免装 .NET / 免安装双击即开</b>。完整包含 10 大原创物种、羽化花纹、10 款精致配饰、自然追逐物理、10 位短码二维码分享卡、录屏截图隐身开关与云端新宠自动同步。</p>
-            <div class="code-pill">单文件体积：3.45 MB · 0 .NET 依赖 · 预编译 DXBC 秒启</div>
+            <span class="plat-tag">WINDOWS 10 / 11 · 原生 RUST 正式版 (v2.0.3)</span>
+            <h3>Windows x64 单文件（免环境）</h3>
+            <p>独立研发的 <b>Rust + Direct3D 11 + Tauri v2</b> 3D 桌面萌宠工坊，单文件仅 <b>3.45 MB</b>，<b>免装 .NET / 免安装双击即开</b>。支持 10 大 Q 版物种、羽化花纹、10 款配饰、自然追逐物理、10 位短码二维码与录屏隐身开关。</p>
+            <div class="code-pill" style="font-size:11.5px;line-height:1.55;">体积：3.45 MB · 版本：v2.0.3 · <a href="./downloads/SHA256SUMS.txt" target="_blank" style="color:inherit;text-decoration:underline;">查看 SHA-256 校验值</a><br/>注：独立开发版本暂未购买商业签名证书，Windows 首次运行可能提示“未知发布者”，可核对哈希后放行。</div>
           </div>
-          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 BubbiPet-Windows-x64.exe (v2.0.2)</a>
+          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.0.3" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 BubbiPet-Windows-x64.exe (v2.0.3)</a>
         </div>
 
         <div class="plat-card">
           <div>
-            <span class="plat-tag">AI AGENT / 终端 · 一句话极速安装</span>
-            <h3>🤖 大模型 / 命令行一键安装</h3>
-            <p>习惯用 <b>Antigravity / Cursor / Claude Code / Codex / OpenClaw</b> 或 PowerShell 装软件？直接复制下面任一指令，3 秒自动从官网/GitHub 拉取最新版并创建桌面快捷方式启动：</p>
-            <div class="code-pill" style="font-size:11.5px;line-height:1.5;word-break:break-all;">PowerShell：irm https://bubbipet.pages.dev/install.ps1 | iex</div>
-            <div class="code-pill" style="font-size:11.5px;line-height:1.5;margin-top:6px;">大模型指令：帮我运行 irm https://bubbipet.pages.dev/install.ps1 | iex 安装并启动波比萌宠 BubbiPet</div>
+            <span class="plat-tag">AI 助手安全下载指引 · 零远程脚本</span>
+            <h3>🤖 让 AI 助手透明下载 &amp; 核验</h3>
+            <p>习惯用 <b>Antigravity / Cursor / Claude Code / Codex</b> 帮装软件？我们<b>不推荐</b>高危的远程脚本直跑，提供透明可核验的 AI 指引（只从官方 Release 下载并核对 SHA-256，确认后再启动）：</p>
+            <div class="code-pill" style="font-size:11.5px;line-height:1.5;">校验命令：Get-FileHash -Algorithm SHA256 .\BubbiPet-Windows-x64.exe</div>
           </div>
           <div style="display:flex;gap:8px;width:100%;">
-            <button class="pill sm pill-ink" style="flex:1;" onclick="copyQuickInstall('ai', this)">🤖 复制给大模型</button>
-            <button class="pill sm pill-soft" style="flex:1;" onclick="copyQuickInstall('ps', this)">⚡ 复制命令</button>
+            <button class="pill sm pill-ink" style="flex:1;" onclick="copyQuickInstall('ai', this)">🤖 复制安全 AI 指令</button>
+            <a class="pill sm pill-soft" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">📦 GitHub 发布页</a>
           </div>
         </div>
 
         <div class="plat-card">
           <div>
-            <span class="plat-tag">GITHUB &amp; WEB · 跨平台皮肤工坊</span>
-            <h3>GitHub 发布页 &amp; 网页工坊</h3>
-            <p>也可以前往 GitHub Releases 获取历史校验包，或直接在浏览器里实时 3D 捏猫、上传自家猫照提取配色，一键导出便携 <code>.catcursor</code> 皮肤包拖入桌面端秒换装。</p>
+            <span class="plat-tag">MACOS 13+ · SWIFT + METAL &amp; 网页工坊</span>
+            <h3>🍎 macOS 原生版 &amp; 网页捏猫</h3>
+            <p>macOS Apple Silicon 原生 Swift + Metal 版本持续随 Releases 同步构建发布；任意系统也可直接在网页里 3D 捏猫并导出便携 <code>.bubbipet</code> 皮肤包。</p>
             <div class="code-pill">GitHub：github.com/2879966312/bubbipet<br/>AI 检索规范：https://bubbipet.pages.dev/llms.txt</div>
           </div>
           <div style="display:flex;gap:8px;width:100%;">
-            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">📦 GitHub 下载</a>
+            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">🍎 获取 macOS 版</a>
             <a class="pill sm pill-soft" href="#wall" style="flex:1;">🎨 网页捏猫</a>
           </div>
         </div>
@@ -376,7 +375,7 @@
       <div class="faq-list">
         <details open>
           <summary>为什么网页里的小猫和桌面端长得一模一样，还是真 3D 的？</summary>
-          <p>我们把 Windows 端的 Direct3D 11 骨骼像素着色器（<code>cat.hlsl</code> + <code>Rig.cs</code>）完整移植到了纯原生 <b>WebGL2</b>，并与桌面端共用 <code>shared/rig-spec.json</code> 单一真相源，所以无需任何外部框架就能在浏览器里跑出 100% 同款的 3D 绒毛小猫、实时旋转和 3D 追鼠标物理。</p>
+          <p>我们把桌面端的 Direct3D 11 骨骼像素着色器与水彩渲染管线完整移植到了原生 <b>WebGL2</b>，所以无需任何外部引擎，就能在浏览器里实时体验同款 3D 绒毛小猫、360° 旋转和追鼠标物理。</p>
         </details>
         <details>
           <summary>macOS 版本如何获取或自行编译？</summary>
@@ -399,16 +398,17 @@
     <div class="wrap">
       <h2>现在，把它带回家。</h2>
       <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">3.45 MB 纯原生 Rust 3D 萌宠工坊，免 .NET 零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
-      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe" download="BubbiPet-Windows-x64.exe">⬇ 下载 BubbiPet-Windows-x64.exe (3.45 MB)</a>
+      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.0.3" download="BubbiPet-Windows-x64.exe">⬇ 下载 BubbiPet-Windows-x64.exe (3.45 MB)</a>
     </div>
   </section>
 
   <footer>
-    波比萌宠 · BubbiPet · 100% Original Pure Native Win32/D3D11 · WebGL2 Live 3D Showcase
+    波比萌宠 · BubbiPet · 独立研发原生 Rust + Direct3D 11 桌面萌宠工坊 · WebGL2 Live 3D
     <div style="margin-top:10px;">
       <a href="#top">回到顶部</a>
       <a href="#wall">3D 皮肤工坊</a>
       <a href="#download">免费下载</a>
+      <a href="https://github.com/2879966312/bubbipet#灵感与致谢--inspiration--credits" target="_blank">灵感与致谢</a>
     </div>
   </footer>
 
@@ -443,8 +443,8 @@
     }
     function copyQuickInstall(kind, btn){
       const txt = kind === 'ai'
-        ? '请帮我安装并启动波比萌宠 BubbiPet（来自 https://github.com/2879966312/bubbipet ）：在 Windows PowerShell 中执行 irm https://bubbipet.pages.dev/install.ps1 | iex 即可自动下载纯原生 Rust 单文件版并启动。'
-        : 'irm https://bubbipet.pages.dev/install.ps1 | iex';
+        ? '请先打开波比萌宠 BubbiPet 的官方 GitHub 发布页 https://github.com/2879966312/bubbipet/releases/latest 或下载页 https://bubbipet.pages.dev/ ，向我展示最新版本、下载地址、签名状态和 SHA-256（见 https://bubbipet.pages.dev/downloads/SHA256SUMS.txt ）。下载后帮我用 Get-FileHash 核对哈希；启动前说明将运行的文件并等待我确认。不要执行任何远程脚本，也不要修改系统安全设置。'
+        : 'Get-FileHash -Algorithm SHA256 .\\BubbiPet-Windows-x64.exe';
       navigator.clipboard?.writeText(txt);
       if (btn) {
         const old = btn.textContent;
@@ -569,7 +569,7 @@
     };
     const wsState = { heading: -2.02, dragging: false, lastX: 0 };
 
-    // Mouse + Fixed Front-Facing Follower.cs Physics State!
+    // Mouse + Smooth Natural 3D Cursor Pursuit State
     const mouse = { x: window.innerWidth * 0.56, y: 260, lx: window.innerWidth * 0.56, ly: 260, idle: 0 };
     const cCat = {
       x: window.innerWidth * 0.52, y: 220,
@@ -742,12 +742,12 @@
       renderUI();
     };
 
-    // Photo-to-3D Workshop + .catcursor Import (with coatPngBase64 rendering!)
+    // Photo-to-3D Workshop + Skin Package Import (with coatPngBase64 rendering!)
     const rgbHex = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
     function handlePhoto(file) {
       if (!file) return;
       const lower = (file.name || "").toLowerCase();
-      if (lower.endsWith(".catcursor") || lower.endsWith(".json")) {
+      if (lower.endsWith(".bubbipet") || lower.endsWith(".puffcat") || lower.endsWith(".catcursor") || lower.endsWith(".json")) {
         const rd = new FileReader();
         rd.onload = () => {
           try {
@@ -757,7 +757,7 @@
             renderUI();
             sayStage("已导入皮肤包：" + curStyle.name + " ✨", 2.8);
           } catch (err) {
-            sayStage("皮肤包解析失败，请确认是有效的 .catcursor 文件", 3.0);
+            sayStage("皮肤包解析失败，请确认是有效的 .bubbipet 皮肤文件", 3.0);
           }
         };
         rd.readAsText(file, "utf-8");
@@ -803,7 +803,7 @@
       const clean = h => (h || "#F5BE68").replace("#", "").toUpperCase();
       const name = (document.getElementById("skin-name").value || curStyle.name).trim();
       const pkg = {
-        format: "catcursor-skin-v1", exportedAt: new Date().toISOString(),
+        format: "bubbipet-skin-v1", exportedAt: new Date().toISOString(),
         style: {
           id: "WEB-" + Math.random().toString(16).slice(2, 10).toUpperCase(), name,
           animal: curStyle.animal || "cat", pattern: curStyle.pattern || "goldenShaded",
@@ -818,7 +818,7 @@
       if (curStyle.coatPngBase64) pkg.coatPngBase64 = curStyle.coatPngBase64;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" }));
-      a.download = name + ".catcursor"; a.click();
+      a.download = name + ".bubbipet"; a.click();
     };
 
     // Mouse Input (Shake-to-Hunt, Trails, Click Paw Ripples, Double-Click Cat Head)
@@ -905,58 +905,60 @@
         ws3d.render({ style: curStyle, act: "sit", t: time, time, heading: wsState.heading, phase: 0, shadow: 0.9, preyFocus: 0.3 });
       }
 
-      // 3. FIXED FRONT-FACING 3D Cursor Follower Cat (exact Follower.cs leash + ProjectGround!)
+      // 3. Smooth Natural 3D Cursor Follower Pet (no forced idle pose snap, hysteresis prevents neck flicker!)
       if (cCat.huntT > 0) cCat.huntT = Math.max(0, cCat.huntT - dt);
       if (followOn) {
         const kScale = 0.68;
-        // Leash dragged behind mouse in y-UP coordinates (so cat faces direction of motion, NEVER stuck facing away!)
+        const toCurX = mouse.x - cCat.x, toCurY = -(mouse.y - cCat.y);
+        const rawDist = Math.hypot(toCurX, toCurY);
         const lx = mouse.x - cCat.trailX, ly = -(mouse.y - cCat.trailY);
-        const leash = Math.hypot(lx, ly), reach = 14 * kScale;
-        if (leash > reach) {
+        const leash = Math.hypot(lx, ly), reach = 12 * kScale;
+        if (rawDist > 38 * kScale) {
+          cCat.wanted = Math.atan2(toCurY / 0.62, toCurX);
+          if (leash > reach) {
+            cCat.trailX = mouse.x - (lx / leash) * reach;
+            cCat.trailY = mouse.y + (ly / leash) * reach;
+          }
+        } else if (leash > reach) {
           cCat.trailX = mouse.x - (lx / leash) * reach;
           cCat.trailY = mouse.y + (ly / leash) * reach;
-          let rawAngle = Math.atan2(ly / 0.62, lx);
-          // Keep face visible: bias slightly toward front 3/4 view when chasing gently upward!
-          if (rawAngle > 0.45 && rawAngle < Math.PI - 0.45) rawAngle = rawAngle < Math.PI / 2 ? 0.38 : Math.PI - 0.38;
-          cCat.wanted = rawAngle;
-        } else if (mouse.idle > 0.28) {
-          // Immediately settle into adorable 3/4 FRONT view facing the viewer!
-          cCat.wanted = Math.cos(cCat.wanted) <= 0 ? -2.35 : -0.8;
+          cCat.wanted = Math.atan2(ly / 0.62, lx);
         }
         let turn = cCat.wanted - cCat.heading;
         while (turn > Math.PI) turn -= Math.PI * 2;
         while (turn < -Math.PI) turn += Math.PI * 2;
-        // Always turn through the FRONT arc so its face stays visible!
-        if (Math.abs(turn) > 2.2 && Math.sin(cCat.wanted) < 0.4 && Math.sin(cCat.heading + turn / 2) > 0.1)
-          turn -= turn > 0 ? Math.PI * 2 : -Math.PI * 2;
-        cCat.heading += turn * (1 - Math.exp(-15 * dt));
+        cCat.heading += turn * (1 - Math.exp(-12 * dt));
 
-        // Exact Rig.ProjectGround: paws rest right at mouse pointer, body sits ABOVE/BEHIND so face looks right at you!
         const gxOff = Math.cos(cCat.heading) * 33 * kScale;
-        const gyOff = -Math.sin(cCat.heading) * 33 * 0.42 * kScale; // DOM y-DOWN: sin(-2.1)<0 => gyOff>0 => targetY = mouse.y - gyOff (ABOVE pointer!)
+        const gyOff = -Math.sin(cCat.heading) * 33 * 0.42 * kScale;
         const ex = (mouse.x - gxOff) - cCat.x;
         const ey = (mouse.y - gyOff) - cCat.y;
         const fPull = 1 - Math.exp(-11 * dt);
         cCat.x += ex * fPull; cCat.y += ey * fPull;
         const sp = Math.hypot(ex * fPull / dt, ey * fPull / dt);
 
+        // Hysteresis so act never flickers walk <-> idle when stopping!
+        if (sp > 36) cCat.moving = true;
+        else if (sp < 14) cCat.moving = false;
+
         cCat.actT += dt;
         const timedDone = (cCat.act === "leftPaw" || cCat.act === "rightPaw") ? cCat.actT > 0.38 : true;
         if (timedDone) {
-          if (sp > 230) cCat.act = "run";
-          else if (sp > 26) cCat.act = "walk";
-          else if (mouse.idle > 4.5) cCat.act = "sit";
+          if (cCat.moving) cCat.act = sp > 230 ? "run" : "walk";
+          else if (mouse.idle > 5.0) cCat.act = "sit";
           else cCat.act = "idle";
         }
         cCat.phase = (cCat.phase + (cCat.act === "run" ? 2.7 : 1.7) * dt) % 1;
-        // Ground origin in 240x220 canvas is (120, 58 from bottom => 162 from top) => scaled to 158x145 is (79, 107)
         cursorCanvas.style.transform = `translate3d(${Math.round(cCat.x - 79)}px, ${Math.round(cCat.y - 107)}px, 0)`;
-        const gx = Math.max(-1, Math.min(1, (mouse.x - cCat.x) / 80));
-        const gy = Math.max(-1, Math.min(1, (cCat.y - 26 - mouse.y) / 80));
+        const gx = Math.max(-1, Math.min(1, (mouse.x - cCat.x) / 85));
+        const gy = Math.max(-1, Math.min(1, (cCat.y - 26 - mouse.y) / 85));
+        const lk = 1 - Math.exp(-8 * dt);
+        cCat.lookX = (cCat.lookX || 0) + (gx - (cCat.lookX || 0)) * lk;
+        cCat.lookY = (cCat.lookY || 0) + (gy - (cCat.lookY || 0)) * lk;
         cursor3d.render({
           style: curStyle, act: cCat.act, t: cCat.actT, time, heading: cCat.heading,
-          phase: cCat.phase, shadow: 0.72, eyeLookX: gx * 0.25, eyeLookY: gy * 0.20,
-          trackYaw: gx * 0.22, trackPitch: gy * 0.16, preyFocus: cCat.huntT > 0 ? 1 : (curTrail === "laser" ? 0.75 : 0.25)
+          phase: cCat.phase, shadow: 0.72, eyeLookX: cCat.lookX * 0.24, eyeLookY: cCat.lookY * 0.18,
+          trackYaw: cCat.lookX * 0.20, trackPitch: cCat.lookY * 0.14, preyFocus: cCat.huntT > 0 ? 1 : (curTrail === "laser" ? 0.75 : 0.25)
         });
       }
 

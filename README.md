@@ -7,8 +7,8 @@
 <h1>波比萌宠 · BubbiPet</h1>
 
 <p>
-  <b>仅 3.45 MB 的纯原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
-  零 .NET 依赖 · 双击即开 · 10 大原创物种 · 录屏截图一键隐身 · 支持 AI 大模型一句话安装
+  <b>仅 3.45 MB 的独立研发原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
+  零 .NET 依赖 · 双击即开 · 10 大 Q 版物种 · 录屏截图一键隐身 · 透明 SHA-256 校验
 </p>
 
 <p>
@@ -44,21 +44,22 @@
 
 <br/>
 
-## ⚡ 3 秒极速安装（支持 AI 大模型 / 命令行一键安装）
+## ⚡ 安全下载与校验（支持 AI 助手透明引导）
 
-### 🤖 给 AI 大模型（Antigravity / Cursor / Claude Code / Codex / OpenClaw）的一句话指令
-直接复制下面这句话发给你的 AI 助手，它会自动完成下载、创建桌面快捷方式并启动：
+- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `BubbiPet-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
+- **macOS 13+（Apple Silicon）**：前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 下载 `BubbiPet-macOS-AppleSilicon.zip`（原生 Swift + Metal 构建）。
+- **SHA-256 哈希核验**：每次发布同步公布 [SHA256SUMS.txt](https://bubbipet.pages.dev/downloads/SHA256SUMS.txt)，可在 PowerShell 中核对：
+  ```powershell
+  Get-FileHash -Algorithm SHA256 .\BubbiPet-Windows-x64.exe
+  ```
+- **签名说明**：独立开发早期版本暂未购买商业代码签名证书，Windows SmartScreen 首次打开可能提示“未知发布者”；建议通过官方 GitHub Releases 下载并核对 SHA-256 后运行。
+
+### 🤖 给 AI 助手（Antigravity / Cursor / Claude Code / Codex）的安全下载指令
+不推荐高危的远程脚本直跑，直接复制下面这段安全透明的指令发给你的 AI 助手：
 
 ```text
-请帮我安装并启动波比萌宠 BubbiPet（来自 https://github.com/2879966312/bubbipet ）：在 Windows PowerShell 中执行 irm https://bubbipet.pages.dev/install.ps1 | iex 即可自动下载纯原生 Rust 单文件版并启动。
+请先打开波比萌宠 BubbiPet 的官方 GitHub 发布页 https://github.com/2879966312/bubbipet/releases/latest 或下载页 https://bubbipet.pages.dev/ ，向我展示最新版本、下载地址、签名状态和 SHA-256（见 https://bubbipet.pages.dev/downloads/SHA256SUMS.txt ）。下载后帮我用 Get-FileHash 核对哈希；启动前说明将运行的文件并等待我确认。不要执行任何远程脚本，也不要修改系统安全设置。
 ```
-
-### 💻 Windows PowerShell 一行安装命令
-```powershell
-irm https://bubbipet.pages.dev/install.ps1 | iex
-```
-
-> 也可以直接点击上方链接下载 `BubbiPet-Windows-x64.exe`（仅 **3.45 MB**，纯原生 Rust + Direct3D 11，**无需安装 .NET 或任何运行库**，双击即用）。
 
 ---
 
@@ -111,10 +112,10 @@ irm https://bubbipet.pages.dev/install.ps1 | iex
 
 ---
 
-## 🐾 10 大原创物种 · 21 款盲盒预设（持续云端热更新）
+## 🐾 10 大 Q 版物种 · 21 款盲盒预设（持续云端热更新）
 
 <details open>
-<summary><b>✨ 点击展开 / 收起 21 款原创 3D 物种全家福</b></summary>
+<summary><b>✨ 点击展开 / 收起 21 款 3D 物种全家福</b></summary>
 <br/>
 <div align="center">
   <img src="./website/assets/species_sheet.png" width="700" alt="波比萌宠 21 款物种全家福" />
@@ -125,10 +126,10 @@ irm https://bubbipet.pages.dev/install.ps1 | iex
 
 ## 🐱 免费领取真实毛孩子皮肤包（拖入工作台秒换装）
 
-| 真实毛孩子 | 特色 | 直接下载（兼容 `.puffcat` / `.catcursor`） |
+| 真实毛孩子 | 特色 | 直接下载（`.bubbipet` 皮肤包） |
 | :--- | :--- | :--- |
-| **我的银渐层团子** | 软糯银渐层毛尖渐变 + 温柔翡翠眼 | [⬇ 下载团子皮肤包](./website/skins/tuanzi.catcursor) |
-| **我的午夜** | 纯黑丝绒小猫 + 月光蓝灰轮廓保护 | [⬇ 下载午夜皮肤包](./website/skins/midnight.catcursor) |
+| **我的银渐层团子** | 软糯银渐层毛尖渐变 + 温柔翡翠眼 | [⬇ 下载团子皮肤包](./website/skins/tuanzi.bubbipet) |
+| **我的午夜** | 纯黑丝绒小猫 + 月光蓝灰轮廓保护 | [⬇ 下载午夜皮肤包](./website/skins/midnight.bubbipet) |
 
 ---
 
@@ -146,12 +147,22 @@ irm https://bubbipet.pages.dev/install.ps1 | iex
 <summary><b>🍎 macOS 原生版（Apple Silicon）说明</b></summary>
 <br/>
 
-下载 [GitHub Release 最新版](https://github.com/2879966312/bubbipet/releases/latest) 中的 `BubbiPet-macOS-Source.zip`，解压后在终端执行 `./build.sh` 即可 5 秒生成原生 Swift + Metal `BubbiPet.app`。
+前往 [GitHub Release 最新版](https://github.com/2879966312/bubbipet/releases/latest) 下载 `BubbiPet-macOS-AppleSilicon.zip`，解压后直接双击打开 `BubbiPet.app` 即可（首次打开如提示未知开发者，右键 → 打开即可放行）。
 
 </details>
 
 ---
 
+### 灵感与致谢 / Inspiration & Credits
+
+BubbiPet 的创作受到桌面萌宠社区和优秀独立项目的启发，特别感谢 [Cat Cursor](https://github.com/brocketdesign/cat-cursor) 等项目带来的互动体验灵感。
+
+BubbiPet 采用独立设计与实现的技术方案，使用 Rust、Direct3D 11 和 Tauri v2 构建；客户端代码、宠物美术与骨架、捏宠工作台及官网由本项目团队独立制作。如对任何素材或实现存在疑问，欢迎通过 Issues 反馈，我们会第一时间核查处理。
+
+感谢所有让桌面变得更有趣的创作者。
+
+---
+
 <div align="center">
-  <sub>如果这只 1.1 MB 的 3D 小猫治愈了你的桌面，欢迎右上角点一颗 ⭐ <b>Star</b> 支持持续更新！</sub>
+  <sub>如果这只 3.45 MB 的 3D 小猫治愈了你的桌面，欢迎右上角点一颗 ⭐ <b>Star</b> 支持持续更新！</sub>
 </div>

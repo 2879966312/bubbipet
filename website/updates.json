@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.0.2",
+  "LatestVersion": "2.0.3",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v2.0.2 纯原生 Rust 自然追逐版（3.45 MB，零 .NET 依赖）：优化桌面小猫追鼠标转向与停驻物理，彻底取消移动后强行左右摆正姿势，改为像真猫一样顺滑自然追逐与即时打断待机动作。",
+  "ReleaseNotes": "波比萌宠 v2.0.3（3.45 MB 纯原生 Rust 免环境版）：新增独立左下角「设置」板块并优化导航分区，修复官网下载文件名与演示小猫停驻平滑度，补齐 SHA-256 哈希校验与 macOS 原生构建流程。",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
