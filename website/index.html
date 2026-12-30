@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>波比萌宠 · BubbiPet — 3.45 MB 纯原生 Rust 3D 桌面萌宠工坊（免 .NET 双击即用）</title>
-  <meta name="description" content="网页即刻 3D 试玩！波比萌宠 · BubbiPet 是仅 3.45 MB 的独立研发原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（免 .NET / 免安装双击即开），支持超十种 Q 版萌宠、羽化花纹与多款精致配饰、10 位离线短码扫码领养、录屏截图一键隐身、晃动鼠标波霸眼找光标与番茄钟护眼陪伴。" />
+  <title data-en="BubbiPet · A little friend for your desktop">波比萌宠 BubbiPet · 你的桌面小跟班</title>
+  <meta name="description" content="在网页上逗逗小猫，看它追着鼠标跑，点一下还会留下小爪印。挑一只喜欢的萌宠，或用自家猫咪的照片定制毛色。免费下载 Windows 版，双击就能用。" data-en="Play with a cat that follows your cursor and leaves tiny paw prints. Pick a pet or use a photo to match your cat’s coat. Download free for Windows and double-click to start." />
   <meta name="theme-color" content="#FAD266" />
   <link rel="icon" type="image/png" href="./assets/logo_blackcat.png" />
-  <link rel="stylesheet" href="./site.css" />
+  <link rel="stylesheet" href="./site.css?v=2.1.0-hero" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -18,7 +18,7 @@
     "softwareVersion": "2.1.0",
     "fileSize": "3450KB",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-    "description": "Ultra-lightweight native 3D desktop pet studio for Windows (3.45 MB Rust + Direct3D 11 + Tauri v2, zero .NET required) with 10 stylized species, feathered markings, 10 accessories, 10-char offline short codes with QR share cards, and screen-capture privacy toggle."
+    "description": "A free desktop pet that follows your cursor, takes breaks with you and can wear colors from your own cat’s photo."
   }
   </script>
 </head>
@@ -28,7 +28,7 @@
   <!-- Optional front-facing 3D WebGL2 cursor follower pet -->
   <canvas id="cursor-cat3d" width="316" height="290"></canvas>
 
-  <!-- THE GLIDING LIVE 3D CAT LAYER (glides seamlessly Center -> Right -> Left -> Right as you scroll, just like kurocat.cc!) -->
+  <!-- One interactive canvas shared by the hero and story scenes. -->
   <div class="cat-layer" id="cat-layer">
     <div class="cat-place" id="cat-place">
       <div class="stage-bubble" id="stage-bubble"></div>
@@ -39,41 +39,41 @@
   <!-- Double-click Quick Notes floating bubble demo -->
   <div id="note-pop">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🐾 桌面瞬时便签 &amp; 常用短语</strong>
+      <strong style="font-size:13.5px;" data-en="Quick notes">随手记 · 常用短语</strong>
       <button class="pill sm pill-soft" onclick="closeNoteDemo()">✕</button>
     </div>
-    <div class="snip" onclick="copySnippet('yourname@company.com')"><span><b>工作邮箱</b> · yourname@company.com</span><b style="color:var(--coral)">复制</b></div>
-    <div class="snip" onclick="copySnippet('EMP-000123')"><span><b>我的工号</b> · EMP-000123</span><b style="color:var(--coral)">复制</b></div>
-    <div class="snip" onclick="copySnippet('https://meeting.example.com/room')"><span><b>会议室</b> · meeting.example.com</span><b style="color:var(--coral)">复制</b></div>
-    <div class="snip" onclick="copySnippet('收到，马上查看处理~')"><span><b>快捷回复</b> · 收到，马上查看处理~</span><b style="color:var(--coral)">复制</b></div>
+    <div class="snip" onclick="copySnippet('yourname@company.com')"><span><b data-en="Work email">工作邮箱</b> · yourname@company.com</span><b style="color:var(--coral)" data-en="Copy">复制</b></div>
+    <div class="snip" onclick="copySnippet('EMP-000123')"><span><b data-en="Staff ID">我的工号</b> · EMP-000123</span><b style="color:var(--coral)" data-en="Copy">复制</b></div>
+    <div class="snip" onclick="copySnippet('https://meeting.example.com/room')"><span><b data-en="Meeting room">会议室</b> · meeting.example.com</span><b style="color:var(--coral)" data-en="Copy">复制</b></div>
+    <div class="snip" onclick="copySnippet(this.querySelector('span').textContent.split(' · ')[1])"><span data-en="Quick reply · Got it, I’ll take a look.">快捷回复 · 收到，马上看。</span><b style="color:var(--coral)" data-en="Copy">复制</b></div>
     <div id="copy-msg" style="font-size:12px;color:var(--emerald);font-weight:800;min-height:18px;text-align:right;"></div>
   </div>
 
   <!-- 20-20-20 Eye Care preview modal -->
   <div id="eyecare-demo" onclick="if(event.target===this)closeEyeDemo()">
     <div class="eye-card">
-      <div style="font-size:13px;font-weight:800;color:#FAD266;margin-bottom:6px;">20-20-20 护眼 + 伸懒腰组合技</div>
-      <h3 style="margin:0 0 8px;font-size:23px;">小猫先帮你捂住屏幕 20 秒~</h3>
-      <p style="margin:0 0 18px;color:#C4CCE0;font-size:14px;">远眺 6 米外放松双眼，顺便站起来伸个懒腰，完成后亲密度 +5 XP！</p>
+      <div style="font-size:13px;font-weight:800;color:#FAD266;margin-bottom:6px;" data-en="Time for a break">休息一下</div>
+      <h3 style="margin:0 0 8px;font-size:23px;" data-en="Let’s take 20 seconds">一起歇 20 秒吧</h3>
+      <p style="margin:0 0 18px;color:#C4CCE0;font-size:14px;" data-en="Look into the distance and have a stretch.">看看远处，顺便伸个懒腰。</p>
       <div id="eye-sec" style="font-size:46px;font-weight:900;margin-bottom:16px;">20s</div>
-      <button class="pill sm" onclick="closeEyeDemo()">跳过 / 提前结束 (Esc)</button>
+      <button class="pill sm" onclick="closeEyeDemo()" data-en="End break (Esc)">结束休息 (Esc)</button>
     </div>
   </div>
 
-  <!-- Clean Floating Editorial Navbar -->
   <header class="nav">
-    <a class="brand" href="#top"><img src="./assets/logo_blackcat.png" alt="波比萌宠 · BubbiPet" class="brand-gem" style="object-fit:cover;border:1.5px solid #E53955;" /> 波比萌宠 · BubbiPet <span class="brand-ver">v2.1.0</span></a>
+    <a class="brand" href="#top">
+      <img src="./assets/logo_blackcat.png" alt="" class="brand-gem" />
+      <span class="brand-zh">波比萌宠</span><b>BubbiPet</b>
+      <span class="brand-ver">v2.1.0</span>
+    </a>
     <nav class="nav-center">
-      <a href="#s-hunt" data-i18n="nav.story">互动故事</a>
-      <a href="#wall" data-i18n="nav.skins">3D 皮肤工坊</a>
-      <a href="#plugins" data-i18n="nav.skills">效率技能</a>
-      <a href="#download" data-i18n="nav.dl">免费下载</a>
+      <a href="#s-hunt" data-en="Play">逗逗它</a>
+      <a href="#wall" data-en="Pets">挑只萌宠</a>
+      <a href="#plugins" data-en="Daily tools">日常陪伴</a>
     </nav>
     <div class="nav-end">
-      <button class="pill sm on" id="follow-btn" onclick="toggleFollow()" data-i18n="nav.followOn">🐾 3D 追鼠标: 开</button>
-      <button class="pill sm" onclick="openShortCodeAdopt('83G00-G8318')">🔗 10位短码</button>
-      <button class="pill sm" id="lang-btn" onclick="toggleLang()">EN</button>
-      <a class="pill sm pill-ink" href="#download" data-i18n="nav.get">免费下载</a>
+      <button class="pill sm" id="lang-btn" onclick="toggleLang()" lang="en">EN</button>
+      <a class="pill sm pill-ink" href="#download" data-en="Download">免费下载</a>
     </div>
   </header>
 
@@ -81,125 +81,139 @@
   <div id="adopt-pop" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(27,21,18,0.68);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#FFFBF2;color:#1B1512;max-width:440px;width:100%;border-radius:28px;padding:28px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.34);position:relative;">
       <button onclick="document.getElementById('adopt-pop').style.display='none'" style="position:absolute;top:14px;right:14px;border:0;background:rgba(27,21,18,0.08);width:32px;height:32px;border-radius:999px;cursor:pointer;font-weight:900;">✕</button>
-      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(229,57,85,0.12);color:#E53955;font-size:12px;font-weight:800;margin-bottom:8px;">✨ 10 位离线短码 · 扫码领养</div>
-      <h3 id="adopt-title" style="margin:0 0 10px;font-size:22px;font-weight:900;">包子脸萌猫 · 金渐层</h3>
+      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(229,57,85,0.12);color:#E53955;font-size:12px;font-weight:800;margin-bottom:8px;" data-en="Adopt a friend’s pet">领养好友的同款萌宠</div>
+      <h3 id="adopt-title" style="margin:0 0 10px;font-size:22px;font-weight:900;" aria-live="polite"></h3>
       <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input id="adopt-input" value="83G00-G8318" maxlength="14" style="flex:1;height:42px;border-radius:999px;border:1.5px solid rgba(27,21,18,0.16);padding:0 16px;font-family:var(--mono);font-size:16px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:0.08em;" />
-        <button class="pill sm pill-coral" onclick="openShortCodeAdopt(document.getElementById('adopt-input').value)">识别</button>
+        <input aria-label="领养码" data-label-en="Adoption code" id="adopt-input" value="83G00-G8318" maxlength="14" style="flex:1;height:42px;border-radius:999px;border:1.5px solid rgba(27,21,18,0.16);padding:0 16px;font-family:var(--mono);font-size:16px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:0.08em;" />
+        <button class="pill sm pill-coral" onclick="openShortCodeAdopt(document.getElementById('adopt-input').value)" data-en="Preview">预览</button>
       </div>
       <div id="adopt-swatches" style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;"></div>
       <div id="adopt-traits" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px;font-size:12.5px;font-weight:800;"></div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button class="pill sm pill-coral" id="adopt-copy-btn" onclick="copyAdoptCode()">📋 复制 10 位短码</button>
-        <a class="pill sm pill-ink" href="#download" onclick="document.getElementById('adopt-pop').style.display='none'">⬇ 下载客户端领养</a>
+        <button class="pill sm pill-coral" id="adopt-copy-btn" onclick="copyAdoptCode()" data-en="Copy code">复制领养码</button>
+        <a class="pill sm pill-ink" href="#download" onclick="document.getElementById('adopt-pop').style.display='none'" data-en="Get the app">下载后领养</a>
       </div>
-      <p style="font-size:12px;color:#523F33;margin:12px 0 0;">在 波比萌宠 · BubbiPet 客户端点击「分享 / 导出」粘贴 10 位短码即可 100% 离线领养！</p>
+      <p style="font-size:12px;color:#523F33;margin:12px 0 0;" data-en="In BubbiPet, paste the code under Share / Export.">打开波比萌宠，在「分享 / 导出」里粘贴领养码。</p>
     </div>
   </div>
 
-  <!-- SCENE 1: Monumental Full-Bleed Hero (Giant Floating 3D Cat in Center, ZERO clunky boxes!) -->
-  <section class="scene hero" id="top" data-gx="50" data-gy="52" data-scale="1.04" data-act="idle">
-    <div class="hero-top">
-      <div class="hero-kicker" data-i18n="hero.kicker">✨ 原生 3D WebGL2 实时渲染 · 超十种 Q 版萌宠 · 羽化花纹与多款精致配饰 · 10 位短码扫码领养</div>
-      <h1 class="hero-h" data-i18n-html="hero.h1">一只 3.45 MB 纯原生 Rust 3D 萌宠，<br/>免环境双击即开，追着光标满屏跑。</h1>
-    </div>
-
-    <!-- Open space where the live gliding 3D Cat stands dead-center! -->
-    <div class="hero-stage-spacer"></div>
-
-    <div class="hero-bottom">
-      <div class="hero-cta-row">
-        <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-i18n="hero.dl">⬇ 免费下载 Windows 单文件版</a>
-        <button class="pill lg pill-ink" onclick="toggleFollow()" id="hero-follow-cta" data-i18n="hero.tryCursor">✓ 3D 萌宠正在追你鼠标</button>
-        <button class="pill lg" onclick="tossYarn()" data-i18n="hero.yarn">🧶 扔一个毛线球</button>
+  <section class="scene hero" id="top" data-gx="73" data-scale="1.2" data-act="idle">
+    <div class="hero-main">
+      <div class="hero-top">
+        <h1 class="hero-h">
+          <span data-en="A little friend">你的桌面，</span>
+          <span data-en="for your desktop.">有了小跟班。</span>
+        </h1>
+        <p data-en="Watch it chase your cursor and leave tiny paw prints with every click.">鼠标一动，它就追。轻轻一点，它也跟着按下一枚小爪印。</p>
+        <div class="hero-cta-row">
+          <a class="pill lg pill-ink win-download" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
+          <button class="yarn-button" onclick="tossYarn()" data-en="Toss some yarn">扔个毛线球</button>
+        </div>
+        <small data-en="Double-click to start. No plugins needed.">下载后双击就能用，不用装插件。</small>
       </div>
-      <div class="hero-dock">
-        <span style="font-size:12px;font-weight:800;padding:0 8px;opacity:.7;" data-i18n="hero.pickCoat">秒换 3D 品种</span>
-        <div id="hero-breed-dots" style="display:flex;gap:6px;align-items:center;"></div>
-        <span style="width:1.5px;height:18px;background:rgba(27,21,18,0.14);margin:0 4px;"></span>
-        <div id="hero-trail-pills" style="display:flex;gap:4px;"></div>
+      <div class="hero-stage">
+        <div class="hero-stage-spacer" aria-hidden="true">
+          <canvas class="paw-path" width="260" height="250"></canvas>
+        </div>
+        <div class="hero-dock">
+          <div id="hero-breed-dots"></div>
+          <span data-en="Pet me or drag to turn me around">摸摸我，左右拖动还能转个身</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <a href="#s-hunt" data-en="More ways to play">往下看，陪它玩</a>
+      <div class="trail-controls">
+        <button class="pill sm follow" onclick="toggleFollow()" id="hero-follow-cta"></button>
+        <div id="hero-trail-pills"></div>
       </div>
     </div>
   </section>
 
   <!-- SCENE 2: Hunting Mode (Cat glides smoothly to RIGHT!) -->
-  <section class="scene story-scene cat-right s-hunt" id="s-hunt" data-gx="73" data-gy="53" data-scale="1.0" data-act="pounce" data-hunt="1">
+  <section class="scene story-scene cat-right s-hunt" id="s-hunt" data-gx="73" data-scale="1.0" data-act="pounce" data-hunt="1">
     <div class="story-wrap">
+      <div class="story-stage" aria-hidden="true"></div>
       <div class="story-copy">
-        <span class="tag">01 · HUNTING MODE</span>
-        <h2 data-i18n="s1.h">甩一下鼠标，<br/>秒变狩猎波霸眼。</h2>
-        <p data-i18n="s1.p">在双屏 4K 桌面找不到鼠标？左右轻轻一晃，小猫瞳孔瞬间放大变超萌波霸眼，光标周围亮起金色脉冲定位光圈，0.1 秒锁死指针位置。</p>
+        <span class="tag" data-en="01 · Find your cursor">01 · 找鼠标</span>
+        <h2 data-en="Lost your cursor?">鼠标藏哪儿了？</h2>
+        <p data-en="Wiggle your mouse. Your pet’s eyes widen and a golden ring lights up around the pointer.">左右晃晃鼠标，小猫就会睁圆眼睛，盯着亮起来的光圈。顺着它的目光看，鼠标就在那儿。</p>
         <div class="controls">
-          <button class="pill pill-coral" onclick="triggerHunt()">👀 立即触发波霸眼 + 光圈</button>
-          <button class="pill pill-soft" onclick="selectTrail('laser')">🔴 激光笔</button>
-          <button class="pill pill-soft" onclick="selectTrail('wand')">🪶 逗猫棒</button>
+          <button class="pill follow" id="follow-btn" onclick="toggleFollow()"></button>
+          <button class="pill pill-ink" onclick="triggerHunt()" data-en="Find my cursor">试试找鼠标</button>
+          <button class="pill pill-soft" onclick="selectTrail('laser')" data-en="Laser">激光笔</button>
+          <button class="pill pill-soft" onclick="selectTrail('wand')" data-en="Wand">逗猫棒</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SCENE 3: Click Paw-Print Ripples (Cat glides smoothly to LEFT!) -->
-  <section class="scene story-scene cat-left s-click" id="s-click" data-gx="27" data-gy="53" data-scale="1.0" data-act="leftPaw">
+  <section class="scene story-scene cat-left s-click" id="s-click" data-gx="27" data-scale="1.0" data-act="leftPaw">
     <div class="story-wrap">
+      <div class="story-stage" aria-hidden="true"></div>
       <div class="story-copy">
-        <span class="tag">02 · PAW RIPPLES</span>
-        <h2 data-i18n="s2.h">每一次点击，<br/>都是肉垫轻拍与波纹。</h2>
-        <p data-i18n="s2.p">左键拍左爪，右键拍右爪，点击瞬间弹出带白边描边的 Q 弹肉垫印记与扩散光环——100% 穿透窗口，绝不拦截点击或拖拽。</p>
+        <span class="tag" data-en="02 · Paw prints">02 · 小爪印</span>
+        <h2 data-en="A paw for every click">点一下，它也拍一下</h2>
+        <p data-en="Left clicks leave pink paw prints, right clicks leave blue ones. Watch them ripple away as you click and drag.">左键是粉色肉垫，右键是蓝色肉垫。爪印像水波一样散开，不耽误你点选或拖动。</p>
         <div class="controls">
-          <button class="pill pill-ink" onclick="demoPawClick(false, event)">🐾 点我测试左爪 + 粉肉垫</button>
-          <button class="pill" onclick="demoPawClick(true, event)">💙 点我测试右爪 + 蓝肉垫</button>
-          <button class="pill pill-soft" onclick="selectTrail('ribbon')">🌈 彩虹彩带</button>
-          <button class="pill pill-soft" onclick="selectTrail('paws')">🐾 脚印尾迹</button>
+          <button class="pill pill-ink" onclick="demoPawClick(false, event)" data-en="Left paw · Pink">左爪 · 粉肉垫</button>
+          <button class="pill" onclick="demoPawClick(true, event)" data-en="Right paw · Blue">右爪 · 蓝肉垫</button>
+          <button class="pill pill-soft" onclick="selectTrail('ribbon')" data-en="Ribbon">彩虹丝带</button>
+          <button class="pill pill-soft" onclick="selectTrail('paws')" data-en="Paw trail">一路爪印</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SCENE 4: Intimacy XP × Habit Unlocks (Cat glides RIGHT!) -->
-  <section class="scene story-scene cat-right s-habit" id="s-habit" data-gx="73" data-gy="53" data-scale="1.0" data-act="bellyUp">
+  <section class="scene story-scene cat-right s-habit" id="s-habit" data-gx="73" data-scale="1.0" data-act="bellyUp">
     <div class="story-wrap">
+      <div class="story-stage" aria-hidden="true"></div>
       <div class="story-copy">
-        <span class="tag">03 · INTIMACY XP · LV.1 – LV.6+</span>
-        <h2 data-i18n="s3.h">陪你越久越粘人，<br/>还会解锁隐藏动作。</h2>
-        <p data-i18n="s3.p">日常陪伴、拍爪、呼噜、完成番茄钟都在涨亲密度。从 Lv.1「初见试探」升级到 Lv.6「灵魂猫主」，小猫会坐得更近，解锁舔爪、招财招手、翻肚皮求摸、开心蹦跳与金色星光歪头贴贴。</p>
+        <span class="tag" data-en="03 · Bonding">03 · 亲密度</span>
+        <h2 data-en="From shy to snuggly">越熟，越爱撒娇</h2>
+        <p data-en="At first you’ll get a curious head tilt. Play together and finish focus sessions to earn a belly flop and a nuzzle.">刚认识时，它只敢歪头看你。多陪它玩几次，一起完成几个番茄钟，它就会翻过肚皮，等你来摸。</p>
         <div class="controls">
-          <button class="pill sm" onclick="playStageAct('headTilt','Lv.1 歪头看你')">Lv.1 歪头</button>
-          <button class="pill sm" onclick="playStageAct('lickPaw','Lv.2 舔爪洗脸')">Lv.2 舔爪</button>
-          <button class="pill sm" onclick="playStageAct('wave','Lv.3 招财招手')">Lv.3 招财</button>
-          <button class="pill sm pill-ink" onclick="playStageAct('bellyUp','Lv.4 翻肚皮求摸！')">Lv.4 翻肚皮</button>
-          <button class="pill sm" onclick="playStageAct('happyHop','Lv.5 开心蹦跳！')">Lv.5 蹦跳</button>
-          <button class="pill sm pill-coral" onclick="playStageAct('nuzzle','Lv.6 歪头贴贴~')">Lv.6 贴贴</button>
+          <button class="pill sm" onclick="playStageAct('headTilt',this.textContent)" data-en="Head tilt">歪头</button>
+          <button class="pill sm" onclick="playStageAct('lickPaw',this.textContent)" data-en="Paw lick">舔爪</button>
+          <button class="pill sm" onclick="playStageAct('wave',this.textContent)" data-en="Wave">招财</button>
+          <button class="pill sm pill-ink" onclick="playStageAct('bellyUp',this.textContent)" data-en="Belly flop">翻肚皮</button>
+          <button class="pill sm" onclick="playStageAct('happyHop',this.textContent)" data-en="Hop">蹦跳</button>
+          <button class="pill sm pill-coral" onclick="playStageAct('nuzzle',this.textContent)" data-en="Nuzzle">贴贴</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SCENE 5: Office Productivity Companion (Cat glides LEFT!) -->
-  <section class="scene story-scene cat-left s-work" id="s-work" data-gx="27" data-gy="54" data-scale="1.0" data-act="studyNap">
+  <section class="scene story-scene cat-left s-work" id="s-work" data-gx="27" data-scale="1.0" data-act="studyNap">
     <div class="story-wrap">
+      <div class="story-stage" aria-hidden="true"></div>
       <div class="story-copy">
-        <span class="tag">04 · WORK BUDDY</span>
-        <h2 data-i18n="s4.h">不抢戏，<br/>但关键时刻管住节奏。</h2>
-        <p data-i18n="s4.p">专注期间它乖乖进入「伏案陪读」趴睡模式；25 分钟一到立刻跳起扑抓喊你喝水。更有 20-20-20 护眼小憩与双击猫头瞬时便签，帮你告别久坐与重复复制粘贴。</p>
+        <span class="tag" data-en="04 · Focus time">04 · 工作搭子</span>
+        <h2 data-en="Quiet company">你忙你的，它陪着</h2>
+        <p data-en="Your pet naps while you work and jumps up when it’s time for water. Double-click its head to open your notes.">开始专注，它就趴下打个盹。时间一到，它会跳起来提醒你喝水。双击猫头，还能打开常用便签。</p>
         <div class="controls">
-          <button class="pill pill-coral" onclick="triggerPomoDemo()">🍅 体验番茄钟到点扑抓</button>
-          <button class="pill" onclick="openEyeDemo()">👀 预览 20 秒护眼浮层</button>
-          <button class="pill pill-ink" onclick="openNoteDemo()">📋 呼出瞬时便签气泡</button>
+          <button class="pill pill-coral" onclick="triggerPomoDemo()" data-en="Try a reminder">试试到点提醒</button>
+          <button class="pill" onclick="openEyeDemo()" data-en="Take 20 seconds">歇 20 秒</button>
+          <button class="pill pill-ink" onclick="openNoteDemo()" data-en="Open notes">打开便签</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SCENE 6: OBS Chroma Green Co-Host (Full-bleed Vivid Chroma Green + Cat glides RIGHT!) -->
-  <section class="scene story-scene cat-right s-obs" id="s-obs" data-gx="73" data-gy="53" data-scale="1.05" data-act="wave">
+  <section class="scene story-scene cat-right s-obs obs-soft" id="s-obs" data-gx="73" data-scale="1.05" data-act="wave">
     <div class="story-wrap">
+      <div class="story-stage" aria-hidden="true"></div>
       <div class="story-copy">
-        <span class="tag">05 · OBS &amp; CAPTURE PRIVACY</span>
-        <h2 data-i18n="s5.h">开播录屏是 3D 副主持，<br/>想隐身一键从截图消失。</h2>
-        <p data-i18n="s5.p">Studio 内置一键 OBS 纯绿幕舞台（#00FF00），直播/录教程秒抠像；更内置原生「录屏 / 截图展示开关」，关闭后在微信截图、腾讯会议、飞书投屏中自动隐身，自己桌面依然可见！</p>
+        <span class="tag" data-en="05 · Screen sharing">05 · 分享屏幕</span>
+        <h2 data-en="Camera shy?">要不要出镜，听你的</h2>
+        <p data-en="Use a green screen to bring your pet on stream. Hide it from supported captures while keeping it on your own desktop.">直播时，用绿幕让它陪你出镜。开会时，可以在支持的录屏和截图工具里隐藏它，自己依然看得见。</p>
         <div class="controls">
-          <button class="pill pill-ink" onclick="document.getElementById('s-obs').classList.toggle('obs-soft')">切换深色 / 纯绿幕背景</button>
-          <button class="pill" onclick="playStageAct('wave','直播间的小伙伴大家好喵~')">👋 招手打招呼</button>
+          <button class="pill pill-ink" onclick="document.getElementById('s-obs').classList.toggle('obs-soft')" data-en="Toggle green screen">切换绿幕 / 深色</button>
+          <button class="pill" onclick="playStageAct('wave',this.textContent)" data-en="Wave">挥挥爪</button>
         </div>
       </div>
     </div>
@@ -208,207 +222,155 @@
   <!-- SECTION 7: Real 3D Skin Wall & Photo-to-3D Workshop -->
   <section class="wall-sec" id="wall">
     <div class="wrap">
-      <h2 class="sec-h" style="color:var(--stage);" data-i18n="wall.h">挑一只你的桌面 3D 萌宠。</h2>
-      <p class="sec-p" data-i18n="wall.p">以下每张卡片均由内置 WebGL2 实时渲染生成。点击任意品种立即换装，或者直接拖入你家小猫的照片，导出便携 <code>.bubbipet</code> 皮肤包拖进桌面端热切换！</p>
+      <h2 class="sec-h" style="color:var(--stage);" data-en="Which one would you bring home?">想把哪只带回家？</h2>
+      <p class="sec-p" data-en="Pick a pet to preview below, or use a photo to match your own cat’s colors.">点选喜欢的萌宠，在下方看看它转身的样子。也可以用照片，调出自家猫咪的毛色。</p>
 
+      <button class="pill pill-gold" onclick="openShortCodeAdopt('83G00-G8318')" data-en="Enter an adoption code">输入领养码</button>
       <div class="skin-wall" id="skin-wall"></div>
 
       <div class="workshop-panel">
         <div class="ws-preview-stage">
           <canvas id="ws-cat3d" width="520" height="476"></canvas>
-          <div style="font-size:12px;opacity:.65;margin-top:4px;">拖动可 360° 预览你定制的 3D 小猫</div>
+          <div style="font-size:12px;opacity:.65;margin-top:4px;" data-en="Drag left or right to turn your pet">左右拖动，转个身看看</div>
         </div>
         <div>
-          <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;">📸 浏览器端传猫照 · 导入 / 导出 .bubbipet 皮肤包</h3>
-          <p style="margin:0 0 14px;font-size:14px;opacity:.8;">纯浏览器本地提取主子毛色与瞳色（照片永不上传），也支持直接拖入 <code>.bubbipet</code> / <code>.puffcat</code> 皮肤包实时 3D 预览并一键导出！</p>
+          <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;" data-en="Bring your own cat to the desktop">把家里的它带到桌面上</h3>
+          <p style="margin:0 0 14px;font-size:14px;opacity:.8;" data-en="We sample fur and eye colors here on your device. Your photo stays private. Save the skin and drag it into the desktop app.">照片只在当前设备上取色，不会上传。预览满意后，保存皮肤包，拖进桌面版就能用。</p>
           <div class="drop-area" id="photo-drop" onclick="document.getElementById('photo-input').click()">
             <input type="file" id="photo-input" accept="image/*,.bubbipet,.puffcat,.catcursor,.json" style="display:none" />
-            <strong style="font-size:14.5px;">点击或拖入自家小猫照片 (PNG / JPG) 或皮肤包</strong>
+            <strong style="font-size:14.5px;" data-en="Choose a photo or skin file, or drop it here">点这里选照片或皮肤包，也可以直接拖进来</strong>
           </div>
           <div class="swatches" id="photo-swatches"></div>
-          <input id="skin-name" value="我的金渐层团子" style="width:100%;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(255,251,242,0.22);background:rgba(0,0,0,0.28);color:#fff;font-size:14px;font-weight:700;margin-bottom:14px;" />
+          <input id="skin-name" aria-label="萌宠名字" data-label-en="Pet name" value="我的小猫" style="width:100%;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(255,251,242,0.22);background:rgba(0,0,0,0.28);color:#fff;font-size:14px;font-weight:700;margin-bottom:14px;" />
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="pill pill-coral" onclick="exportSkin()">⬇ 导出 .bubbipet 皮肤包</button>
-            <button class="pill pill-gold" onclick="selectBreed('gingerpuff')">↺ 恢复金渐层</button>
+            <button class="pill pill-coral" onclick="exportSkin()" data-en="Save skin">保存皮肤包</button>
+            <button class="pill pill-gold" onclick="selectBreed('gingerpuff')" data-en="Reset to golden">恢复金渐层</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 8: Modular Lightweight Skills Bento (KuroCat .plugins style) -->
   <section class="plugins-sec" id="plugins">
     <div class="wrap">
-      <h2 class="sec-h" data-i18n="plug.h">纯原生 Rust 仅 3.45 MB，免装任何运行库。</h2>
-      <p class="sec-p" style="color:var(--ink-2);" data-i18n="plug.p">所有桌面生产力技能与趣味模式全部内置独立开关，不开启时零打扰、零额外内存开销。</p>
+      <h2 class="sec-h" data-en="Little things that help">它还能帮点小忙</h2>
+      <p class="sec-p" data-en="Turn on just the tools you want in the desktop app.">桌面版里，想用哪一项就打开哪一项。</p>
       <div class="bento">
         <div class="bento-card">
-          <div class="bento-icon">🍅</div>
-          <h3>番茄钟 × 猫猫专心陪读</h3>
-          <p>支持 25+5 / 45+10 档位。专注期间静卧陪写，结束立刻扑抓弹出“该休息啦，起身接杯水~”，奖励 +15 XP。</p>
-          <span class="bento-badge">独立开关 · +15 XP</span>
+          <h3 data-en="Focus timer">番茄钟</h3>
+          <p data-en="Try 25 minutes of work and a 5-minute break, or a longer 45 and 10.">专注 25 分钟，休息 5 分钟。想多坐一会儿，也能换成 45 分钟专注、10 分钟休息。</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">👀</div>
-          <h3>20-20-20 护眼 + 伸懒腰</h3>
-          <p>每 20 分钟小猫以柔和毛玻璃浮层帮你捂住屏幕中心小憩 20 秒，随时按 Esc 秒退不耽误急事。</p>
-          <span class="bento-badge">独立开关 · +5 XP</span>
+          <h3 data-en="Rest your eyes">提醒你看看远处</h3>
+          <p data-en="Every 20 minutes, take 20 seconds to look away. Press Esc to skip.">每隔 20 分钟，提醒你移开视线，歇上 20 秒。手头正忙，按 Esc 就能跳过。</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">📋</div>
-          <h3>双击猫头 · 瞬时便签剪贴板</h3>
-          <p>双击猫头或按 <code>Ctrl+Alt+Shift+N</code> 呼出无任务栏气泡，临时待办与邮箱/工号/会议链接一键复制自动收起。</p>
-          <span class="bento-badge">独立开关 · 随手即用</span>
+          <h3 data-en="Quick notes">随手记</h3>
+          <p data-en="Double-click your pet’s head to copy a saved email address, meeting link or reply.">把常用邮箱、会议链接和回复存起来。双击猫头，想用哪条就复制哪条。</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">🐱</div>
-          <h3>10 位短码 &amp; 拍立得二维码</h3>
-          <p>一键生成高清拍立得二维码分享卡与 10 位离线短码（如 <code>83G00-G8318</code>），扫码或粘贴即可领养好友同款并导出 4 秒循环 GIF。</p>
-          <span class="bento-badge">10 位短码 · 扫码领养</span>
+          <h3 data-en="Share a pet">和朋友养同款</h3>
+          <p data-en="Send a friend a card to scan or an adoption code to paste into the app.">把分享卡发给朋友，扫一扫就能领养。也可以直接把领养码发给对方。</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">🎨</div>
-          <h3>3D 猫身手绘笔刷 &amp; 一句话捏猫</h3>
-          <p>直接在 3D 猫脸和背部涂抹泪痣、通天白或专属花斑，或输入“包子脸大眼睛折耳吐舌头”一句话微调。</p>
-          <span class="bento-badge">实时 UV 涂装</span>
+          <h3 data-en="Draw the details">画上它的小花斑</h3>
+          <p data-en="Paint a spot on its cheek or describe a look, like folded ears and big eyes.">在脸颊上点颗小痣，给背上添块花斑，或者用一句「大眼睛，折耳朵」改改模样。</p>
         </div>
         <div class="bento-card">
-          <div class="bento-icon">⚡</div>
-          <h3>4 级自适应降帧 &amp; 游戏退让</h3>
-          <p>活跃 60Hz → 静坐 30Hz → 伏案 18Hz → 休眠 9Hz；关闭设置窗自动回收缓存，全屏游戏自动隐身。</p>
-          <span class="bento-badge">纯原生 0 WebView</span>
+          <h3 data-en="Full-screen mode">全屏时悄悄让开</h3>
+          <p data-en="Your pet steps aside for full-screen games and presentations and returns when you’re done.">打游戏、放幻灯片时，它会自动躲起来。退出全屏，它就回来陪你。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 9: Pick Your System (Windows + macOS Universal + Web Workshop) -->
   <section class="dl-sec" id="download">
     <div class="wrap">
-      <h2 class="sec-h" data-i18n="dl.h">选择你的系统，完全免费。</h2>
-      <p class="sec-p" style="color:var(--ink-2);" data-i18n="dl.p">双端纯原生架构，不套 Electron，不绑全家桶，代码公开透明，隐私 100% 留在本机。</p>
-
+      <h2 class="sec-h" data-en="Bring your pet home">把小跟班带回桌面</h2>
+      <p class="sec-p" data-en="On Windows, download the file and double-click to start.">用 Windows 的话，下载后双击打开，就能见到它。</p>
       <div class="plat-grid">
         <div class="plat-card featured">
           <div>
-            <span class="plat-tag">WINDOWS 10 / 11 · 原生 RUST 正式版 (v2.1.0)</span>
-            <h3>Windows x64 单文件（双击即开）</h3>
-            <p>独立研发的 <b>Rust + Direct3D 11 + Tauri v2</b> 3D 桌面萌宠工坊，单文件仅 <b>3.45 MB</b>，<b>免装 .NET / 免解压双击即开</b>。支持超十种 Q 版萌宠、羽化花纹与更多持续上新的精致配饰，自带自然追光标物理、全屏游戏自动退让与录屏截图一键隐身。</p>
-            <div class="code-pill" style="font-size:11.5px;line-height:1.55;">体积：3.45 MB · 版本：v2.1.0 · <a href="./downloads/SHA256SUMS.txt" target="_blank" style="color:inherit;text-decoration:underline;">SHA-256 校验</a> · <a href="./downloads/BubbiPet-Windows-x64.zip?v=2.1.0" download="BubbiPet-Windows-x64.zip" style="color:inherit;text-decoration:underline;">ZIP 备用包</a></div>
+            <span class="plat-tag">Windows 10 / 11 · x64</span>
+            <h3 data-en="Windows app">Windows 版</h3>
+            <p data-en="One file. No unpacking or extra plugins.">只有一个文件，不用解压，也不用装插件。</p>
+            <div class="file-info">v2.1.0 · 3.45 MB<br />
+              <a href="./downloads/SHA256SUMS.txt" target="_blank" data-en="SHA-256 checksums">SHA-256 校验</a>
+              <a href="./downloads/BubbiPet-Windows-x64.zip?v=2.1.0" download="BubbiPet-Windows-x64.zip" data-en="ZIP archive">ZIP 备用包</a>
+            </div>
           </div>
-          <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" style="width:100%;">⬇ 下载 Windows 单文件版 (v2.1.0)</a>
+          <a class="pill pill-gold win-download" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
         </div>
-
         <div class="plat-card">
           <div>
-            <span class="plat-tag">AI 助手一句话安装 · 简单安全</span>
-            <h3>🤖 一句话让 AI 帮你装到桌面</h3>
-            <p>习惯用 <b>WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code</b> 装软件？直接复制下面这句话发给它：</p>
-            <div class="code-pill" style="font-size:12px;line-height:1.55;">帮我把 GitHub 上的波比萌宠 BubbiPet（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动</div>
+            <span class="plat-tag" data-en="Optional">可选</span>
+            <h3 data-en="Ask an AI assistant">请 AI 帮忙安装</h3>
+            <p data-en="Copy the request below for your assistant.">复制下面这句话，发给你常用的助手。</p>
+            <p class="ai-tools">WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code</p>
+            <div id="ai-prompt" class="code-pill" data-en="Download BubbiPet-Windows-x64.exe from the latest release at https://github.com/2879966312/bubbipet to my desktop. Verify the published checksum and tell me the result. Only open the file if it matches and I confirm.">请从 https://github.com/2879966312/bubbipet 的最新发布页下载 BubbiPet-Windows-x64.exe 到桌面，核对官方校验值并告诉我结果。校验一致且我确认后再打开。</div>
           </div>
-          <div style="display:flex;gap:8px;width:100%;">
-            <button class="pill sm pill-ink" style="flex:1;" onclick="copyQuickInstall('ai', this)">🤖 复制给 AI</button>
-            <a class="pill sm pill-soft" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">📦 GitHub 发布页</a>
+          <div class="dl-actions">
+            <button class="pill sm pill-ink" onclick="copyQuickInstall('ai', this)" data-en="Copy request">复制给 AI</button>
+            <a class="pill sm pill-soft" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" data-en="GitHub releases">GitHub 发布页</a>
           </div>
         </div>
-
         <div class="plat-card">
           <div>
-            <span class="plat-tag">MACOS 13+ · SWIFT + METAL &amp; 网页工坊</span>
-            <h3>🍎 macOS 原生版 &amp; 网页捏猫</h3>
-            <p>macOS Apple Silicon 原生 Swift + Metal 版本持续随 Releases 同步构建发布；任意系统也可直接在网页里 3D 捏猫并导出便携 <code>.bubbipet</code> 皮肤包。</p>
-            <div class="code-pill">GitHub：github.com/2879966312/bubbipet<br/>AI 检索规范：https://bubbipet.pages.dev/llms.txt</div>
+            <span class="plat-tag" data-en="Mac &amp; web">Mac 和网页版</span>
+            <h3 data-en="Using a Mac?">在用 Mac？</h3>
+            <p data-en="The macOS native version is in development; an installer is not yet available. You can design your pet on the web in the meantime.">macOS 原生版正在适配，安装包尚未发布。你可以先在网页上给萌宠换装。</p>
           </div>
-          <div style="display:flex;gap:8px;width:100%;">
-            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" style="flex:1;">🍎 获取 macOS 版</a>
-            <a class="pill sm pill-soft" href="#wall" style="flex:1;">🎨 网页捏猫</a>
+          <div class="dl-actions">
+            <a class="pill sm pill-ink" href="https://github.com/2879966312/bubbipet/releases/latest" target="_blank" data-en="View releases">查看发布页</a>
+            <a class="pill sm pill-soft" href="#wall" data-en="Design online">网页换装</a>
           </div>
         </div>
       </div>
-
-      <div class="bench-wrap">
-        <h3 style="margin:0 0 12px;font-size:19px;font-weight:900;">硬核实测：波比萌宠（纯原生 Rust + D3D11）vs 传统桌宠架构</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>维度</th>
-              <th class="win-c">波比萌宠 · BubbiPet（Rust + 原生 D3D11）</th>
-              <th>传统 C# / .NET 桌宠</th>
-              <th>Electron（Chromium）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Windows 单文件体积</td>
-              <td class="win-c">3.45 MB（零 .NET 依赖，双击秒启）</td>
-              <td>需额外装 150MB+ .NET 运行库</td>
-              <td>80 – 180 MB+</td>
-            </tr>
-            <tr>
-              <td>桌面渲染与跟手延迟</td>
-              <td class="win-c">独立原生 Win32 + D3D11 层 · Raw Input 0 延迟</td>
-              <td>依赖托管 GC，偶发掉帧</td>
-              <td>透明浏览器合成开销极高</td>
-            </tr>
-            <tr>
-              <td>后台内存与省电</td>
-              <td class="win-c">关设置窗仅留极简 D3D11 桌宠 · 9–60Hz 降帧</td>
-              <td>常驻 CLR 内存开销</td>
-              <td>常驻 150–300 MB+</td>
-            </tr>
-            <tr>
-              <td>全屏游戏与隐私</td>
-              <td class="win-c">全屏自动退让 + 录屏截图一键隐身</td>
-              <td>多数缺少录屏隐身与防遮挡</td>
-              <td>易抢占窗口焦点</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <details class="bench-wrap">
+        <summary data-en="Technical details">技术参数</summary>
+        <p data-en="Windows graphics use Rust and Direct3D 11. The interactive web preview requires a browser with WebGL2 enabled.">Windows 版使用 Rust 和 Direct3D 11。网页互动预览需要浏览器支持并开启 WebGL2。</p>
+      </details>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="faq-sec" id="faq">
     <div class="wrap">
-      <h2 class="sec-h">常见问题。</h2>
+      <h2 class="sec-h" data-en="Questions">常见问题</h2>
       <div class="faq-list">
         <details open>
-          <summary>为什么网页里的小猫和桌面端长得一模一样，还是真 3D 的？</summary>
-          <p>我们把桌面端的 Direct3D 11 骨骼像素着色器与水彩渲染管线完整移植到了原生 <b>WebGL2</b>，所以无需任何外部引擎，就能在浏览器里实时体验同款 3D 绒毛小猫、360° 旋转和追鼠标物理。</p>
+          <summary data-en="Can I try it first?">下载前可以先玩吗？</summary>
+          <p data-en="Yes. Pet the cat, drag to turn it around or toss some yarn. Pick a different pet in the gallery.">可以。在页面顶部摸摸小猫、拖动它转身，或扔个毛线球。想换个伙伴，去萌宠墙挑一只就好。</p>
         </details>
         <details>
-          <summary>macOS 版本如何获取或自行编译？</summary>
-          <p>当前版本为 Windows 10/11 原生 Direct3D 11 旗舰单文件版，macOS 原生版将在 Windows 新内核与 10 大物种全面稳定后同步推出。</p>
+          <summary data-en="How do I use a saved skin?">保存的皮肤包怎么用？</summary>
+          <p data-en="Drag the .bubbipet file into the desktop app. To preview it again, drop it into the photo area on this page.">把保存的 .bubbipet 文件拖进桌面版就能换装。也可以拖回网页的照片区，重新预览。</p>
         </details>
         <details>
-          <summary>会挡住点击、打字、或者玩全屏游戏吗？</summary>
-          <p>绝不会。桌宠与肉垫波纹层均为系统级硬件穿透（<code>WS_EX_TRANSPARENT</code>），不挡点击不抢焦点；打字自动让边；进入全屏游戏/PPT 自动隐身恢复默认箭头；随时按 <code>Ctrl+Alt+Shift+G</code> 一键开关游戏防打扰。</p>
+          <summary data-en="Will my pet get in the way?">会挡住我点鼠标、打字吗？</summary>
+          <p data-en="Clicks go through the desktop pet. It moves aside when you type. Press Ctrl+Alt+Shift+G to toggle game mode.">桌面上的小猫不会拦住鼠标点击，打字时也会让到一边。按 Ctrl+Alt+Shift+G 可以开关游戏免打扰。</p>
         </details>
         <details>
-          <summary>我的便签、猫照和键鼠记录会上传到服务器吗？</summary>
-          <p>绝对不会。本软件 100% 纯本地运行、不联网、不读取任何键盘文字内容，所有便签、亲密度记录和自定义猫照都只保存在你自己的电脑上。</p>
+          <summary data-en="Where do my photos and notes go?">猫咪照片和便签存在哪儿？</summary>
+          <p data-en="The browser samples colors on your device without uploading the photo. The desktop app keeps notes and bonding progress on your computer.">网页直接在你的设备上从照片里取色，不上传原图。桌面版的便签和亲密度记录保存在电脑上。</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Closing -->
   <section class="closing">
     <div class="wrap">
-      <h2>现在，把它带回家。</h2>
-      <p style="color:var(--ink-2);max-width:480px;margin:0 auto 26px;font-size:16px;">3.45 MB 纯原生 Rust 3D 萌宠工坊，免 .NET 零广告零捆绑，陪你敲代码、写方案、提醒喝水护眼。</p>
-      <a class="pill lg pill-coral" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe">⬇ 下载 Windows 单文件版 (3.45 MB)</a>
+      <h2 data-en="See you on the desktop.">那就，桌面见。</h2>
+      <a class="pill lg pill-ink win-download" href="./downloads/BubbiPet-Windows-x64.exe?v=2.1.0" download="BubbiPet-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
     </div>
   </section>
 
   <footer>
-    波比萌宠 · BubbiPet · 独立研发原生 Rust + Direct3D 11 桌面萌宠工坊 · WebGL2 Live 3D
+    <span data-en="BubbiPet">波比萌宠 · BubbiPet</span>
     <div style="margin-top:10px;">
-      <a href="#top">回到顶部</a>
-      <a href="#wall">3D 皮肤工坊</a>
-      <a href="#download">免费下载</a>
-      <a href="https://github.com/2879966312/bubbipet#灵感与致谢--inspiration--credits" target="_blank">灵感与致谢</a>
+      <a href="#top" data-en="Back to top">回到顶部</a>
+      <a href="#wall" data-en="Pets">挑只萌宠</a>
+      <a href="#download" data-en="Download">免费下载</a>
+      <a href="https://github.com/2879966312/bubbipet#灵感与致谢--inspiration--credits" target="_blank" data-en="Credits">灵感与致谢</a>
     </div>
   </footer>
 
@@ -416,7 +378,9 @@
   <script src="./skins/real-cats.js"></script>
   <script src="./puff3d.js"></script>
   <script>
-    // 波比萌宠 · BubbiPet 10-Char Crockford Base32 Offline Short-Code Decoder (mirrors CompanionHub.cs!)
+    // Adoption code decoder
+    let lang = "zh";
+    const tr = (zh, en) => lang === "zh" ? zh : en;
     const PUFF_B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
     const PUFF_SP = ["包子脸萌猫","萨摩耶 / 柴犬","国宝熊猫","糯米垂耳兔","小狐狸","顶橘水豚","贴纸","蜜糖小熊","短腿柯基","呆萌企鹅","鼓腮仓鼠"];
     const PUFF_PAT = ["纯色","经典虎斑","礼服奶牛","奶牛花斑","暹罗重点","小豹点","加白虎斑","金渐层","银渐层","三花","乳牛斑","双色布偶","褶皱无毛","玫瑰豹纹","玳瑁碎花","白手套","面具侠","梦幻渐变","美短螺旋纹","鱼骨虎斑"];
@@ -425,6 +389,15 @@
     const PUFF_WH  = ["无胡须","纤细羽须","优雅微翘","软萌短须","长须猫爷"];
     const PUFF_FH  = ["自动匹配","纯净无纹","羽化虎斑M纹","布偶羽化倒V","云朵额斑","额头爱心","呆萌八字眉"];
     const PUFF_ACC = ["无配饰","金铃铛项圈","丝带蝴蝶结","头顶小橘子","头顶嫩竹叶","宝石小皇冠","头顶小雏菊","针织小围巾","法式贝雷帽","复古圆眼镜","天使光环"];
+    const adoptionEN = [
+      ["Cat","Samoyed / Shiba","Panda","Bunny","Fox","Capybara","Sticker","Bear","Corgi","Penguin","Hamster"],
+      ["Solid","Tabby","Tuxedo","Patches","Colorpoint","Spotted","White tabby","Golden shaded","Silver shaded","Calico","Cow spots","Bicolor","Hairless","Rosettes","Tortoiseshell","Mittens","Masked","Gradient","Classic tabby","Mackerel tabby"],
+      ["Pointed ears","Round ears","Folded ears","Curled ears"],
+      ["Classic","Smile","Tongue out","Pout","Laugh","Kiss","Fangs","Surprised"],
+      ["No whiskers","Fine whiskers","Curled whiskers","Short whiskers","Long whiskers"],
+      ["Auto","Plain","Tabby M","Inverted V","Cloud","Heart","Brows"],
+      ["No accessory","Bell collar","Bow","Orange","Bamboo leaf","Crown","Daisy","Scarf","Beret","Glasses","Halo"]
+    ];
     const PUFF_PRI = ["#F5A442","#DCE2E8","#101216","#FAF5EE","#EEDBC4","#EB8E3A","#8BB174","#E45238","#FCFBF8","#E69A4B","#FAF9F5","#FFE6EC","#E4C39C","#9B7454","#D96D36","#C88A4B","#EAA56C","#829FB5","#E9C78E","#FFFFFF","#D4A373","#A67C52","#6F4E37","#3B2F2F","#B8C4D0","#8E9AAF","#F6BD60","#F28482","#F5CAC3","#A8DADC","#CDB4DB","#FFE5B4"];
     const PUFF_MK  = ["#CF621A","#7D8794","#1F2126","#5B4033","#B99B7C","#FBF7F0","#FAF8F2","#F6C84C","#C5732A","#F49CB2","#A87C51","#725138","#A34C28","#536E84","#BC8956","#3B271D"];
     const PUFF_EYE = ["#4B9E56","#68A86E","#F4B83A","#56A4E8","#DF9832","#5A3D2B","#2E231D","#221D1A","#B94664","#281D16","#F4C948","#3B2820","#7D5A38","#4A7C59","#6D597A","#2B4C7E"];
@@ -433,24 +406,32 @@
       let s=(raw||"").trim().toUpperCase().replace(/[-\s]/g,"");
       const ix=s.indexOf("CODE="); if(ix>=0) s=s.slice(ix+5);
       s=s.replace(/O/g,"0").replace(/[IL]/g,"1");
-      if(s.length!==10) throw new Error("短码需为 10 位字符");
-      let f50=0n; for(const ch of s){const v=PUFF_B32.indexOf(ch); if(v<0) throw new Error("包含无效字符"); f50=(f50<<5n)|BigInt(v);}
-      let p=f50>>7n; if(puffCrc7(p)!==(f50&0x7Fn)) throw new Error("短码校验未通过");
+      if(s.length!==10) throw new Error(tr("领养码需为 10 位字符","Enter a 10-character code"));
+      let f50=0n; for(const ch of s){const v=PUFF_B32.indexOf(ch); if(v<0) throw new Error(tr("包含无效字符","Invalid character")); f50=(f50<<5n)|BigInt(v);}
+      let p=f50>>7n; if(puffCrc7(p)!==(f50&0x7Fn)) throw new Error(tr("领养码校验未通过","Please check the code"));
       const pop=(n)=>{const m=(1n<<BigInt(n))-1n;const v=Number(p&m);p>>=BigInt(n);return v;};
       const mood=pop(3),chub=pop(2),acc=pop(3),fh=pop(3),wh=pop(3),mth=pop(3),ear=pop(2),eye=pop(4),mk=pop(4),pri=pop(5),pat=pop(5),sp=pop(4),ver=pop(2);
-      if(ver!==1) throw new Error("版本不支持");
-      return {code:s.slice(0,5)+"-"+s.slice(5),sp:PUFF_SP[sp]||"萌宠",pat:PUFF_PAT[pat]||"纯色",pri:PUFF_PRI[pri%32],mk:PUFF_MK[mk%16],eye:PUFF_EYE[eye%16],traits:[PUFF_EAR[ear],PUFF_MTH[mth],PUFF_WH[wh],PUFF_FH[fh],PUFF_ACC[acc]]};
+      if(ver!==1) throw new Error(tr("版本不支持","Unsupported version"));
+      const [species,patterns,ears,mouths,whiskers,foreheads,accessories] =
+        tr([PUFF_SP,PUFF_PAT,PUFF_EAR,PUFF_MTH,PUFF_WH,PUFF_FH,PUFF_ACC], adoptionEN);
+      return {
+        code:s.slice(0,5)+"-"+s.slice(5), sp:species[sp]||tr("萌宠","Pet"), pat:patterns[pat]||patterns[0],
+        pri:PUFF_PRI[pri%32], mk:PUFF_MK[mk%16], eye:PUFF_EYE[eye%16],
+        traits:[ears[ear],mouths[mth],whiskers[wh],foreheads[fh],accessories[acc]]
+      };
     }
-    function copyQuickInstall(kind, btn){
-      const txt = kind === 'ai'
-        ? '帮我把 GitHub 上的波比萌宠 BubbiPet（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动'
-        : 'Get-FileHash -Algorithm SHA256 .\\BubbiPet-Windows-x64.exe';
-      navigator.clipboard?.writeText(txt);
-      if (btn) {
-        const old = btn.textContent;
-        btn.textContent = '✓ 已复制！';
-        setTimeout(() => { btn.textContent = old; }, 1800);
+    async function copyWithFeedback(btn, text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = tr("已复制", "Copied");
+      } catch {
+        btn.textContent = tr("请手动复制", "Copy manually");
       }
+      clearTimeout(btn.copyTimer);
+      btn.copyTimer = setTimeout(() => { btn.textContent = tr(btn.dataset.zh, btn.dataset.en); }, 1800);
+    }
+    function copyQuickInstall(kind, btn) {
+      if (kind === "ai") return copyWithFeedback(btn, document.getElementById("ai-prompt").textContent);
     }
     function openShortCodeAdopt(raw){
       const pop=document.getElementById("adopt-pop");
@@ -464,14 +445,13 @@
         document.getElementById("adopt-swatches").innerHTML=[d.pri,d.mk,d.eye].map(c=>`<span style="width:28px;height:28px;border-radius:999px;background:${c};border:2px solid rgba(27,21,18,0.16);display:inline-block;"></span>`).join("");
         document.getElementById("adopt-traits").innerHTML=d.traits.map(t=>`<span style="background:rgba(27,21,18,0.07);padding:4px 10px;border-radius:999px;">${t}</span>`).join("");
       }catch(e){
+        document.getElementById("adopt-traits").replaceChildren();
+        document.getElementById("adopt-swatches").replaceChildren();
         document.getElementById("adopt-title").textContent="✕ "+e.message;
       }
     }
     function copyAdoptCode(){
-      const v=document.getElementById("adopt-input").value;
-      navigator.clipboard?.writeText(v);
-      const b=document.getElementById("adopt-copy-btn");
-      b.textContent="✓ 已复制！"; setTimeout(()=>b.textContent="📋 复制 10 位短码",1600);
+      return copyWithFeedback(document.getElementById("adopt-copy-btn"), document.getElementById("adopt-input").value);
     }
     window.addEventListener("load",()=>{ if(location.hash.toUpperCase().includes("CODE=")) openShortCodeAdopt(location.hash); });
     window.addEventListener("hashchange",()=>{ if(location.hash.toUpperCase().includes("CODE=")) openShortCodeAdopt(location.hash); });
@@ -487,7 +467,7 @@
       if (fur === "#050505" && outline === "#6B3E23") outline = "#3E4554";
       return {
         id: fallbackId || s.id || "imported",
-        name: s.name || "导入小猫",
+        name: s.name || tr("导入小猫","Imported cat"),
         en: enName || s.name || "Imported Cat",
         animal: s.animal || "cat",
         pattern: pat,
@@ -539,13 +519,14 @@
       { ...pick("bunny"), name: "软萌小白兔" },
       breed("capybara", "佛系顶橘水豚", "capybara", "#AA7953", "#D2A27A", { hiddenReward: true })
     ];
+    const petEN = { samoyed:"Samoyed", shiba:"Shiba", panda:"Panda", hamster:"Hamster" };
+    const petName = b => tr(b.name, petEN[b.id] || b.en);
+    const trailEN = { laser:"Laser", wand:"Wand", ribbon:"Ribbon", paws:"Paws" };
     const TRAILS = window.CAT_CURSOR_SPEC.trails;
 
     let curStyle = { ...BREEDS[0] };
     let curTrail = "laser";
     let followOn = window.innerWidth > 860;
-    let lang = "zh";
-
     // Three real WebGL2 3D renderers: Gliding Story Cat, Workshop 3D Turntable, and Front-Facing 3D Cursor Follower!
     const glidingCanvas = document.getElementById("gliding-cat3d");
     const gliding3d = new Cat3DRenderer(glidingCanvas);
@@ -553,15 +534,25 @@
     const ws3d = new Cat3DRenderer(wsCanvas);
     const cursorCanvas = document.getElementById("cursor-cat3d");
     const cursor3d = new Cat3DRenderer(cursorCanvas);
-    cursorCanvas.style.display = followOn ? "block" : "none";
+    cursorCanvas.style.display = "none";
 
-    // Pre-render REAL 3D portraits for every breed in the Skin Wall!
+    // Fallback thumbnails for the pet gallery
     const thumbCache = {};
     (function buildThumbs() {
       const c = document.createElement("canvas"); c.width = 240; c.height = 220;
       const r = new Cat3DRenderer(c);
       if (r.ok) BREEDS.forEach(b => { thumbCache[b.id] = r.snapshot(b, "sit", -2.02); });
     })();
+
+    // Echo the live click effect on the hero backdrop.
+    const pathCtx = document.querySelector(".paw-path").getContext("2d");
+    for (const [x,y,r,angle] of [[42,202,31,0.7],[151,154,36,0.3],[196,48,40,0.65]]) {
+      pathCtx.save();
+      pathCtx.translate(x,y);
+      pathCtx.rotate(angle);
+      drawPaw(pathCtx,0,0,r,"#ad5910",0.16,false);
+      pathCtx.restore();
+    }
 
     // Fullscreen 2D overlay for trails, click paw-print ripples, hunting halo, hearts & interactive Yarn Ball!
     const fx = document.getElementById("fx-overlay");
@@ -581,14 +572,14 @@
     const stageBubble = document.getElementById("stage-bubble");
     const gState = {
       x: window.innerWidth * 0.5, y: window.innerHeight * 0.52, scale: 1.04,
-      gx: 50, gy: 52, gScale: 1.04,
+      targetX: 0,
       heading: -2.02, act: "idle", actT: 0, hunt: false, huntT: 0, bubbleT: 0,
       dragging: false, lastX: 0
     };
     const wsState = { heading: -2.02, dragging: false, lastX: 0 };
 
     // Mouse + Smooth Natural 3D Cursor Pursuit State
-    const mouse = { x: window.innerWidth * 0.56, y: 260, lx: window.innerWidth * 0.56, ly: 260, idle: 0 };
+    const mouse = { x: window.innerWidth * 0.56, y: 260, lx: window.innerWidth * 0.56, ly: 260, idle: 0, active: false };
     const cCat = {
       x: window.innerWidth * 0.52, y: 220,
       trailX: window.innerWidth * 0.56, trailY: 260,
@@ -605,7 +596,7 @@
       yarn.y = window.innerHeight * 0.36;
       yarn.vx = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 240);
       yarn.vy = -240 - Math.random() * 140;
-      sayStage("毛线球来啦！看我的眼神追踪 🧶", 2.8);
+      sayStage(tr("看我接住它！","I’ll catch it!"), 2.8);
     };
 
     function sayStage(txt, sec = 3.0) {
@@ -627,112 +618,154 @@
       if (dragDist < 6) {
         gState.act = "nuzzle"; gState.actT = 0;
         for (let i = 0; i < 6; i++) hearts.push({ x: gState.x + (Math.random() - 0.5) * 90, y: gState.y - 60, vx: (Math.random() - 0.5) * 35, vy: -50 - Math.random() * 45, age: 0 });
-        sayStage("呼噜呼噜~ 亲密度 +3 💛", 2.2);
+        sayStage(tr("呼噜呼噜～","Purrrr…"), 2.2);
       }
     });
+    glidingCanvas.addEventListener("pointercancel", () => { gState.dragging = false; });
+    wsCanvas.addEventListener("pointercancel", () => { wsState.dragging = false; });
     wsCanvas.addEventListener("pointerdown", e => { wsState.dragging = true; wsState.lastX = e.clientX; wsCanvas.setPointerCapture(e.pointerId); });
     wsCanvas.addEventListener("pointermove", e => { if (!wsState.dragging) return; wsState.heading += (e.clientX - wsState.lastX) * 0.015; wsState.lastX = e.clientX; });
     wsCanvas.addEventListener("pointerup", () => { wsState.dragging = false; });
 
-    // Scroll choreography: smoothly move the ONE living 3D cat across Hero -> Scene 2..6, hide cleanly on Skin Wall
+    // Scroll choreography for the shared stage
     const scenes = Array.from(document.querySelectorAll(".scene[data-gx]"));
-    const wallEl = document.getElementById("wall");
+    const nav = document.querySelector(".nav");
+    const stages = scenes.map(sc => sc.querySelector(".hero-stage-spacer, .story-stage"));
+    const stacked = matchMedia("(max-width: 760px)");
     function updateScrollTargets() {
-      const wallTop = wallEl.getBoundingClientRect().top;
-      const hidden = wallTop < window.innerHeight * 0.55;
+      nav.classList.toggle("scrolled", scrollY > 24);
+      const mid = window.innerHeight / 2;
+      const mobile = stacked.matches;
+      const hidden = scenes.at(-1).getBoundingClientRect().bottom <= 0;
       catLayer.classList.toggle("is-gone", hidden);
       if (hidden) return;
-      const mid = window.innerHeight * 0.5;
-      let best = scenes[0], bestD = 1e9;
-      for (const sc of scenes) {
-        const r = sc.getBoundingClientRect();
-        const c = (r.top + r.bottom) * 0.5;
-        const d = Math.abs(c - mid);
-        if (d < bestD) { bestD = d; best = sc; }
+      let index = 0, nearest = Infinity;
+      scenes.forEach((scene,i) => {
+        const r = (mobile ? stages[i] : scene).getBoundingClientRect();
+        const distance = Math.abs(r.top + r.height / 2 - mid);
+        if (distance < nearest) { index = i; nearest = distance; }
+      });
+      const best = scenes[index];
+      const slot = stages[index].getBoundingClientRect();
+      const x = slot.left + slot.width / 2, y = slot.top + slot.height / 2;
+      const scale = Math.min(Number(best.dataset.scale), slot.width / 540, slot.height / 495);
+      // Follow the reserved slot on small screens and in the hero. Keep the
+      // desktop pet near eye level as it glides between alternating columns.
+      const pinned = mobile || index === 0;
+      const sceneRect = best.getBoundingClientRect();
+      const half = 247.5 * scale;
+      gState.targetX = x;
+      gState.targetY = pinned ? y : Math.max(sceneRect.top + half, Math.min(mid + 20, sceneRect.bottom - half));
+      gState.targetScale = scale;
+      if (!gState.sceneId || pinned) {
+        gState.x = x;
+        gState.y = y;
+        gState.scale = scale;
       }
-      gState.gx = parseFloat(best.dataset.gx || "50");
-      gState.gy = parseFloat(best.dataset.gy || "52");
-      gState.gScale = parseFloat(best.dataset.scale || "1");
       if (gState.sceneId !== best.id) {
         gState.sceneId = best.id;
         gState.act = best.dataset.act || "idle";
         gState.actT = 0;
         gState.hunt = best.dataset.hunt === "1";
-        gState.heading = gState.gx > 60 ? -2.25 : (gState.gx < 40 ? -1.05 : -2.02);
+        gState.heading = best.dataset.gx > 60 ? -2.25 : -1.05;
       }
     }
     window.addEventListener("scroll", updateScrollTargets, { passive: true });
     window.addEventListener("resize", updateScrollTargets);
+    const layoutObserver = new ResizeObserver(updateScrollTargets);
+    scenes.forEach(sc => layoutObserver.observe(sc));
     updateScrollTargets();
 
     // Controls rendering
     function renderUI() {
+      syncFollow();
+      // A still portrait keeps the stage visible when hardware rendering is unavailable.
+      const portrait = BREEDS.find(b => b.id === curStyle.id) || BREEDS[0];
+      for (const renderer of [gliding3d,ws3d,cursor3d]) {
+        if (!renderer.ok) renderer.canvas.style.background = `center / contain no-repeat url("./assets/cards/${portrait.id}.png")`;
+      }
       document.getElementById("hero-breed-dots").innerHTML = BREEDS.slice(0, 7).map(b =>
-        `<button class="breed-dot ${curStyle.id === b.id ? 'on' : ''}" title="${b.name}" style="background:linear-gradient(135deg,${b.fur} 55%,${b.fur2} 55%)" onclick="selectBreed('${b.id}')"></button>`
+        `<button class="breed-dot ${curStyle.id === b.id ? 'on' : ''}" title="${petName(b)}" aria-label="${petName(b)}" aria-pressed="${curStyle.id === b.id}" onclick="selectBreed('${b.id}')"><img src="./assets/cards/${b.id}.png?v=2.1.0" alt="" /></button>`
       ).join("");
       document.getElementById("hero-trail-pills").innerHTML = TRAILS.slice(0, 4).map(t =>
-        `<button class="pill sm ${curTrail === t.id ? 'on' : 'pill-soft'}" onclick="selectTrail('${t.id}')">${t.name}</button>`
+        `<button class="pill sm ${curTrail === t.id ? 'on' : 'pill-soft'}" onclick="selectTrail('${t.id}')">${tr(t.name, trailEN[t.id])}</button>`
       ).join("");
       document.getElementById("skin-wall").innerHTML = BREEDS.map(b => b.hiddenReward ? `
-        <div class="skin-card" onclick="selectBreed('${b.id}')" style="border-style:dashed;border-color:rgba(244,154,50,0.55);background:linear-gradient(145deg,rgba(255,246,225,0.14),rgba(232,106,66,0.12));">
+        <div class="skin-card" data-hidden-pet="capybara" onclick="selectBreed('${b.id}')" style="border-style:dashed;border-color:rgba(244,154,50,0.55);background:linear-gradient(145deg,rgba(255,246,225,0.14),rgba(232,106,66,0.12));">
           <div style="width:96px;height:96px;margin:10px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FFE08A,#E86A42);box-shadow:0 10px 24px rgba(232,106,66,0.32);font-size:46px;font-weight:900;color:#FFFBF2;">?</div>
-          <div class="sk-name">神秘隐藏福利款</div>
-          <div class="sk-sub">🎁 活动 / 任务解锁 · 敬请期待</div>
+          <div class="sk-name">${tr("神秘隐藏款","Mystery pet")}</div>
+          <div class="sk-sub">${tr("敬请期待","Coming soon")}</div>
         </div>
       ` : `
         <div class="skin-card ${curStyle.id === b.id ? 'on' : ''}" onclick="selectBreed('${b.id}')">
-          <img src="./assets/cards/${b.id}.png?v=2.1.0" onerror="this.src=thumbCache['${b.id}']||''" alt="${b.name}" style="object-fit:contain;" />
-          <div class="sk-name">${lang === "zh" ? b.name : b.en}</div>
-          <div class="sk-sub">${b.animal === "bunny" ? "软萌立耳兔" : b.animal === "fox" ? "圆耳小狐狸" : b.animal === "bear" ? "蜜糖小熊" : b.animal === "panda" ? "国宝熊猫" : b.animal === "hamster" ? "鼓腮仓鼠" : b.animal === "dog" ? "元气萌犬" : "客户端同款 3D"}</div>
+          <img src="./assets/cards/${b.id}.png?v=2.1.0" onerror="this.src=thumbCache['${b.id}']||''" alt="${petName(b)}" style="object-fit:contain;" />
+          <div class="sk-name">${petName(b)}</div>
+          <div class="sk-sub">${curStyle.id === b.id ? tr("已选中","Selected") : tr("点我试试","Preview")}</div>
         </div>
       `).join("");
-      const sw = [["背毛", curStyle.fur], ["斑纹", curStyle.fur2], ["肚白", curStyle.fur3], ["瞳色", curStyle.eye]];
+      const sw = [[tr("毛色","Fur"), curStyle.fur], [tr("花纹","Pattern"), curStyle.fur2],
+        [tr("肚皮","Belly"), curStyle.fur3], [tr("眼睛","Eyes"), curStyle.eye]];
       document.getElementById("photo-swatches").innerHTML = sw.map(([k, v]) => `<span class="sw"><i style="background:${v}"></i>${k} ${v}</span>`).join("");
     }
 
     window.selectBreed = id => {
       const b = BREEDS.find(x => x.id === id);
       if (!b) return;
-      if (b.hiddenReward) { sayStage("🎁 神秘隐藏福利款 · 后续完成任务/活动即可解锁，敬请期待！", 3.0); return; }
-      curStyle = { ...b }; renderUI(); sayStage("换装：" + b.name + " ✨", 2.0);
+      if (b.hiddenReward) {
+        const hint = document.querySelector("[data-hidden-pet] .sk-sub");
+        hint.textContent = tr("还没到揭晓的时候哦", "Still a secret!");
+        setTimeout(() => { hint.textContent = tr("敬请期待", "Coming soon"); }, 2200);
+        return;
+      }
+      curStyle = { ...b }; renderUI(); sayStage(petName(b), 2.0);
     };
     window.selectTrail = id => { curTrail = id; renderUI(); };
     window.playStageAct = (act, msg) => { gState.act = act; gState.actT = 0; gState.hunt = false; if (msg) sayStage(msg, 2.5); };
-    window.triggerHunt = () => { gState.huntT = 2.6; cCat.huntT = 2.6; gState.act = "pounce"; gState.actT = 0; sayStage("波霸眼锁定光标啦！👀", 2.6); };
-    window.triggerPomoDemo = () => { gState.act = "pounce"; gState.actT = 0; sayStage("该休息啦，起身接杯水~ (+15 XP)", 3.8); };
+    window.triggerHunt = () => { gState.huntT = 2.6; cCat.huntT = 2.6; gState.act = "pounce"; gState.actT = 0; sayStage(tr("找到啦！","Found it!"), 2.6); };
+    window.triggerPomoDemo = () => { gState.act = "pounce"; gState.actT = 0; sayStage(tr("起来喝口水吧！","Time for water!"), 3.8); };
     window.demoPawClick = (right, e) => {
       const r = e.target.getBoundingClientRect();
       ripples.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, age: 0, right });
       ripples.push({ x: gState.x, y: gState.y + 42 * gState.scale, age: 0, right });
       gState.act = right ? "rightPaw" : "leftPaw"; gState.actT = 0;
     };
+    function syncFollow() {
+      for (const id of ["follow-btn","hero-follow-cta"]) {
+        const btn = document.getElementById(id);
+        btn.classList.toggle("on", followOn);
+        btn.setAttribute("aria-pressed", String(followOn));
+        btn.textContent = followOn ? tr("跟随鼠标中","Following") : tr("跟随鼠标","Follow cursor");
+      }
+    }
     window.toggleFollow = () => {
       followOn = !followOn;
       cursorCanvas.style.display = followOn ? "block" : "none";
-      const nb = document.getElementById("follow-btn");
-      const hb = document.getElementById("hero-follow-cta");
-      nb.classList.toggle("on", followOn);
-      nb.textContent = followOn ? (lang === "zh" ? "3D 追鼠标: 开" : "3D Cursor: ON") : (lang === "zh" ? "3D 追鼠标: 关" : "3D Cursor: OFF");
-      hb.textContent = followOn ? (lang === "zh" ? "✓ 3D 小猫正在追你鼠标" : "✓ 3D Cat Following You") : (lang === "zh" ? "🐾 开启 3D 追光标试玩" : "🐾 Try 3D Cat Cursor");
+      syncFollow();
       if (followOn) {
         cCat.x = mouse.x - 26; cCat.y = mouse.y - 16;
         cCat.trailX = mouse.x; cCat.trailY = mouse.y;
         cCat.heading = cCat.wanted = -2.15;
-        sayStage("3D 小猫已跳到你鼠标旁！双击猫头试便签~", 3.2);
+        sayStage(tr("等等我！","Wait for me!"), 3.2);
       }
     };
 
     // Quick Notes & Eye Care demos
     const notePop = document.getElementById("note-pop");
     window.openNoteDemo = (x, y) => {
-      notePop.style.left = Math.min(window.innerWidth - 340, Math.max(14, (x || window.innerWidth * 0.5) - 160)) + "px";
-      notePop.style.top = Math.min(window.innerHeight - 250, Math.max(78, (y || 210) + 18)) + "px";
+      notePop.style.left = Math.max(12, Math.min(window.innerWidth - 332, (x || window.innerWidth * 0.5) - 160)) + "px";
+      notePop.style.top = Math.max(12, Math.min(window.innerHeight - 320, (y || 210) + 18)) + "px";
       notePop.classList.add("open");
     };
     window.closeNoteDemo = () => notePop.classList.remove("open");
-    window.copySnippet = txt => {
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      document.getElementById("copy-msg").textContent = "✓ 已复制：" + txt;
+    window.copySnippet = async txt => {
+      const message = document.getElementById("copy-msg");
+      try {
+        await navigator.clipboard.writeText(txt);
+        message.textContent = tr("已复制", "Copied");
+      } catch {
+        message.textContent = tr("请手动复制", "Copy manually");
+        return;
+      }
       setTimeout(() => { document.getElementById("copy-msg").textContent = ""; closeNoteDemo(); }, 550);
     };
     let eyeTimer = null, eyeLeft = 20;
@@ -742,7 +775,7 @@
       clearInterval(eyeTimer);
       eyeTimer = setInterval(() => {
         eyeLeft--;
-        if (eyeLeft <= 0) { closeEyeDemo(); sayStage("眼睛放松好啦，亲密度 +5~", 3.0); }
+        if (eyeLeft <= 0) { closeEyeDemo(); sayStage(tr("休息好啦！","Welcome back!"), 3.0); }
         else document.getElementById("eye-sec").textContent = eyeLeft + "s";
       }, 1000);
     };
@@ -750,26 +783,28 @@
     window.addEventListener("keydown", e => { if (e.key === "Escape") { closeEyeDemo(); closeNoteDemo(); } });
 
     // ZH / EN switch
-    const EN = {
-      "nav.story": "Story", "nav.skins": "3D Skins", "nav.skills": "Skills", "nav.dl": "Win & Mac", "nav.get": "Download",
-      "hero.kicker": "✨ Live WebGL2 3D Shader · Drag to spin · Pet its head · Shake mouse for Boba Eyes",
-      "hero.dl": "⬇ Free Download (Win & Mac)", "hero.tryCursor": "🐾 Try 3D Cat Cursor", "hero.yarn": "🧶 Toss Yarn Ball",
-      "hero.pickCoat": "3D Coat",
-      "s1.h": "Flick the mouse — instant Boba-Eye hunting.", "s2.h": "Every click pops a soft paw-print ripple.",
-      "s3.h": "Higher intimacy unlocks habits & new 3D moves.", "s4.h": "Quiet while you focus, helpful when it counts.",
-      "s5.h": "OBS Chroma co-host & automatic Game Mode.",
-      "wall.h": "Meet your 3D desktop companion.", "plug.h": "1.38 MB core. Toggle only what you want.", "dl.h": "Pick your system. It's free."
-    };
-    const ZH = {};
-    document.querySelectorAll("[data-i18n]").forEach(el => ZH[el.dataset.i18n] = el.textContent);
+    const localized = document.querySelectorAll("[data-en]");
+    for (const el of localized) el.dataset.zh = el.matches("meta") ? el.content : el.textContent;
+    const fields = document.querySelectorAll("[data-label-en]");
+    for (const el of fields) el.dataset.labelZh = el.getAttribute("aria-label");
     window.toggleLang = () => {
-      lang = lang === "zh" ? "en" : "zh";
-      document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "中文";
-      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; el.textContent = lang === "en" ? (EN[k] || ZH[k]) : ZH[k]; });
-      document.querySelector("[data-i18n-html='hero.h1']").innerHTML = lang === "en"
-        ? `A 1.38 MB 3D Cat,<br/>Chasing Your Cursor Everywhere.`
-        : `一只 1.38 MB 的 3D 小猫，<br/>追着你的光标满屏跑。`;
+      lang = tr("en", "zh");
+      document.documentElement.lang = tr("zh-CN", "en");
+      const button = document.getElementById("lang-btn");
+      button.textContent = tr("EN", "ZH");
+      button.lang = tr("en", "zh-CN");
+      for (const el of localized) {
+        const text = tr(el.dataset.zh, el.dataset.en);
+        if (el.matches("meta")) el.content = text;
+        else el.textContent = text;
+      }
+      for (const el of fields) el.setAttribute("aria-label", tr(el.dataset.labelZh, el.dataset.labelEn));
+      const name = document.getElementById("skin-name");
+      if (name.value === name.defaultValue) name.defaultValue = name.value = tr("我的小猫","My cat");
+      if (document.getElementById("adopt-pop").style.display === "flex") openShortCodeAdopt();
+      stageBubble.classList.remove("show");
       renderUI();
+      updateScrollTargets();
     };
 
     // Photo-to-3D Workshop + Skin Package Import (with coatPngBase64 rendering!)
@@ -785,9 +820,9 @@
             curStyle = normalizeSkinPkg(parsed, "imported_" + Date.now().toString(36));
             document.getElementById("skin-name").value = curStyle.name;
             renderUI();
-            sayStage("已导入皮肤包：" + curStyle.name + " ✨", 2.8);
+            sayStage(tr("已导入皮肤包","Skin imported"), 2.8);
           } catch (err) {
-            sayStage("皮肤包解析失败，请确认是有效的 .bubbipet 皮肤文件", 3.0);
+            sayStage(tr("请检查皮肤包格式","Check the skin file"), 3.0);
           }
         };
         rd.readAsText(file, "utf-8");
@@ -812,7 +847,7 @@
           const viv = [...pts].sort((a, b) => b.sat - a.sat)[0];
           curStyle = {
             ...curStyle, id: "custom-photo", animal: "cat",
-            name: document.getElementById("skin-name").value || "我的专属小猫", en: "My Cat",
+            name: document.getElementById("skin-name").value || tr("我的小猫","My cat"), en: "My Cat",
             fur: rgbHex(md.r, md.g, md.b), fur2: rgbHex(dk.r, dk.g, dk.b),
             fur3: rgbHex(Math.min(255, lt.r + 12), Math.min(255, lt.g + 10), Math.min(255, lt.b + 8)),
             eye: viv && viv.sat > 45 ? rgbHex(viv.r, viv.g, viv.b) : curStyle.eye,
@@ -855,6 +890,12 @@
     window.addEventListener("mousemove", e => {
       const now = performance.now() / 1000;
       const dx = e.clientX - mouse.lx, dy = e.clientY - mouse.ly;
+      if (!mouse.active) {
+        mouse.active = true;
+        cCat.x = cCat.trailX = e.clientX;
+        cCat.y = cCat.trailY = e.clientY;
+        if (followOn) cursorCanvas.style.display = "block";
+      }
       mouse.x = mouse.lx = e.clientX; mouse.y = mouse.ly = e.clientY; mouse.idle = 0;
       if (dx !== 0) {
         if (dx * dirX < 0) {
@@ -895,7 +936,7 @@
       ctx.restore();
     }
 
-    // Main 60fps Loop
+    // Main animation loop
     let lastMs = performance.now();
     function tick(nowMs) {
       const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastMs) / 1000));
@@ -905,9 +946,9 @@
 
       // 1. Gliding 3D Cat smooth spring interpolation across scenes!
       const glLerp = 1 - Math.exp(-8.5 * dt);
-      gState.x += (window.innerWidth * gState.gx / 100 - gState.x) * glLerp;
-      gState.y += (window.innerHeight * gState.gy / 100 - gState.y) * glLerp;
-      gState.scale += (gState.gScale - gState.scale) * glLerp;
+      gState.x += (gState.targetX - gState.x) * glLerp;
+      gState.y += (gState.targetY - gState.y) * glLerp;
+      gState.scale += (gState.targetScale - gState.scale) * glLerp;
       catPlace.style.transform = `translate3d(${gState.x.toFixed(1)}px, ${gState.y.toFixed(1)}px, 0) scale(${gState.scale.toFixed(3)})`;
       gState.actT += dt;
       if (gState.huntT > 0) gState.huntT = Math.max(0, gState.huntT - dt);
@@ -937,7 +978,7 @@
 
       // 3. Smooth Natural 3D Cursor Follower Pet (no forced idle pose snap, hysteresis prevents neck flicker!)
       if (cCat.huntT > 0) cCat.huntT = Math.max(0, cCat.huntT - dt);
-      if (followOn) {
+      if (followOn && mouse.active) {
         const kScale = 0.68;
         const toCurX = mouse.x - cCat.x, toCurY = -(mouse.y - cCat.y);
         const rawDist = Math.hypot(toCurX, toCurY);
@@ -1012,7 +1053,7 @@
       }
 
       for (let i = trailPts.length - 1; i >= 0; i--) { trailPts[i].age += dt; if (trailPts[i].age > 0.4) trailPts.splice(i, 1); }
-      if (curTrail === "laser") {
+      if (curTrail === "laser" && mouse.active) {
         for (let i = 1; i < trailPts.length; i++) {
           const life = 1 - trailPts[i].age / 0.4;
           fctx.strokeStyle = `rgba(229,57,85,${life * 0.72})`; fctx.lineWidth = 4.2 * life + 1.2; fctx.lineCap = "round";
@@ -1028,7 +1069,7 @@
           fctx.beginPath(); fctx.moveTo(trailPts[i - 1].x, trailPts[i - 1].y); fctx.lineTo(trailPts[i].x, trailPts[i].y); fctx.stroke();
         }
         fctx.globalAlpha = 1;
-      } else if (curTrail === "wand") {
+      } else if (curTrail === "wand" && mouse.active) {
         for (let i = 1; i < trailPts.length; i++) {
           const life = 1 - trailPts[i].age / 0.4;
           fctx.strokeStyle = `rgba(255,130,165,${life * 0.78})`; fctx.lineWidth = 3 * life + 0.8; fctx.lineCap = "round";
@@ -1098,8 +1139,8 @@
           if (a) { window.bubbiTrack("download_click", a.getAttribute("download") || a.textContent.trim().slice(0, 40)); return; }
           const card = e.target.closest("#skin-wall .skin-card");
           if (card) {
-            const nm = (card.querySelector(".skin-name") || card).textContent.trim().slice(0, 40);
-            window.bubbiTrack(nm.includes("水豚") ? "hidden_capybara_click" : "pet_try_3d", nm);
+            const nm = (card.querySelector(".skin-name, .sk-name") || card).textContent.trim().slice(0, 40);
+            window.bubbiTrack(card.dataset.hiddenPet === "capybara" ? "hidden_capybara_click" : "pet_try_3d", nm);
             return;
           }
           const btn = e.target.closest("button");
