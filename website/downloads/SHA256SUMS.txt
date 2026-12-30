@@ -1,2 +1,2 @@
-4cd4a966370be224a51cebc27db34fdbb4fbcbfc7201b35542dd47e52856d125  BubbiPet-Windows-x64.exe
-206b26f29509af2a11851787139260ee5c6ba07bdfcc184ff22e0ac9a92dddd3  BubbiPet-Windows-x64.zip
+9c0895af3c45d7c91fa88431323911e30cdc468282355e7fa1f5cf3ae22f3f55  BubbiPet-Windows-x64.exe
+c920e85c48cf798adc61b88da0bef3c03a2e63800419e89f4c9bfd18709ef023  BubbiPet-Windows-x64.zip

@@ -232,8 +232,9 @@
         if (part == 9) col = mix(col, uFur2.rgb, smoothstep(0.66, 0.82, T));
         if (part == 2 && hh > 0.0 && f > 0.0) col = mix(col, uFur2.rgb, smoothstep(0.58, 0.32, length(vec2(lWarp * 0.72, (uu + 0.44) * 0.95))) * 0.92);
       } else if (animal == 5) {
-        if (part == 8 || (part >= 3 && part <= 7) || part == 1) col = uFur2.rgb;
-        if (part == 2 && hh > 0.0 && f > 0.0) col = mix(col, uFur2.rgb, smoothstep(0.28, 0.20, length(vec2(abs(lWarp) - 0.36, (uu - 0.06) * 1.15))));
+        col = uFur.rgb;
+        if (part == 8 || part == 9 || (part >= 3 && part <= 7) || part == 1) col = uFur2.rgb;
+        else if (part == 0) col = mix(col, uFur2.rgb, smoothstep(0.56, 0.84, T + 0.14 * (1.0 - dorsal * dorsal)));
       } else if (animal == 6) {
         if (part == 12 || part == 7) col = vec3(1.0, 0.60, 0.12);
         if ((part == 0 || part == 1 || part == 2) && (part != 2 || f > 0.0)) col = mix(col, uFur3.rgb, part == 2 ? smoothstep(0.8, 0.4, length(vec2(lWarp, uu + 0.3))) : smoothstep(-0.15, 0.25, -dorsal));
@@ -299,19 +300,27 @@
       vec2 e = vec2(abs(l) - ex, uu - ey) / es;
       float fw = max(aa / uHeadC.w / es * 1.1 / max(0.3, abs(f)), 0.02);
       vec3 eyeCol = l < 0.0 ? uEye.rgb : uEye2.rgb;
+      if (animal == 5) {
+        float px = abs(l) - (ex + 0.085), py = uu - (ey - 0.065);
+        vec2 pr = vec2(0.883 * px + 0.469 * py, 0.883 * py - 0.469 * px);
+        float taper = mix  (0.78, 1.17, clamp(0.5 - pr.y / 0.70, 0.0, 1.0));
+        float patchD = (length(vec2(pr.x / (0.34 * taper), pr.y / 0.40)) - 1.0) * 0.34;
+        col = mix(col, uFur2.rgb * 0.92, cover(patchD, max(aa / uHeadC.w * 1.4, 0.012)));
+      }
       if (abs(l) < 1.0) {
         if (mode == 0 && open < 0.25) mode = 2;
         if (mode == 0 || mode == 4 || mode == 5) {
           float openScale = (mode == 5) ? 0.62 : (mode == 4 ? 1.08 : mix(0.4, 1.0, open));
           vec2 g = vec2(e.x, e.y / openScale); float r = length(g);
-          col = mix(col, vec3(0.18, 0.11, 0.07), cover(r - 1.06, fw));
+          col = mix(col, (animal == 5 ? vec3(0.015, 0.016, 0.019) : vec3(0.18, 0.11, 0.07)), cover(r - 1.06, fw));
           vec3 iris = mix(eyeCol * 1.20, eyeCol * 0.68, clamp(g.y * 0.5 + 0.5, 0.0, 1.0));
+          if (animal == 5) iris = mix(vec3(0.018, 0.020, 0.024), vec3(0.005, 0.006, 0.008), clamp(g.y * 0.5 + 0.5, 0.0, 1.0));
           col = mix(col, iris, cover(r - 1.0, fw));
           float sideSign = l >= 0.0 ? 1.0 : -1.0;
           vec2 pg = vec2(g.x - uP7.z * sideSign, g.y - uP7.w);
           float pr = (mode == 4) ? length(vec2(pg.x * 2.5, pg.y * 0.85)) : length(pg);
           float pSize = (mode == 4) ? min(uP3.y, 0.52) : uP3.y;
-          col = mix(col, uPupil.rgb, cover(max(pr - pSize, r - 0.97), fw));
+          col = mix(col, animal == 5 ? vec3(0.003, 0.004, 0.005) : uPupil.rgb, cover(max(pr - pSize, r - 0.97), fw));
           if (mode == 5) {
             float lid = step(0.16, e.y) * smoothstep(0.10, 0.25, e.y);
             col = mix(col, uFur.rgb, cover(r - 1.08, fw) * lid);
@@ -330,8 +339,8 @@
         }
       }
       if (uP4.z > 0.5 || mode == 1) {
-        vec2 bg = vec2((abs(l) - 0.58) / 0.18, (uu + 0.21) / 0.10);
-        col = mix(col, vec3(0.96, 0.58, 0.58), smoothstep(1.1, 0.15, length(bg)) * (mode == 1 ? 0.36 : 0.24));
+        vec2 bg = animal == 5 ? vec2((abs(l) - 0.62) / 0.18, (uu + 0.26) / 0.10) : vec2((abs(l) - 0.58) / 0.18, (uu + 0.21) / 0.10);
+        col = mix(col, vec3(0.96, 0.58, 0.58), smoothstep(1.1, 0.15, length(bg)) * (animal == 5 ? 0.16 : (mode == 1 ? 0.36 : 0.24)));
       }
       float fa = aa / uHeadC.w * 1.2;
       if (uP4.y > 0.5) {
@@ -352,13 +361,14 @@
         vec2 wg = vec2(abs(l) - 0.075, uu + 0.40);
         float arc = max(abs(length(wg) - 0.075) - 0.015, wg.y - 0.01);
         col = mix(col, vec3(0.30, 0.16, 0.10), cover(arc, fa) * 0.9);
+        if (animal == 5) col = mix(col, vec3(0.20, 0.14, 0.13), cover(max(abs(l) - 0.010, abs(uu + 0.33) - 0.06), fa));
       }
     }
     if (isHead && vF.z > -0.25) {
       float reach = animal == 1 ? 1.32 : (animal == 3 ? 1.12 : 0.97);
       vec2 c = uHeadC.xy + (vF.xy * reach - vU.xy * (reach > 1.05 ? 0.23 : 0.26)) * uHeadC.w;
       vec2 g = (p - c) / uHeadC.w;
-      vec3 nc = reach > 1.05 ? vec3(0.10, 0.07, 0.07) : vec3(0.93, 0.50, 0.55);
+      vec3 nc = animal == 5 ? vec3(0.12, 0.09, 0.09) : reach > 1.05 ? vec3(0.10, 0.07, 0.07) : vec3(0.93, 0.50, 0.55);
       float w2 = (reach > 1.05 ? 0.145 : 0.085) * max(0.55, abs(vF.z)), h2 = reach > 1.05 ? 0.105 : 0.06;
       col = mix(col, nc, cover((length(g / vec2(w2, h2)) - 1.0) * h2, aa / uHeadC.w));
     }
