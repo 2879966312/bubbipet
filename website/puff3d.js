@@ -596,13 +596,13 @@
     for (const side of [1, -1]) {
       if (animal === 6) { continue;
       } else if (animal === 2) {
-        const mid = H(-2 - 2 * back, side * 16, 5);
-        const tip = H(-1 - 3 * back, side * 17, -12 * e);
-        addPrim(H(-1, side * 12, 11), 6.5, mid, 7.6, 8, 5.5, F, 0, 0.5, side);
-        addPrim(mid, 7.6, tip, 7.0, 8, 5, F, 0.5, 1, side);
+        // Clean straight upright bunny ears (single capsule = zero mid-bulge, matches Rust client!)
+        const base = H(-1.0, side * 8.0, 12.8);
+        const tip = H(-1.2 - 2.0 * back, side * 9.4, 12.8 + 23.0 * e);
+        addPrim(base, 6.2, tip, 4.8, 8, 4.0, F, 0, 1, side);
       } else if ([3, 5, 7, 8].includes(animal)) {
-        const er = (animal === 8 || animal === 7 ? 4.5 : 6.6) * e;
-        addPrim(H(-2, side * 12, 13.5), er, H(-2.5, side * 13, 15), er * 0.98, 8, 6, F, 0, 1, side);
+        const er = (animal === 8 || animal === 7 ? 5.2 : 8.4) * e;
+        addPrim(H(-1.2, side * 12.6, 15.6), er, H(-1.5, side * 13.0, 16.2), er * 0.98, 8, 3.6, F, 0, 1, side);
         if (animal === 7) addPrim(H(3, side * 7, -5), 8, H(4, side * 8, -5), 8, 2, 9, F);
       } else if (s.earType === "folded") {
         const tall = (15 - 3 * back) * e;

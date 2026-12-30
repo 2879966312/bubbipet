@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.0.8",
+  "LatestVersion": "2.0.9",
   "DownloadUrl": "https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe",
-  "ReleaseNotes": "波比萌宠 v2.0.8：升级兔子可爱立耳造型、放大熊猫与蜜糖小熊饱满半圆耳，并同步刷新官网全部真 D3D11 展示卡与单文件直装体验。",
+  "ReleaseNotes": "波比萌宠 v2.0.9：精修大熊猫黑眼圈与包子脸造型（告别模糊灰圈与凸嘴）、升级直立光滑小白兔（彻底消除耳朵中段凸包与官网差异），并新增解耦式 3D 捏宠规范供任意 AI 协作共创。",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
