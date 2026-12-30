@@ -36,20 +36,7 @@ export async function onRequestGet(context) {
   const sinceDay = cnDate(now - (days - 1) * 86400 * 1000);
 
   try {
-    await env.DB.exec(`
-      CREATE TABLE IF NOT EXISTS events (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        ts INTEGER NOT NULL,
-        day TEXT NOT NULL,
-        event TEXT NOT NULL,
-        label TEXT NOT NULL DEFAULT '',
-        utm TEXT NOT NULL DEFAULT 'direct',
-        ref TEXT NOT NULL DEFAULT '',
-        country TEXT NOT NULL DEFAULT '',
-        device TEXT NOT NULL DEFAULT 'desktop',
-        sid TEXT NOT NULL DEFAULT ''
-      );
-    `);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, event TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', utm TEXT NOT NULL DEFAULT 'direct', ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT 'desktop', sid TEXT NOT NULL DEFAULT '')").run();
 
     const summary = await env.DB.prepare(`
       SELECT

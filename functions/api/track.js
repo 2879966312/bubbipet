@@ -1,21 +1,9 @@
 // Cloudflare Pages Function: POST /api/track
 // Zero-cost privacy-friendly event tracker backed by Cloudflare D1 (binding: DB)
-const SCHEMA_SQL = `
-CREATE TABLE IF NOT EXISTS events (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  ts INTEGER NOT NULL,
-  day TEXT NOT NULL,
-  event TEXT NOT NULL,
-  label TEXT NOT NULL DEFAULT '',
-  utm TEXT NOT NULL DEFAULT 'direct',
-  ref TEXT NOT NULL DEFAULT '',
-  country TEXT NOT NULL DEFAULT '',
-  device TEXT NOT NULL DEFAULT 'desktop',
-  sid TEXT NOT NULL DEFAULT ''
-);
-CREATE INDEX IF NOT EXISTS idx_events_day_event ON events(day, event);
-CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts);
-`;
+// D1.exec() splits statements by newline, so keep each DDL statement strictly on ONE line via prepare().run()
+const CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, event TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', utm TEXT NOT NULL DEFAULT 'direct', ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT 'desktop', sid TEXT NOT NULL DEFAULT '')";
+const CREATE_IDX1_SQL = "CREATE INDEX IF NOT EXISTS idx_events_day_event ON events(day, event)";
+const CREATE_IDX2_SQL = "CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts)";
 
 let schemaReady = false;
 
@@ -59,7 +47,9 @@ export async function onRequestPost(context) {
 
   try {
     if (!schemaReady) {
-      await env.DB.exec(SCHEMA_SQL);
+      await env.DB.prepare(CREATE_TABLE_SQL).run();
+      await env.DB.prepare(CREATE_IDX1_SQL).run();
+      await env.DB.prepare(CREATE_IDX2_SQL).run();
       schemaReady = true;
     }
     await env.DB.prepare(
