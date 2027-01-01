@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://bubbipet.pages.dev/">
-  <img src="./website/assets/logo_blackcat.png" width="88" height="88" alt="波比萌宠 BubbiPet" />
+  <img src="./website/assets/logo_blackcat.png" width="88" height="88" alt="咕噜桌宠3D GuluDesk" />
 </a>
 
-<h1>波比萌宠 · BubbiPet</h1>
+<h1>咕噜桌宠3D · GuluDesk</h1>
 
 <p>
   <b>仅 3.45 MB 的独立研发原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
@@ -25,7 +25,7 @@
 
 <p>
   <b>
-    <a href="https://github.com/2879966312/bubbipet/releases/latest/download/BubbiPet-Windows-x64.exe">⬇ 下载 Windows 纯原生 Rust 单文件版 (3.45 MB · 免环境)</a>
+    <a href="https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe">⬇ 下载 Windows 纯原生 Rust 单文件版 (3.45 MB · 免环境)</a>
     &nbsp;&nbsp;•&nbsp;&nbsp;
     <a href="https://bubbipet.pages.dev/">🌐 打开网页版 3D 追光标试玩</a>
   </b>
@@ -34,7 +34,7 @@
 <br/>
 
 <a href="https://bubbipet.pages.dev/">
-  <img src="./assets/demo_hero.gif" width="640" alt="波比萌宠 3D 实时动态演示" />
+  <img src="./assets/demo_hero.gif" width="640" alt="咕噜桌宠3D 3D 实时动态演示" />
 </a>
 
 <br/>
@@ -46,11 +46,11 @@
 
 ## ⚡ 安全下载与校验（支持 AI 助手透明引导）
 
-- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `BubbiPet-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
+- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `GuluDesk-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
 - **macOS 13+（Apple Silicon）**：前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 下载 `BubbiPet-macOS-AppleSilicon.zip`（原生 Swift + Metal 构建）。
 - **SHA-256 哈希核验**：每次发布同步公布 [SHA256SUMS.txt](https://bubbipet.pages.dev/downloads/SHA256SUMS.txt)，可在 PowerShell 中核对：
   ```powershell
-  Get-FileHash -Algorithm SHA256 .\BubbiPet-Windows-x64.exe
+  Get-FileHash -Algorithm SHA256 .\GuluDesk-Windows-x64.exe
   ```
 - **签名说明**：独立开发早期版本暂未购买商业代码签名证书，Windows SmartScreen 首次打开可能提示“未知发布者”；建议通过官方 GitHub Releases 下载并核对 SHA-256 后运行。
 
@@ -58,7 +58,7 @@
 直接复制下面这句话发给你的 AI 助手（WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code）：
 
 ```text
-帮我把 GitHub 上的波比萌宠 BubbiPet（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动
+帮我把 GitHub 上的咕噜桌宠3D GuluDesk（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动
 ```
 
 ---
@@ -100,7 +100,7 @@
     <td width="50%" valign="top">
       <h3>⚡ 为什么选择纯原生 Rust + Direct3D 11？</h3>
       <table>
-        <tr><th>对比项</th><th>波比萌宠 (Rust)</th><th>Electron 桌宠</th></tr>
+        <tr><th>对比项</th><th>咕噜桌宠3D (Rust)</th><th>Electron 桌宠</th></tr>
         <tr><td>单文件体积</td><td><b>3.45 MB（零 .NET）</b></td><td>120–180 MB</td></tr>
         <tr><td>启动与跟手</td><td><b>预编译 DXBC 秒启</b></td><td>3–6 秒</td></tr>
         <tr><td>闲置降帧</td><td><b>60→30→18→9Hz</b></td><td>常驻高耗电</td></tr>
@@ -118,7 +118,7 @@
 <summary><b>✨ 点击展开 / 收起 21 款 3D 物种全家福</b></summary>
 <br/>
 <div align="center">
-  <img src="./website/assets/species_sheet.png" width="700" alt="波比萌宠 21 款物种全家福" />
+  <img src="./website/assets/species_sheet.png" width="700" alt="咕噜桌宠3D 21 款物种全家福" />
 </div>
 </details>
 
@@ -155,9 +155,9 @@
 
 ### 灵感与致谢 / Inspiration & Credits
 
-BubbiPet 的创作受到桌面萌宠社区和优秀独立项目的启发，特别感谢 [Cat Cursor](https://github.com/brocketdesign/cat-cursor) 等项目带来的互动体验灵感。
+GuluDesk 的创作受到桌面萌宠社区和优秀独立项目的启发，特别感谢 [Cat Cursor](https://github.com/brocketdesign/cat-cursor) 等项目带来的互动体验灵感。
 
-BubbiPet 采用独立设计与实现的技术方案，使用 Rust、Direct3D 11 和 Tauri v2 构建；客户端代码、宠物美术与骨架、捏宠工作台及官网由本项目团队独立制作。如对任何素材或实现存在疑问，欢迎通过 Issues 反馈，我们会第一时间核查处理。
+GuluDesk 采用独立设计与实现的技术方案，使用 Rust、Direct3D 11 和 Tauri v2 构建；客户端代码、宠物美术与骨架、捏宠工作台及官网由本项目团队独立制作。如对任何素材或实现存在疑问，欢迎通过 Issues 反馈，我们会第一时间核查处理。
 
 感谢所有让桌面变得更有趣的创作者。
 

@@ -18,7 +18,7 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
 
-/downloads/*.exe
+/downloads/BubbiPet-Windows-x64.exe
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="BubbiPet-Windows-x64.exe"
   Cache-Control: public, max-age=60, must-revalidate
@@ -26,3 +26,6 @@
 /downloads/SHA256SUMS.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=60, must-revalidate
+
+/downloads/GuluDesk-Windows-x64.exe
+  Content-Disposition: attachment; filename="GuluDesk-Windows-x64.exe"

@@ -1,4 +1,4 @@
-// BubbiPet WebGL2 Real-Time 3D Procedural Pet Renderer.
+// GuluDesk WebGL2 Real-Time 3D Procedural Pet Renderer.
 // Zero external dependencies. Runs at 60fps for both the 3D Stage and the 3D Cursor Follower.
 (function (global) {
   "use strict";
