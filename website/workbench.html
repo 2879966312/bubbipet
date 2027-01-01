@@ -4,75 +4,125 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>咕噜桌宠3D · 运营工作台</title>
-<!-- 无外部 CDN 依赖：样式与脚本全部内嵌，与官网 admin.html 同色系。需与 /api/admin/* 部署在同一 Pages 项目。 -->
+<!-- 运营工作台 v2：大白话说明 + 发布向导 + 一键导入官网当前版。无外部 CDN，与 /api/admin/* 同站部署。 -->
 <style>
-  :root{--bg:#F6F2EA;--card:#fff;--ink:#201B17;--muted:#7A7169;--coral:#E86A42;--coral-soft:#FFF1EA;--border:#E8E0D6;--green:#1E8E4F;--amber:#B7791F;--red:#D93025}
+  :root{--bg:#FBF6EC;--card:#FFFDF8;--ink:#33261C;--muted:#8A7A6B;--coral:#E86A42;--coral-dark:#C94F28;--coral-soft:#FFF1EA;--cream:#FFF7E8;--border:#EFE3D2;--green:#1E8E4F;--green-soft:#E6F4EC;--amber:#B7791F;--amber-soft:#FFF3D6;--red:#D93025;--pink:#F29BB0}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
-  .wrap{max-width:1180px;margin:0 auto}
-  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-  .brand{font-size:20px;font-weight:900}
-  .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(32,27,23,.04);margin-bottom:16px}
-  h3{font-size:15px;font-weight:800;margin-bottom:12px}
-  .btn{border:1px solid var(--border);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
-  .btn:hover{border-color:var(--coral)}
+  body{font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px 16px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .brand{font-size:22px;font-weight:900}
+  .brand small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+  .card{background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(120,80,40,.06);margin-bottom:16px}
+  .card>h3{font-size:16px;font-weight:900;margin-bottom:6px}
+  .card-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+  .btn{border:1.5px solid var(--border);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--coral);transform:translateY(-1px)}
   .btn.primary{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .btn.primary:hover{background:var(--coral-dark)}
+  .btn.green{background:var(--green);color:#fff;border-color:var(--green)}
   .btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
-  .btn.small{padding:4px 10px;font-size:12px}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.big{padding:12px 22px;font-size:15px}
+  .btn.small{padding:5px 12px;font-size:12.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:860px){.grid2{grid-template-columns:1fr}}
-  .env-card{border:1.5px solid var(--border);border-radius:14px;padding:14px}
-  .env-card.prod{border-color:#F3B79B;background:#FFF9F5}
+  /* 状态总览 */
+  .env-card{border:2px solid var(--border);border-radius:18px;padding:16px;background:#fff}
+  .env-card.prod{border-color:#F3B79B;background:#FFF9F2}
   .env-name{font-size:13px;font-weight:800;color:var(--muted)}
   .env-ver{font-size:30px;font-weight:900;margin:4px 0}
-  .env-meta{font-size:12px;color:var(--muted);line-height:1.7;word-break:break-all}
+  .env-ver.none{color:var(--amber);font-size:22px}
+  .env-meta{font-size:12.5px;color:var(--muted);line-height:1.8;word-break:break-all}
+  .next-hint{margin-top:14px;background:var(--cream);border:1.5px dashed #F0C98A;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7}
+  .next-hint b{color:var(--coral-dark)}
+  /* 发布向导 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  .step{border:2px solid var(--border);border-radius:16px;padding:14px;background:#fff;opacity:.75}
+  .step .no{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#F0E6D8;color:var(--muted);align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-bottom:8px}
+  .step h4{font-size:14.5px;margin-bottom:5px}
+  .step p{font-size:12.5px;color:var(--muted);line-height:1.65}
+  .step.now{border-color:var(--coral);background:var(--coral-soft);opacity:1;box-shadow:0 6px 18px rgba(232,106,66,.15)}
+  .step.now .no{background:var(--coral);color:#fff}
+  .step.done{border-color:#BFE3CD;background:var(--green-soft);opacity:1}
+  .step.done .no{background:var(--green);color:#fff}
+  /* 配置区 */
+  .sec{border:1.5px solid var(--border);border-radius:18px;padding:16px;background:#fff;margin-bottom:14px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .sec h4{font-size:15.5px;font-weight:900}
+  .sec .what{font-size:13px;color:var(--muted);line-height:1.75;margin:6px 0 4px}
+  .sec .what b{color:var(--ink)}
+  .example{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#7A5B2E;line-height:1.7;margin:8px 0}
   label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}
-  input[type=text],input[type=password],input[type=url],textarea,select{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink)}
-  textarea{font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
+  label.f .tip{font-weight:400}
+  input[type=text],input[type=password],input[type=url],input[type=datetime-local],textarea{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus{outline:2px solid #F6C6AF;border-color:var(--coral)}
+  textarea.mono{font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .row>*{flex:1}
-  .switch{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer}
-  .switch input{width:18px;height:18px;accent-color:var(--coral)}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #F1EAE0;vertical-align:top}
+  .row .btn{flex:0 0 auto}
+  /* 开关 */
+  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:800;user-select:none}
+  .toggle input{display:none}
+  .toggle .track{width:46px;height:26px;border-radius:999px;background:#E4D8C6;position:relative;transition:.2s;flex:0 0 auto}
+  .toggle .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .toggle input:checked+.track{background:var(--green)}
+  .toggle input:checked+.track::after{left:23px}
+  .toggle .st{color:var(--muted)}
+  .toggle input:checked~.st{color:var(--green)}
+  .sec.off .sec-body{opacity:.45}
+  /* 预设卡片 */
+  .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
+  .preset-card{border:1.5px solid var(--border);border-radius:16px;padding:14px;background:linear-gradient(160deg,#fff,#FFF9F0)}
+  .preset-card .pname{font-weight:900;font-size:14.5px;line-height:1.5}
+  .preset-card .psub{font-size:12px;color:var(--muted);margin:3px 0 9px}
+  .swatches{display:flex;gap:6px;flex-wrap:wrap}
+  .sw{width:30px;height:30px;border-radius:10px;border:1.5px solid rgba(0,0,0,.08)}
+  .sw-labels{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+  details.adv{margin-top:10px}
+  details.adv summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);padding:6px 0}
+  /* 表格/徽标 */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px;border-bottom:1px solid #F4EBDC;vertical-align:top}
   th{color:var(--muted);font-weight:700;white-space:nowrap}
-  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
-  .pill.green{background:#E6F4EC;color:var(--green)}
-  .pill.amber{background:#FFF3D6;color:var(--amber)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--coral-soft);color:var(--coral-dark);white-space:nowrap}
+  .pill.green{background:var(--green-soft);color:var(--green)}
+  .pill.amber{background:var(--amber-soft);color:var(--amber)}
   .pill.gray{background:#F0ECE6;color:var(--muted)}
   .mono{font-family:Consolas,monospace;font-size:11.5px}
   .muted{color:var(--muted);font-size:12.5px;line-height:1.7}
-  .warn{background:#FFF7E8;border:1.5px solid #F4C46A;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
-  .err{color:var(--red);font-size:12.5px;margin-top:8px;white-space:pre-wrap}
-  .ok-msg{color:var(--green);font-size:12.5px;margin-top:8px}
+  .warn{background:#FFF7E8;border:1.5px solid #F4C46A;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+  .err{color:var(--red);font-size:13px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
+  .ok-msg{color:var(--green);font-size:13.5px;margin-top:10px;line-height:1.7;font-weight:700}
   .hidden{display:none!important}
-  .gate{max-width:400px;margin:80px auto;text-align:center}
-  .modal-bg{position:fixed;inset:0;background:rgba(32,27,23,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .modal{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px}
+  .gate{max-width:420px;margin:70px auto;text-align:center}
+  .modal-bg{position:fixed;inset:0;background:rgba(51,38,28,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px}
   .modal h3{font-size:17px}
   .diff-old{color:var(--red);text-decoration:line-through;word-break:break-all}
   .diff-new{color:var(--green);font-weight:700;word-break:break-all}
-  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;text-align:center}
   .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer;line-height:1.6}
+  .checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral)}
 </style>
 </head>
 <body>
 
 <div id="login-view" class="card gate">
-  <div style="font-size:34px">🐱</div>
-  <h2 style="margin:8px 0 4px">咕噜桌宠3D 运营工作台</h2>
-  <p class="muted">已通过 Cloudflare Access 登录可直接进入；<br>未启用 Access 时输入管理密钥（仅存本标签页会话）。</p>
-  <input id="key-input" type="password" placeholder="管理密钥（Access 已登录可留空）" style="margin:16px 0 10px" />
-  <button class="btn primary" style="width:100%;padding:11px" onclick="doLogin()">进入工作台</button>
+  <div style="font-size:44px">🐱</div>
+  <h2 style="margin:8px 0 6px">咕噜桌宠3D 运营工作台</h2>
+  <p class="muted">这里管的是<b>云端配置</b>：公告、活动、限定宠物、版本更新。<br>改完先发到测试环境，你确认没问题再上生产，不会直接影响正式用户。</p>
+  <input id="key-input" type="password" placeholder="输入管理密钥" style="margin:18px 0 12px;text-align:center" />
+  <button class="btn primary big" style="width:100%" onclick="doLogin()">进入工作台</button>
   <div id="login-err" class="err"></div>
 </div>
 
 <div id="main-view" class="wrap hidden">
   <div class="top">
     <div class="brand">🐱 咕噜桌宠3D · 运营工作台
-      <small id="actor-line">配置编辑 → 发布测试 → 验收标记通过 → 提升生产（可回滚）。测试与生产真隔离，服务端强制两步。</small>
+      <small id="actor-line">改配置 → 发测试 → 你确认 → 上生产，全程可回滚</small>
     </div>
     <div class="row" style="flex:0">
       <button class="btn" onclick="refreshAll()">🔄 刷新</button>
@@ -82,76 +132,154 @@
 
   <div id="bind-warn" class="warn hidden"></div>
 
-  <!-- 总览 -->
+  <!-- 状态总览 -->
   <div class="card">
-    <h3>📊 总览（双环境当前版本）</h3>
+    <h3>📍 现在是什么状态？</h3>
+    <p class="card-sub">左边是<b>测试环境</b>（只有你的测试客户端能看到），右边是<b>生产环境</b>（所有正式用户看到的）。两边完全隔离，改测试不会动到生产。</p>
     <div class="grid2">
-      <div class="env-card"><div class="env-name">🧪 测试环境（测试客户端拉取）</div><div id="ov-test"></div></div>
-      <div class="env-card prod"><div class="env-name">🚀 生产环境（正式客户端拉取，改动需二次确认）</div><div id="ov-prod"></div></div>
+      <div class="env-card"><div class="env-name">🧪 测试环境 · 先在这里试</div><div id="ov-test"></div></div>
+      <div class="env-card prod"><div class="env-name">🚀 生产环境 · 正式用户在用</div><div id="ov-prod"></div></div>
     </div>
-    <p class="muted" style="margin-top:10px">发布后全球生效可能有短暂延迟（KV 传播 + 生产缓存约 1 分钟），界面显示「已提交发布 + 版本号」，以客户端拉到的版本号为准。</p>
+    <div class="next-hint" id="next-hint">加载中…</div>
   </div>
 
-  <!-- 配置编辑 -->
+  <!-- 发布向导 -->
   <div class="card">
-    <h3>✏️ 配置编辑</h3>
+    <h3>🧭 发布流程（照着走就行）</h3>
+    <p class="card-sub">每次改配置都走这四步。当前该做的那步会高亮，生产提升有二次确认，不怕手滑。</p>
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <!-- 第一步：编辑 -->
+  <div class="card" id="editor-card">
+    <h3>✏️ 第①步：准备要发布的配置</h3>
+    <p class="card-sub">不知道从哪开始？点下面第一个按钮，把<b>官网现在正在用的版本</b>一键导入进来，在它基础上改，最安全。</p>
     <div class="row">
-      <button class="btn small" onclick="loadIntoEditor('prod')">载入生产当前版</button>
-      <button class="btn small" onclick="loadIntoEditor('test')">载入测试当前版</button>
-      <button class="btn small" onclick="loadDraft()">载入草稿</button>
-      <button class="btn small" onclick="saveDraft()">💾 保存草稿</button>
-      <span class="muted" id="editor-base"></span>
+      <button class="btn primary big" onclick="importFromSite()">⬇️ 一键导入官网当前版本</button>
+      <button class="btn" onclick="loadIntoEditor('prod')">载入生产当前版</button>
+      <button class="btn" onclick="loadIntoEditor('test')">载入测试当前版</button>
+      <button class="btn" onclick="loadDraft()">载入上次草稿</button>
+      <button class="btn" onclick="saveDraft()">💾 存草稿</button>
+    </div>
+    <p class="muted" id="editor-base" style="margin-top:8px"></p>
+
+    <div style="height:14px"></div>
+
+    <!-- 公告 -->
+    <div class="sec" id="sec-ann">
+      <div class="sec-head">
+        <h4>📣 公告</h4>
+        <label class="toggle"><input type="checkbox" id="f-ann-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-ann">已关闭</span></label>
+      </div>
+      <p class="what"><b>这是干嘛的：</b>给所有用户看的一条通知，比如新版本上线、活动预告、维护提醒。<br><b>用户会看到什么：</b>打开桌宠时弹出/显示这条公告，标题+正文，点链接可以跳到你填的网页。关掉开关用户就看不到。</p>
+      <div class="example">💡 示例：标题「新物种来啦！」正文「卡皮巴拉限定款上线，打开宠物库就能领养～」链接填官网或活动页。</div>
+      <div class="sec-body">
+        <label class="f">公告标题 <span class="tip">（一句话，≤80字）</span></label>
+        <input type="text" id="f-ann-title" maxlength="80" placeholder="例：新物种来啦！">
+        <label class="f">公告正文 <span class="tip">（≤500字）</span></label>
+        <textarea id="f-ann-text" rows="3" maxlength="500" placeholder="例：卡皮巴拉限定款上线啦，打开宠物库就能领养～"></textarea>
+        <label class="f">点击跳转的链接 <span class="tip">（可不填；填就必须是 https 开头）</span></label>
+        <input type="url" id="f-ann-url" placeholder="https://…">
+      </div>
     </div>
 
-    <div class="grid2">
-      <div>
-        <label class="switch"><input type="checkbox" id="f-ann-enabled"> 公告开关</label>
-        <label class="f">公告标题</label><input type="text" id="f-ann-title" maxlength="80">
-        <label class="f">公告正文</label><textarea id="f-ann-text" rows="3" maxlength="500"></textarea>
-        <label class="f">公告链接（https，可空）</label><input type="url" id="f-ann-url" placeholder="https://…">
-        <label class="switch"><input type="checkbox" id="f-act-enabled"> 活动开关</label>
-        <label class="f">活动名称</label><input type="text" id="f-act-name" maxlength="80">
+    <!-- 活动 -->
+    <div class="sec" id="sec-act">
+      <div class="sec-head">
+        <h4>🎉 活动</h4>
+        <label class="toggle"><input type="checkbox" id="f-act-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-act">已关闭</span></label>
+      </div>
+      <p class="what"><b>这是干嘛的：</b>标记一个限时活动（比如春节活动、新物种投票），带开始和结束时间。<br><b>用户会看到什么：</b>活动期间客户端会知道「现在在搞活动」，用来展示活动入口/限定内容；过了结束时间自动失效。</p>
+      <div class="example">💡 示例：名称「春节限定周」，开始 2月1日 00:00，结束 2月8日 23:59。</div>
+      <div class="sec-body">
+        <label class="f">活动名称</label>
+        <input type="text" id="f-act-name" maxlength="80" placeholder="例：春节限定周">
         <div class="row">
-          <div><label class="f">活动开始（ISO，可空）</label><input type="text" id="f-act-start" placeholder="2027-01-02T00:00:00+08:00"></div>
-          <div><label class="f">活动结束（ISO，可空）</label><input type="text" id="f-act-end" placeholder="2027-01-09T00:00:00+08:00"></div>
+          <div><label class="f">开始时间 <span class="tip">（可不填）</span></label><input type="datetime-local" id="f-act-start"></div>
+          <div><label class="f">结束时间 <span class="tip">（可不填）</span></label><input type="datetime-local" id="f-act-end"></div>
         </div>
-        <label class="switch"><input type="checkbox" id="f-lim-enabled"> 限定款开关</label>
-        <label class="f">限定说明</label><input type="text" id="f-lim-note" maxlength="200">
-      </div>
-      <div>
-        <label class="f">客户端最新版本（x.y.z，可空）</label><input type="text" id="f-upd-version" placeholder="2.1.0">
-        <label class="f">下载地址（https）</label><input type="url" id="f-upd-url">
-        <label class="f">更新说明</label><textarea id="f-upd-notes" rows="3" maxlength="2000"></textarea>
-        <label class="f">安装包 SHA-256（64 位十六进制，可空）</label><input type="text" id="f-upd-sha" class="mono">
-        <label class="f">功能开关 features（JSON 对象，值须为布尔）</label>
-        <textarea id="f-features" rows="3" spellcheck="false">{}</textarea>
       </div>
     </div>
 
-    <label class="f">云端限定预设 presets（JSON 数组，字段同现有 updates.json 的 RemotePresets）</label>
-    <textarea id="f-presets" rows="10" spellcheck="false">[]</textarea>
-    <div class="row" style="margin-top:8px">
-      <button class="btn small" onclick="validatePresets(true)">校验预设 JSON</button>
-      <button class="btn small" onclick="formatPresets()">格式化</button>
-      <span id="presets-msg" class="muted"></span>
+    <!-- 限定款 -->
+    <div class="sec" id="sec-lim">
+      <div class="sec-head">
+        <h4>💎 限定款</h4>
+        <label class="toggle"><input type="checkbox" id="f-lim-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-lim">已关闭</span></label>
+      </div>
+      <p class="what"><b>这是干嘛的：</b>限定宠物的总开关，比如「前5000名免费领卡皮巴拉」这类限量活动。<br><b>用户会看到什么：</b>打开后客户端展示限定款入口和你写的说明；关闭后入口隐藏。</p>
+      <div class="example">💡 示例：说明填「首发限定：前5000名免费领养卡皮巴拉，先到先得」。</div>
+      <div class="sec-body">
+        <label class="f">限定说明 <span class="tip">（用户能看到的一句话，≤200字）</span></label>
+        <input type="text" id="f-lim-note" maxlength="200" placeholder="例：首发限定：前5000名免费领养卡皮巴拉">
+      </div>
     </div>
 
-    <label class="f">版本备注（给自己看的，如「春节活动+卡皮巴拉限定」）</label>
-    <input type="text" id="f-note" maxlength="200">
-    <div class="row" style="margin-top:14px">
-      <button class="btn" onclick="previewDiff()">👀 变更预览（与生产对比）</button>
-      <button class="btn primary" onclick="createVersion()">生成新版本（不可变）</button>
+    <!-- 版本更新 -->
+    <div class="sec">
+      <div class="sec-head"><h4>⬆️ 客户端版本更新</h4></div>
+      <p class="what"><b>这是干嘛的：</b>告诉所有用户的桌宠「最新版是几号、去哪下载」。<br><b>用户会看到什么：</b>如果他的版本比这里填的旧，就会收到更新提示，看到更新说明，点下载跳到下载地址。<b>没发新版时不要改这里</b>，保持和官网一致即可（一键导入会自动填好）。</p>
+      <div class="example">💡 示例：最新版本 2.1.0，下载地址填 GitHub 发布页的安装包直链，更新说明写这版改了什么。</div>
+      <div class="sec-body">
+        <div class="row">
+          <div><label class="f">最新版本号 <span class="tip">（x.y.z 格式）</span></label><input type="text" id="f-upd-version" placeholder="2.1.0"></div>
+          <div style="flex:2"><label class="f">下载地址 <span class="tip">（https）</span></label><input type="url" id="f-upd-url" placeholder="https://github.com/…/GuluDesk-Windows-x64.exe"></div>
+        </div>
+        <label class="f">更新说明 <span class="tip">（用户在更新弹窗里看到的话）</span></label>
+        <textarea id="f-upd-notes" rows="3" maxlength="2000" placeholder="例：精修大熊猫和兔子造型，新增…"></textarea>
+        <details class="adv">
+          <summary>🔧 高级：安装包校验码 SHA-256（一般不用填）</summary>
+          <p class="muted" style="margin:6px 0">防下载包被篡改的安全校验。填了客户端会自动核对，不对就不安装；不填则不自动安装更新。发新版时让 Muse 算好填进来。</p>
+          <input type="text" id="f-upd-sha" class="mono" placeholder="64位十六进制，可留空">
+        </details>
+      </div>
     </div>
+
+    <!-- 云端限定预设 -->
+    <div class="sec">
+      <div class="sec-head"><h4>🐾 云端限定宠物（预设）</h4></div>
+      <p class="what"><b>这是干嘛的：</b>不用发新版、直接从云端下发给用户的限定宠物外观，比如草莓奶盖猫、芝士布丁柯基。<br><b>用户会看到什么：</b>宠物库里多出这几只限定款，可以直接领养。删掉某只 = 用户那边下架它。</p>
+      <div class="example">💡 怎么增删：点「一键导入官网当前版本」会自动带入现在线上的限定款；新增/改外观让 Muse 生成参数后粘到下方高级区，再点校验看卡片对不对。</div>
+      <div id="preset-cards"></div>
+      <details class="adv" id="preset-adv">
+        <summary>🔧 高级：预设参数 JSON（改外观参数在这里）</summary>
+        <textarea id="f-presets" class="mono" rows="10" spellcheck="false" style="margin-top:8px">[]</textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn small" onclick="validatePresets(true);renderPresetCards()">校验并刷新卡片</button>
+          <button class="btn small" onclick="formatPresets()">格式化</button>
+          <span id="presets-msg" class="muted"></span>
+        </div>
+      </details>
+    </div>
+
+    <!-- 功能开关 -->
+    <div class="sec">
+      <div class="sec-head"><h4>🎛️ 功能开关</h4></div>
+      <p class="what"><b>这是干嘛的：</b>远程打开/关闭客户端里的某个功能，不用发新版。<br><b>用户会看到什么：</b>对应功能入口出现或消失。没有要开关的功能时保持空着就行。</p>
+      <div id="feature-toggles"></div>
+      <details class="adv">
+        <summary>🔧 高级：功能开关 JSON（新增开关在这里加，格式 {"开关名": true}）</summary>
+        <textarea id="f-features" class="mono" rows="3" spellcheck="false" style="margin-top:8px" oninput="renderFeatureToggles()">{}</textarea>
+      </details>
+    </div>
+
+    <label class="f">这一版的备注 <span class="tip">（给自己看的，方便以后认版本）</span></label>
+    <input type="text" id="f-note" maxlength="200" placeholder="例：导入官网2.1.0当前版，首次走工作台发布">
+    <div class="row" style="margin-top:16px">
+      <button class="btn big" onclick="previewDiff()">👀 先看看改了什么（和生产对比）</button>
+      <button class="btn primary big" onclick="createVersion()">✅ 没问题，生成新版本</button>
+    </div>
+    <p class="muted" style="margin-top:8px">「生成新版本」只是把这份配置存成一个带编号的版本，还不会影响任何用户。下一步在下方版本列表里点「发布到测试」。</p>
     <div id="editor-msg"></div>
     <div id="diff-box" class="hidden" style="margin-top:14px"></div>
   </div>
 
-  <!-- 发布中心 -->
+  <!-- 版本与发布 -->
   <div class="card">
-    <h3>🚀 发布中心（版本列表）</h3>
-    <p class="muted" style="margin-bottom:10px">流程：生成新版本 → 发布到测试 → 在测试客户端验收 → 标记测试通过 → 提升生产。回滚 = 指针指回旧版本，同样留操作记录。</p>
+    <h3>🚀 第②③④步：发布到测试 → 你确认 → 提升生产</h3>
+    <p class="card-sub">每个版本一行，按钮只会出现在该点的那一步：先「发布到测试」，在测试客户端看过没问题点「✔ 我确认没问题」，最后「🚀 提升生产」（会二次确认）。发错了随时「回滚」到旧版。</p>
     <div style="overflow-x:auto"><table>
-      <thead><tr><th>版本</th><th>状态</th><th>备注 / 摘要</th><th>创建</th><th>测试通过</th><th>操作</th></tr></thead>
+      <thead><tr><th>版本</th><th>状态</th><th>备注 / 内容概要</th><th>创建时间</th><th>你确认时间</th><th>操作</th></tr></thead>
       <tbody id="versions-body"><tr><td colspan="6" class="muted">加载中…</td></tr></tbody>
     </table></div>
   </div>
@@ -159,6 +287,7 @@
   <!-- 操作记录 -->
   <div class="card">
     <h3>🧾 操作记录</h3>
+    <p class="card-sub">每一次发布、确认、提升、回滚都记在这里，出问题能查是谁什么时候动的。</p>
     <div style="overflow-x:auto"><table>
       <thead><tr><th>时间</th><th>操作</th><th>环境</th><th>版本</th><th>操作者</th><th>结果</th><th>详情</th></tr></thead>
       <tbody id="ops-body"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
@@ -175,9 +304,10 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("zh-CN", {hour12:false}) : "—";
 const shortDigest = (d) => d ? d.slice(0,12) + "…" : "—";
+const SPECIES = {0:"猫",5:"卡皮巴拉",8:"柯基犬"};
 let state = { overview:null, versions:[], pointers:{test:null,prod:null}, prodConfig:null, testConfig:null, editorBase:null };
 
-function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.remove("hidden"); setTimeout(()=>t.classList.add("hidden"), 3600); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add("hidden"), 4200); }
 async function api(path, opts={}){
   const headers = {"content-type":"application/json"};
   const key = sessionStorage.getItem("wb_admin_key");
@@ -201,16 +331,44 @@ async function doLogin(){
     await refreshAll();
     $("login-view").classList.add("hidden");
     $("main-view").classList.remove("hidden");
-  } catch(e){ $("login-err").textContent = e.message; }
+    renderPresetCards(); renderFeatureToggles(); syncToggles();
+  } catch(e){ $("login-err").textContent = "进不去：" + e.message + "（检查管理密钥是否填对）"; }
 }
 function doLogout(){ sessionStorage.removeItem("wb_admin_key"); location.reload(); }
 
-function envCard(p, emptyText){
-  if (!p) return `<div class="env-ver">未发布</div><div class="env-meta">${esc(emptyText)}</div>`;
+function envCard(p, emptyHint){
+  if (!p) return `<div class="env-ver none">还没发布过</div><div class="env-meta">${esc(emptyHint)}</div>`;
   return `<div class="env-ver">v${p.version}</div>
-    <div class="env-meta">摘要 <span class="mono">${esc(shortDigest(p.digest))}</span><br>
-    发布时间 ${fmtTime(p.updated_at)} · 操作者 ${esc(p.updated_by)}<br>
-    上一版本 ${p.previous_version ? "v"+p.previous_version : "—"}</div>`;
+    <div class="env-meta">发布时间 ${fmtTime(p.updated_at)} · 操作者 ${esc(p.updated_by)}<br>
+    上一版本 ${p.previous_version ? "v"+p.previous_version : "无"} · 内容指纹 <span class="mono">${esc(shortDigest(p.digest))}</span></div>`;
+}
+
+// 根据当前状态推导向导走到哪一步 + 下一步提示
+function wizardState(){
+  const t = state.pointers.test, p = state.pointers.prod;
+  const testVer = t ? state.versions.find(v=>v.version===t.version) : null;
+  const passed = !!(testVer && testVer.test_passed_digest === testVer.digest);
+  const prodIsTest = !!(t && p && t.version === p.version);
+  if (!state.versions.length) return {now:1, hint:`<b>下一步：</b>点下方「⬇️ 一键导入官网当前版本」，把官网正在用的配置导入进来，然后「生成新版本」。`};
+  if (!t) return {now:2, hint:`<b>下一步：</b>在版本列表里点最新版本的「发布到测试」，先只发给测试客户端看。`};
+  if (!passed) return {now:3, hint:`<b>下一步：</b>打开你的测试客户端看看 v${t.version} 的效果，没问题就回来点「✔ 我确认没问题」。`};
+  if (!prodIsTest) return {now:4, hint:`<b>下一步：</b>v${t.version} 已通过你的确认，点「🚀 提升生产」让所有正式用户用上这一版（约1分钟生效）。`};
+  return {now:0, hint:`<b>✅ 全部完成：</b>生产和测试都是 v${p.version}，正式用户用的就是你确认过的版本。下次改配置从第①步重新走。`};
+}
+function renderWizard(){
+  const {now, hint} = wizardState();
+  const defs = [
+    ["准备配置","导入官网当前版或载入旧版，改好后「生成新版本」"],
+    ["发布到测试","只发给测试客户端，正式用户完全不受影响"],
+    ["你确认没问题","在测试客户端亲眼看过，再点确认按钮"],
+    ["提升生产","二次确认后，所有正式用户约1分钟内生效"],
+  ];
+  $("steps").innerHTML = defs.map(([h,p],i)=>{
+    const n=i+1, cls = now===0||n<now ? "done" : n===now ? "now" : "";
+    const mark = cls==="done" ? "✔" : n;
+    return `<div class="step ${cls}"><span class="no">${mark}</span><h4>${h}</h4><p>${p}</p></div>`;
+  }).join("");
+  $("next-hint").innerHTML = hint;
 }
 
 async function refreshAll(){
@@ -218,47 +376,46 @@ async function refreshAll(){
     api("/api/admin/overview"), api("/api/admin/versions?limit=50"), api("/api/admin/operations?limit=50"),
   ]);
   state.overview = ov; state.versions = vs.versions; state.pointers = ov.pointers;
-  $("actor-line").textContent = `当前操作者：${ov.actor}（${ov.authMethod}）· 配置编辑 → 发布测试 → 验收标记通过 → 提升生产（可回滚）`;
-  $("ov-test").innerHTML = envCard(ov.pointers.test, "生成新版本后点「发布到测试」");
-  $("ov-prod").innerHTML = envCard(ov.pointers.prod, "测试验收通过后才能提升到这里");
+  $("actor-line").textContent = `当前操作者：${ov.actor} · 改配置 → 发测试 → 你确认 → 上生产，全程可回滚`;
+  $("ov-test").innerHTML = envCard(ov.pointers.test, "生成新版本后，在下方点「发布到测试」就会出现在这里");
+  $("ov-prod").innerHTML = envCard(ov.pointers.prod, "测试确认通过后点「提升生产」，正式用户才会用到新版");
   const b = ov.bindings || {};
   const missing = ["DB","CONFIG_TEST","CONFIG_PROD"].filter(k=>!b[k]);
   if (missing.length){
     $("bind-warn").classList.remove("hidden");
-    $("bind-warn").innerHTML = `⚙️ 服务端绑定未配齐：<b>${esc(missing.join("、"))}</b>。按部署清单在 Cloudflare 控制台新建 KV 双命名空间并绑定后刷新。Access ${b.accessConfigured?"已启用":"未启用（当前靠管理密钥兜底）"}。`;
+    $("bind-warn").innerHTML = `⚙️ 服务端还没配齐（缺 ${esc(missing.join("、"))}），先别发布，找 Muse 处理。`;
   } else $("bind-warn").classList.add("hidden");
-  renderVersions(); renderOps(ops.operations);
-  // 缓存双环境当前配置供 diff / 载入编辑（没有则置空，不阻塞页面）
+  renderVersions(); renderOps(ops.operations); renderWizard();
   state.prodConfig = state.testConfig = null;
   if (ov.pointers.prod) try { state.prodConfig = (await api(`/api/admin/version-content?version=${ov.pointers.prod.version}&source=prod`)).envelope.config; } catch {}
   if (ov.pointers.test) try { state.testConfig = (await api(`/api/admin/version-content?version=${ov.pointers.test.version}&source=test`)).envelope.config; } catch {}
 }
 
-const STATUS = {draft:["草稿版本","gray"], test_published:["已发测试","amber"], test_passed:["测试通过","green"], prod_published:["已上生产","green"], creating:["创建中","amber"], failed:["创建失败","gray"]};
+const STATUS = {draft:["已生成，未发布","gray"], test_published:["已发测试，等你确认","amber"], test_passed:["你已确认，可上生产","green"], prod_published:["已上生产","green"], creating:["创建中","amber"], failed:["创建失败","gray"]};
 function renderVersions(){
   const tb = $("versions-body");
-  if (!state.versions.length){ tb.innerHTML = `<tr><td colspan="6" class="muted">还没有版本。在上方编辑配置后点「生成新版本」。</td></tr>`; return; }
+  if (!state.versions.length){ tb.innerHTML = `<tr><td colspan="6" class="muted">还没有版本。先在上方导入/编辑配置，点「生成新版本」。</td></tr>`; return; }
   tb.innerHTML = state.versions.map(v=>{
     const [label, cls] = STATUS[v.status] || [v.status,"gray"];
-    const badges = (v.isTestCurrent?` <span class="pill amber">测试当前</span>`:"") + (v.isProdCurrent?` <span class="pill">生产当前</span>`:"");
+    const badges = (v.isTestCurrent?` <span class="pill amber">测试在用</span>`:"") + (v.isProdCurrent?` <span class="pill">生产在用</span>`:"");
     const canPromote = v.isTestCurrent && v.test_passed_digest === v.digest && !v.isProdCurrent;
     return `<tr>
-      <td><b>v${v.version}</b>${badges}<br><span class="mono muted">${esc(shortDigest(v.digest))}</span></td>
+      <td><b>v${v.version}</b>${badges}</td>
       <td><span class="pill ${cls}">${esc(label)}</span></td>
-      <td>${esc(v.note||"—")}<br><span class="muted">预设 ${v.summary?.presetCount ?? 0} 个 · 公告${v.summary?.announcementEnabled?"开":"关"} · 活动${v.summary?.activityEnabled?"开":"关"} · 限定${v.summary?.limitedEnabled?"开":"关"}</span></td>
-      <td>${fmtTime(v.created_at)}<br><span class="muted">${esc(v.created_by)}</span></td>
-      <td>${v.test_passed_at ? fmtTime(v.test_passed_at)+"<br><span class='muted'>"+esc(v.test_passed_by||"")+"</span>" : "—"}</td>
+      <td>${esc(v.note||"（无备注）")}<br><span class="muted">限定宠物 ${v.summary?.presetCount ?? 0} 只 · 公告${v.summary?.announcementEnabled?"开":"关"} · 活动${v.summary?.activityEnabled?"开":"关"} · 限定款${v.summary?.limitedEnabled?"开":"关"}</span></td>
+      <td>${fmtTime(v.created_at)}</td>
+      <td>${v.test_passed_at ? fmtTime(v.test_passed_at) : "还没确认"}</td>
       <td><div class="actions">
         <button class="btn small" onclick="loadVersion(${v.version})">载入编辑</button>
-        ${v.isTestCurrent?"":`<button class="btn small" onclick="publishTest(${v.version})">发布到测试</button>`}
-        ${v.isTestCurrent && v.test_passed_digest!==v.digest?`<button class="btn small" onclick="markPassed(${v.version},'${v.digest}')">✔ 标记测试通过</button>`:""}
-        ${canPromote?`<button class="btn small primary" onclick="confirmPromote(${v.version},'${v.digest}')">🚀 提升生产</button>`:""}
+        ${v.isTestCurrent?"":`<button class="btn small" onclick="publishTest(${v.version})">② 发布到测试</button>`}
+        ${v.isTestCurrent && v.test_passed_digest!==v.digest?`<button class="btn small green" onclick="markPassed(${v.version},'${v.digest}')">③ ✔ 我确认没问题</button>`:""}
+        ${canPromote?`<button class="btn small primary" onclick="confirmPromote(${v.version},'${v.digest}')">④ 🚀 提升生产</button>`:""}
         ${!v.isProdCurrent && v.prod_published_at?`<button class="btn small" onclick="confirmRollbackProd(${v.version},'${v.digest}')">回滚生产到此版</button>`:""}
         ${!v.isTestCurrent && v.test_published_at?`<button class="btn small" onclick="rollbackTest(${v.version})">回滚测试到此版</button>`:""}
       </div></td></tr>`;
   }).join("");
 }
-const ACTION = {create_version:"生成版本", publish_test:"发布测试", test_passed:"标记测试通过", promote_prod:"提升生产", rollback:"回滚"};
+const ACTION = {create_version:"生成版本", publish_test:"发布到测试", test_passed:"确认没问题", promote_prod:"提升生产", rollback:"回滚"};
 const RESULT = {completed:["成功","green"], rejected:["被拦截","amber"], failed:["失败","gray"], pending:["进行中","amber"]};
 function renderOps(ops){
   const tb = $("ops-body");
@@ -266,14 +423,37 @@ function renderOps(ops){
   tb.innerHTML = ops.map(o=>{
     const [rl, rc] = RESULT[o.result] || [o.result,"gray"];
     const detail = o.detail?.message || o.detail?.reason || (o.previous_version?`上一版本 v${o.previous_version}`:"");
-    return `<tr><td>${fmtTime(o.ts)}</td><td>${esc(ACTION[o.action]||o.action)}</td><td>${esc(o.env||"—")}</td>
-      <td>${o.version?("v"+o.version):"—"}<br><span class="mono muted">${esc(shortDigest(o.digest))}</span></td>
-      <td>${esc(o.actor)}<br><span class="muted">${esc(o.auth_method)}</span></td>
+    return `<tr><td>${fmtTime(o.ts)}</td><td>${esc(ACTION[o.action]||o.action)}</td><td>${o.env==="prod"?"生产":o.env==="test"?"测试":"—"}</td>
+      <td>${o.version?("v"+o.version):"—"}</td>
+      <td>${esc(o.actor)}</td>
       <td><span class="pill ${rc}">${rl}</span></td><td class="muted">${esc(detail)}</td></tr>`;
   }).join("");
 }
 
+// ---------- 开关状态同步 ----------
+function syncToggles(){
+  const map = [["f-ann-enabled","st-ann","sec-ann"],["f-act-enabled","st-act","sec-act"],["f-lim-enabled","st-lim","sec-lim"]];
+  for (const [box,st,sec] of map){
+    const on = $(box).checked;
+    $(st).textContent = on ? "已开启，用户能看到" : "已关闭";
+    $(sec).classList.toggle("off", !on);
+  }
+}
+
 // ---------- 编辑器 ----------
+function toLocalInput(iso){
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const pad = (n)=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function fromLocalInput(v){
+  if (!v) return "";
+  const d = new Date(v); if (isNaN(d)) return "";
+  const pad = (n)=>String(n).padStart(2,"0");
+  const off = -d.getTimezoneOffset(), sign = off>=0?"+":"-", ao = Math.abs(off);
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00${sign}${pad(Math.floor(ao/60))}:${pad(ao%60)}`;
+}
 function fillEditor(config, baseLabel){
   const c = config || {};
   $("f-ann-enabled").checked = !!c.announcement?.enabled;
@@ -282,8 +462,8 @@ function fillEditor(config, baseLabel){
   $("f-ann-url").value = c.announcement?.url || "";
   $("f-act-enabled").checked = !!c.activity?.enabled;
   $("f-act-name").value = c.activity?.name || "";
-  $("f-act-start").value = c.activity?.startsAt || "";
-  $("f-act-end").value = c.activity?.endsAt || "";
+  $("f-act-start").value = toLocalInput(c.activity?.startsAt);
+  $("f-act-end").value = toLocalInput(c.activity?.endsAt);
   $("f-lim-enabled").checked = !!c.limited?.enabled;
   $("f-lim-note").value = c.limited?.note || "";
   $("f-upd-version").value = c.update?.latestVersion || "";
@@ -293,37 +473,69 @@ function fillEditor(config, baseLabel){
   $("f-features").value = JSON.stringify(c.features || {}, null, 2);
   $("f-presets").value = JSON.stringify(c.presets || [], null, 2);
   state.editorBase = baseLabel;
-  $("editor-base").textContent = baseLabel ? `编辑基准：${baseLabel}` : "";
+  $("editor-base").innerHTML = baseLabel ? `📌 当前编辑内容来自：<b>${esc(baseLabel)}</b>（改动还没发布，不影响任何用户）` : "";
   $("diff-box").classList.add("hidden");
+  syncToggles(); renderPresetCards(); renderFeatureToggles();
 }
 function parsePresets(){
   let arr;
   try { arr = JSON.parse($("f-presets").value || "[]"); }
-  catch(e){ throw new Error("预设 JSON 解析失败：" + e.message); }
-  if (!Array.isArray(arr)) throw new Error("预设必须是 JSON 数组");
+  catch(e){ throw new Error("预设参数 JSON 写错了：" + e.message); }
+  if (!Array.isArray(arr)) throw new Error("预设参数必须是 JSON 数组");
   const ids = new Set();
   arr.forEach((p,i)=>{
-    if (!p || typeof p!=="object") throw new Error(`presets[${i}] 必须是对象`);
-    if (!p.Id || ids.has(p.Id)) throw new Error(`presets[${i}].Id 缺失或重复：${p.Id||""}`);
+    if (!p || typeof p!=="object") throw new Error(`第${i+1}只预设格式不对`);
+    if (!p.Id || ids.has(p.Id)) throw new Error(`第${i+1}只预设 Id 缺失或重复：${p.Id||""}`);
     ids.add(p.Id);
-    if (!p.Name) throw new Error(`presets[${i}].Name 缺失`);
-    if (!Number.isInteger(p.Species)) throw new Error(`presets[${i}].Species 须为整数`);
+    if (!p.Name) throw new Error(`第${i+1}只预设没填名字`);
+    if (!Number.isInteger(p.Species)) throw new Error(`「${p.Name}」的物种编号须为整数`);
   });
   return arr;
 }
 function validatePresets(showOk){
-  try { const a = parsePresets(); $("presets-msg").textContent = `✔ 预设校验通过，共 ${a.length} 个`; $("presets-msg").style.color="var(--green)"; return a; }
+  try { const a = parsePresets(); $("presets-msg").textContent = `✔ 校验通过，共 ${a.length} 只限定宠物`; $("presets-msg").style.color="var(--green)"; return a; }
   catch(e){ $("presets-msg").textContent = "✖ " + e.message; $("presets-msg").style.color="var(--red)"; if(showOk) toast(e.message); throw e; }
 }
-function formatPresets(){ try { $("f-presets").value = JSON.stringify(parsePresets(), null, 2); } catch(e){ toast(e.message); } }
+function formatPresets(){ try { $("f-presets").value = JSON.stringify(parsePresets(), null, 2); renderPresetCards(); } catch(e){ toast(e.message); } }
+function renderPresetCards(){
+  const box = $("preset-cards");
+  let arr;
+  try { arr = parsePresets(); }
+  catch(e){ box.innerHTML = `<p class="err">预设参数有误：${esc(e.message)}（打开下方高级区检查）</p>`; return; }
+  if (!arr.length){ box.innerHTML = `<p class="muted">现在没有云端限定宠物。点「一键导入官网当前版本」可以把线上现有的带进来。</p>`; return; }
+  const sw = (hex,label)=> hex ? `<span class="sw" title="${label} #${esc(hex)}" style="background:#${esc(hex)}"></span>` : "";
+  box.innerHTML = `<div class="preset-grid">` + arr.map(p=>`
+    <div class="preset-card">
+      <div class="pname">🐾 ${esc(p.Name)}</div>
+      <div class="psub">物种：${esc(SPECIES[p.Species] || ("编号 "+p.Species))} · ID <span class="mono">${esc(p.Id)}</span></div>
+      <div class="swatches">${sw(p.PrimaryFur,"主毛色")}${sw(p.MarkingFur,"花纹色")}${sw(p.BellyFur,"肚皮色")}${sw(p.LeftEye,"眼睛色")}${sw(p.InnerEar,"耳内色")}${sw(p.AccessoryColor,"配饰色")}</div>
+      <div class="sw-labels">色块依次：主毛色 / 花纹 / 肚皮 / 眼睛 / 耳内 / 配饰</div>
+    </div>`).join("") + `</div>`;
+}
+function renderFeatureToggles(){
+  const box = $("feature-toggles");
+  let f;
+  try { f = JSON.parse($("f-features").value || "{}"); } catch { box.innerHTML = `<p class="err">功能开关 JSON 写错了，打开高级区检查。</p>`; return; }
+  const keys = Object.keys(f||{});
+  if (!keys.length){ box.innerHTML = `<p class="muted">当前没有功能开关（正常状态，不用管）。</p>`; return; }
+  box.innerHTML = keys.map(k=>`
+    <label class="toggle" style="margin:6px 18px 6px 0">
+      <input type="checkbox" ${f[k]?"checked":""} onchange="setFeature('${esc(k)}',this.checked)">
+      <span class="track"></span><span>${esc(k)}</span><span class="st">${f[k]?"已开启":"已关闭"}</span>
+    </label>`).join("");
+}
+function setFeature(k,on){
+  let f={}; try{ f=JSON.parse($("f-features").value||"{}"); }catch{}
+  f[k]=on; $("f-features").value=JSON.stringify(f,null,2); renderFeatureToggles();
+}
 function collectConfig(){
   let features;
   try { features = JSON.parse($("f-features").value || "{}"); }
-  catch(e){ throw new Error("features JSON 解析失败：" + e.message); }
+  catch(e){ throw new Error("功能开关 JSON 写错了：" + e.message); }
   return {
     schemaVersion: 1,
     announcement: {enabled:$("f-ann-enabled").checked, title:$("f-ann-title").value.trim(), text:$("f-ann-text").value.trim(), url:$("f-ann-url").value.trim()},
-    activity: {enabled:$("f-act-enabled").checked, name:$("f-act-name").value.trim(), startsAt:$("f-act-start").value.trim(), endsAt:$("f-act-end").value.trim()},
+    activity: {enabled:$("f-act-enabled").checked, name:$("f-act-name").value.trim(), startsAt:fromLocalInput($("f-act-start").value), endsAt:fromLocalInput($("f-act-end").value)},
     limited: {enabled:$("f-lim-enabled").checked, note:$("f-lim-note").value.trim()},
     update: {latestVersion:$("f-upd-version").value.trim(), downloadUrl:$("f-upd-url").value.trim(), releaseNotes:$("f-upd-notes").value.trim(), sha256:$("f-upd-sha").value.trim()},
     presets: validatePresets(false),
@@ -333,12 +545,30 @@ function collectConfig(){
 function editorMsg(text, ok){
   $("editor-msg").innerHTML = `<div class="${ok?"ok-msg":"err"}">${esc(text)}</div>`;
 }
+async function importFromSite(){
+  try {
+    toast("正在读取官网当前版本…");
+    const res = await fetch("/updates.json", {cache:"no-store"});
+    if (!res.ok) throw new Error("读取官网 updates.json 失败 HTTP " + res.status);
+    const u = await res.json();
+    let cur = {};
+    try { cur = collectConfig(); } catch {}
+    fillEditor({
+      announcement: cur.announcement, activity: cur.activity, limited: cur.limited, features: cur.features,
+      update: {latestVersion:u.LatestVersion||"", downloadUrl:u.DownloadUrl||"", releaseNotes:u.ReleaseNotes||"", sha256:u.Sha256||""},
+      presets: Array.isArray(u.RemotePresets) ? u.RemotePresets : [],
+    }, `官网当前版本 v${u.LatestVersion||"?"}（updates.json）`);
+    if (!$("f-note").value.trim()) $("f-note").value = `导入官网当前版 v${u.LatestVersion||""}，经工作台发布`;
+    editorMsg(`✅ 已导入官网当前版本 v${u.LatestVersion||""}：版本更新信息 + ${(u.RemotePresets||[]).length} 只云端限定宠物。公告/活动/限定款保持你当前编辑的内容。下一步点「生成新版本」。`, true);
+    previewDiff();
+  } catch(e){ editorMsg(e.message, false); }
+}
 async function loadIntoEditor(envName){
   const cfg = envName==="prod" ? state.prodConfig : state.testConfig;
   const p = state.pointers[envName];
-  if (!cfg || !p){ toast(`${envName==="prod"?"生产":"测试"}环境还没有已发布版本可载入`); return; }
-  fillEditor(cfg, `${envName==="prod"?"生产":"测试"} v${p.version}`);
-  toast(`已载入${envName==="prod"?"生产":"测试"} v${p.version} 到编辑器`);
+  if (!cfg || !p){ toast(`${envName==="prod"?"生产":"测试"}环境还没有发布过，没有可载入的版本`); return; }
+  fillEditor(cfg, `${envName==="prod"?"生产":"测试"}环境 v${p.version}`);
+  toast(`已载入${envName==="prod"?"生产":"测试"} v${p.version}`);
 }
 async function loadVersion(version){
   try {
@@ -346,31 +576,44 @@ async function loadVersion(version){
     const env = (await api(`/api/admin/version-content?version=${version}&source=${src}`)).envelope;
     fillEditor(env.config, `v${version}`);
     $("f-note").value = env.note || "";
-    window.scrollTo({top:0, behavior:"smooth"});
+    $("editor-card").scrollIntoView({behavior:"smooth"});
   } catch(e){ toast(e.message); }
 }
 async function loadDraft(){
   try {
     const d = (await api("/api/admin/draft")).draft;
-    if (!d){ toast("没有已保存的草稿"); return; }
+    if (!d){ toast("没有存过草稿"); return; }
     fillEditor(d.config, `草稿（${fmtTime(d.updatedAt)} 保存）`);
   } catch(e){ toast(e.message); }
 }
 async function saveDraft(){
   try {
     await api("/api/admin/draft", {method:"PUT", body:{config:collectConfig(), baseVersion: state.pointers.test?.version ?? null}});
-    editorMsg("草稿已保存（不影响任何环境）。", true);
+    editorMsg("💾 草稿已保存，下次打开点「载入上次草稿」继续。不影响任何用户。", true);
   } catch(e){ editorMsg(e.message, false); }
 }
 async function createVersion(){
   try {
     const r = await api("/api/admin/versions", {method:"POST", body:{config:collectConfig(), note:$("f-note").value.trim()}});
-    editorMsg(`已生成新版本 v${r.version}（摘要 ${shortDigest(r.digest)}）。下一步：在发布中心点「发布到测试」，验收后再提升生产。`, true);
+    editorMsg(`✅ 已生成新版本 v${r.version}。下一步：到下方版本列表点 v${r.version} 的「② 发布到测试」。`, true);
     await refreshAll();
   } catch(e){ editorMsg(e.message, false); }
 }
 
-// ---------- diff 预览 ----------
+// ---------- 人话 diff ----------
+const FIELD_LABEL = {
+  "announcement.enabled":"公告开关","announcement.title":"公告标题","announcement.text":"公告正文","announcement.url":"公告链接",
+  "activity.enabled":"活动开关","activity.name":"活动名称","activity.startsAt":"活动开始","activity.endsAt":"活动结束",
+  "limited.enabled":"限定款开关","limited.note":"限定说明",
+  "update.latestVersion":"最新版本号","update.downloadUrl":"下载地址","update.releaseNotes":"更新说明","update.sha256":"安装包校验码",
+  "schemaVersion":"配置格式版本",
+};
+function humanVal(k,v){
+  if (v===undefined||v===null||v==="") return "（空）";
+  if (typeof v==="boolean") return v?"开启":"关闭";
+  if (k.startsWith("features.")) return v?"开启":"关闭";
+  return String(v);
+}
 function flatten(obj, prefix, out){
   for (const [k,v] of Object.entries(obj||{})){
     const path = prefix ? prefix+"."+k : k;
@@ -383,12 +626,14 @@ function diffRows(oldCfg, newCfg){
   const a = flatten(oldCfg||{}, "", {}), b = flatten(newCfg||{}, "", {});
   const rows = [];
   for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()){
-    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) rows.push([k, a[k], b[k]]);
+    if (k==="schemaVersion") continue;
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k]))
+      rows.push([FIELD_LABEL[k] || (k.startsWith("features.") ? "功能开关 "+k.slice(9) : k), humanVal(k,a[k]), humanVal(k,b[k])]);
   }
   const oldP = new Map((oldCfg?.presets||[]).map(p=>[p.Id,p])), newP = new Map((newCfg?.presets||[]).map(p=>[p.Id,p]));
-  for (const id of newP.keys()) if (!oldP.has(id)) rows.push([`presets 新增`, "—", id]);
-  for (const id of oldP.keys()) if (!newP.has(id)) rows.push([`presets 删除`, id, "—"]);
-  for (const [id,p] of newP) if (oldP.has(id) && JSON.stringify(oldP.get(id))!==JSON.stringify(p)) rows.push([`presets 修改`, id, id+"（参数变化）"]);
+  for (const [id,p] of newP) if (!oldP.has(id)) rows.push(["云端限定宠物 新增","（无）",p.Name]);
+  for (const [id,p] of oldP) if (!newP.has(id)) rows.push(["云端限定宠物 下架",p.Name,"（无）"]);
+  for (const [id,p] of newP) if (oldP.has(id) && JSON.stringify(oldP.get(id))!==JSON.stringify(p)) rows.push(["云端限定宠物 改外观",oldP.get(id).Name,p.Name+"（参数变化）"]);
   return rows;
 }
 function previewDiff(){
@@ -396,10 +641,11 @@ function previewDiff(){
     const rows = diffRows(state.prodConfig, collectConfig());
     const box = $("diff-box");
     box.classList.remove("hidden");
-    if (!rows.length){ box.innerHTML = `<p class="muted">与生产当前版${state.pointers.prod?(" v"+state.pointers.prod.version):"（未发布）"}相比没有变化。</p>`; return; }
-    box.innerHTML = `<h3>👀 变更预览（生产${state.pointers.prod?(" v"+state.pointers.prod.version):"未发布"} → 编辑器内容）</h3>
-      <table><thead><tr><th>字段</th><th>生产现值</th><th>新值</th></tr></thead><tbody>${
-      rows.map(([k,o,n])=>`<tr><td class="mono">${esc(k)}</td><td class="diff-old">${esc(o===undefined?"（无）":JSON.stringify(o))}</td><td class="diff-new">${esc(n===undefined?"（无）":JSON.stringify(n))}</td></tr>`).join("")
+    const prodLabel = state.pointers.prod ? "生产 v"+state.pointers.prod.version : "生产（还没发布过）";
+    if (!rows.length){ box.innerHTML = `<p class="muted">👀 和${prodLabel}相比没有变化，发布上去用户看到的和现在一样。</p>`; return; }
+    box.innerHTML = `<h3 style="font-size:15px;margin-bottom:8px">👀 改了什么（${prodLabel} → 你编辑的内容）</h3>
+      <table><thead><tr><th>改动项</th><th>现在生产上的</th><th>改成</th></tr></thead><tbody>${
+      rows.map(([k,o,n])=>`<tr><td><b>${esc(k)}</b></td><td class="diff-old">${esc(o)}</td><td class="diff-new">${esc(n)}</td></tr>`).join("")
       }</tbody></table>`;
   } catch(e){ editorMsg(e.message, false); }
 }
@@ -410,30 +656,27 @@ async function act(fn, okMsg){
   catch(e){ toast(e.message); await refreshAll().catch(()=>{}); }
 }
 function publishTest(v){
-  if (!confirm(`把 v${v} 发布到【测试】环境？\n生产环境不受影响。`)) return;
+  if (!confirm(`把 v${v} 发布到【测试】环境？\n只有你的测试客户端能看到，正式用户不受影响。`)) return;
   act(()=>api("/api/admin/publish-test",{method:"POST",body:{version:v, expectedTestVersion: state.pointers.test?.version ?? null}}),
-      `已提交发布 v${v} 到测试，请在测试客户端验收`);
+      `✅ v${v} 已发到测试，去测试客户端看一眼，没问题回来点「✔ 我确认没问题」`);
 }
 function markPassed(v, digest){
-  if (!confirm(`确认 v${v} 已在测试客户端验收通过？\n标记后才能提升生产，摘要 ${shortDigest(digest)} 将被锁定核对。`)) return;
-  act(()=>api("/api/admin/test-passed",{method:"POST",body:{version:v, digest}}), `v${v} 已标记测试通过`);
+  if (!confirm(`确认 v${v} 你已经在测试客户端看过、没问题？\n确认后才能提升到生产。`)) return;
+  act(()=>api("/api/admin/test-passed",{method:"POST",body:{version:v, digest}}), `✅ v${v} 已确认，可以点「🚀 提升生产」了`);
 }
 function rollbackTest(v){
-  if (!confirm(`把【测试】环境回滚到 v${v}？`)) return;
+  if (!confirm(`把【测试】环境退回 v${v}？`)) return;
   act(()=>api("/api/admin/rollback",{method:"POST",body:{env:"test", version:v, expectedVersion: state.pointers.test?.version ?? null}}),
-      `测试环境已回滚到 v${v}`);
+      `测试环境已退回 v${v}`);
 }
-
-// 生产二次确认弹窗：必须勾选 + 输入版本号，与服务端 confirm 参数双保险。
 function prodConfirmModal({title, version, digest, bodyHtml, onConfirm}){
   $("modal-root").innerHTML = `
   <div class="modal-bg"><div class="modal">
     <h3>${esc(title)}</h3>
     <div class="muted" style="margin:10px 0">${bodyHtml}</div>
-    <p class="muted">目标版本 <b>v${version}</b> · 摘要 <span class="mono">${esc(shortDigest(digest))}</span><br>
-    当前生产：${state.pointers.prod ? "v"+state.pointers.prod.version : "未发布"}。操作将写入操作记录，可回滚。</p>
-    <label class="switch"><input type="checkbox" id="m-check"> 我确认这是要上【生产】的版本，已在测试环境验收</label>
-    <label class="f">输入版本号 ${version} 以确认</label>
+    <p class="muted">目标版本 <b>v${version}</b> · 当前生产：${state.pointers.prod ? "v"+state.pointers.prod.version : "还没发布过"}<br>这次操作会记入操作记录，之后随时能回滚。</p>
+    <label class="checkline"><input type="checkbox" id="m-check"> 我确认这一版已经在测试环境看过没问题，要上【生产】给所有正式用户</label>
+    <label class="f">再输入版本号 ${version} 确认</label>
     <input type="text" id="m-version" inputmode="numeric" placeholder="${version}">
     <div id="m-err" class="err"></div>
     <div class="row" style="margin-top:16px">
@@ -442,7 +685,7 @@ function prodConfirmModal({title, version, digest, bodyHtml, onConfirm}){
     </div>
   </div></div>`;
   $("m-ok").onclick = async () => {
-    if (!$("m-check").checked){ $("m-err").textContent = "请先勾选确认框"; return; }
+    if (!$("m-check").checked){ $("m-err").textContent = "请先勾选上面的确认框"; return; }
     if ($("m-version").value.trim() !== String(version)){ $("m-err").textContent = "版本号输入不一致"; return; }
     closeModal();
     await onConfirm();
@@ -452,17 +695,17 @@ function closeModal(){ $("modal-root").innerHTML = ""; }
 function confirmPromote(v, digest){
   prodConfirmModal({
     title:"🚀 提升到生产环境", version:v, digest,
-    bodyHtml:"正式客户端将在约 1 分钟内陆续拉到这一版（缓存+传播延迟）。",
+    bodyHtml:"所有正式用户的桌宠约 1 分钟内陆续换到这一版配置。",
     onConfirm:()=>act(()=>api("/api/admin/promote-prod",{method:"POST",body:{
       version:v, digest, confirm:true, confirmEnv:"prod",
       expectedProdVersion: state.pointers.prod?.version ?? null}}),
-      `已提交提升 v${v} 到生产`),
+      `🎉 v${v} 已提升生产，约1分钟后正式用户生效`),
   });
 }
 function confirmRollbackProd(v, digest){
   prodConfirmModal({
     title:"⏪ 回滚生产环境", version:v, digest,
-    bodyHtml:"生产指针将指回这一旧版本（内容不可变，与当时上生产时逐字一致）。",
+    bodyHtml:"生产将退回这一旧版本，内容和当时上生产时一字不差。",
     onConfirm:()=>act(()=>api("/api/admin/rollback",{method:"POST",body:{
       env:"prod", version:v, confirm:true, confirmEnv:"prod", reason:"工作台手动回滚",
       expectedVersion: state.pointers.prod?.version ?? null}}),
