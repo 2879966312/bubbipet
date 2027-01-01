@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>咕噜桌宠3D · 运营工作台</title>
-<!-- 运营工作台 v2：大白话说明 + 发布向导 + 一键导入官网当前版。无外部 CDN，与 /api/admin/* 同站部署。 -->
+<!-- 运营工作台 v3：云端测试客户端预览编辑 + 大白话说明 + 发布向导 + 一键导入官网当前版。无外部 CDN，与 /api/admin/* 同站部署。 -->
 <style>
   :root{--bg:#FBF6EC;--card:#FFFDF8;--ink:#33261C;--muted:#8A7A6B;--coral:#E86A42;--coral-dark:#C94F28;--coral-soft:#FFF1EA;--cream:#FFF7E8;--border:#EFE3D2;--green:#1E8E4F;--green-soft:#E6F4EC;--amber:#B7791F;--amber-soft:#FFF3D6;--red:#D93025;--pink:#F29BB0}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -105,6 +105,32 @@
   #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;text-align:center}
   .actions{display:flex;gap:6px;flex-wrap:wrap}
   .checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer;line-height:1.6}
+
+  /* 云端测试客户端 */
+  .pv-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media(max-width:900px){.pv-grid{grid-template-columns:1fr}}
+  .pv-stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:linear-gradient(180deg,#BFE3F2 0%,#E8F6EC 55%,#F7E8C8 100%);min-height:380px}
+  .pv-stage canvas{display:block;width:100%;height:380px;cursor:pointer}
+  .pv-taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(255,255,255,.75);backdrop-filter:blur(4px);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12px;color:#5B4A3A;font-weight:700}
+  .pv-icons{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:10px;font-size:11px;color:#4A3A2C;font-weight:700;text-align:center}
+  .pv-icons span{display:block;font-size:22px}
+  .pv-banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(88%,430px);background:#FFFDF8;border:2px solid #F3B79B;border-radius:16px;padding:10px 14px;box-shadow:0 10px 24px rgba(120,80,40,.18);font-size:13px;line-height:1.6}
+  .pv-banner b{font-size:14px}
+  .pv-update{position:absolute;right:12px;bottom:46px;width:min(58%,270px);background:#FFFDF8;border:2px solid #BFE3CD;border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px rgba(120,80,40,.18);font-size:12.5px;line-height:1.65}
+  .pv-badges{position:absolute;left:12px;bottom:46px;display:flex;flex-direction:column;gap:6px}
+  .pv-badge{background:rgba(255,253,248,.94);border:1.5px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+  .pv-petlist{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .pv-chip{border:2px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer}
+  .pv-chip.sel{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-dark)}
+  .pv-ctl{margin-top:10px}
+  .pv-ctl h5{font-size:13px;font-weight:900;margin:14px 0 4px}
+  .pv-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .pv-color{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--muted)}
+  .pv-color input[type=color]{width:38px;height:30px;border:1.5px solid var(--border);border-radius:9px;padding:2px;background:#fff;cursor:pointer}
+  .pv-slider{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);margin:5px 0}
+  .pv-slider output{text-align:right;color:var(--ink);font-weight:800}
+  .pv-slider input[type=range]{width:100%;accent-color:var(--coral)}
+  select{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
   .checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral)}
 </style>
 </head>
@@ -148,6 +174,66 @@
     <h3>🧭 发布流程（照着走就行）</h3>
     <p class="card-sub">每次改配置都走这四步。当前该做的那步会高亮，生产提升有二次确认，不怕手滑。</p>
     <div class="steps" id="steps"></div>
+  </div>
+
+  <!-- 云端测试客户端 -->
+  <div class="card" id="preview-card" style="border-color:#F3B79B">
+    <h3>🧪 云端测试客户端 · 快速预览（近似效果，在这里直接看、直接改）</h3>
+    <p class="card-sub">左边是<b>模拟你的桌面</b>：萌宠、公告、更新提示就是用户会看到的样子。右边切换/新增/删除萌宠，改颜色、拖滑杆调体型，<b>左边立刻变</b>，改动自动写进下方草稿。调满意了走四步向导：生成版本 → 发布测试 → 你确认 → 提升生产。<br>⚠️ 这是<b>快速预览（近似效果）</b>，不是客户端同形态：网页里画的是 2D 近似图，方便你快速调颜色体型；<b>真机 3D 效果以你电脑上的测试客户端为准</b>（见下方「同步到我电脑测试」）。</p>
+    <div class="pv-grid">
+      <div>
+        <div class="pv-stage" id="pv-stage">
+          <div class="pv-icons"><div><span>🗂️</span>文件</div><div><span>🌐</span>浏览器</div><div><span>🐱</span>咕噜桌宠</div></div>
+          <div class="pv-banner hidden" id="pv-banner"></div>
+          <canvas id="pv-canvas" width="640" height="380"></canvas>
+          <div class="pv-badges" id="pv-badges"></div>
+          <div class="pv-update hidden" id="pv-update"></div>
+          <div class="pv-taskbar"><span>🪟 开始</span><span>🐱 咕噜桌宠3D 运行中</span><span style="margin-left:auto" id="pv-clock"></span></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="pv-mode-btn" onclick="pvToggleMode()">🎯 演示：追光标</button>
+          <button class="btn small" onclick="pvFeed()">🍰 喂一口</button>
+          <span class="muted">移动鼠标萌宠会看你；点萌宠它会跳并冒爱心</span>
+        </div>
+        <p class="muted" id="pv-status" style="margin-top:6px"></p>
+      </div>
+      <div class="pv-ctl">
+        <h5 style="margin-top:0">🐾 选一只萌宠（草稿里的云端限定款）</h5>
+        <div class="pv-petlist" id="pv-petlist"></div>
+        <div class="row">
+          <button class="btn small" onclick="pvAddPet()">➕ 复制新增一只</button>
+          <button class="btn small" onclick="pvDeletePet()">🗑️ 删除这只</button>
+        </div>
+        <div id="pv-edit-box">
+          <label class="f">名字（用户在宠物库看到的）</label>
+          <input type="text" id="pv-name" maxlength="60" oninput="pvEdit('Name',this.value)">
+          <label class="f">物种</label>
+          <select id="pv-species" onchange="pvEdit('Species',parseInt(this.value))">
+            <option value="0">猫</option><option value="8">柯基犬</option><option value="5">卡皮巴拉</option>
+          </select>
+          <h5>🎨 颜色（点色块选色，左边立刻变）</h5>
+          <div class="pv-colors" id="pv-colors"></div>
+          <h5>📐 体型（拖滑杆，左边立刻变）</h5>
+          <div id="pv-sliders"></div>
+          <label class="toggle" style="margin-top:10px"><input type="checkbox" id="pv-blush" onchange="pvEdit('Blush',this.checked)"><span class="track"></span><span class="st">腮红</span></label>
+        </div>
+        <h5>🎛️ 功能开关（和下方同步，拨了立刻生效到草稿）</h5>
+        <div id="pv-features"></div>
+        <p class="muted">公告 / 活动 / 限定款 / 版本更新在下方配置区改，左边桌面会同步预览。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 同步到电脑真机测试 -->
+  <div class="card" style="border-color:#BFE3CD">
+    <h3>🖥️ 同步到我电脑测试（真机效果这样看）</h3>
+    <p class="card-sub">网页不能直接写你电脑的硬盘，所以真机同步靠<b>你电脑上的测试客户端主动拉取</b>，链路是这样的：</p>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step done"><span class="no">1</span><h4>工作台发布到测试</h4><p>在这里调好配置，生成版本后点「② 发布到测试」，配置存到云端测试环境。</p></div>
+      <div class="step now"><span class="no">2</span><h4>电脑测试应用自动拉取</h4><p>你电脑固定入口的单一测试应用启动/定时拉取测试配置，热更新萌宠与开关，不用重新解压安装。</p></div>
+      <div class="step"><span class="no">3</span><h4>真机看过再上生产</h4><p>在电脑上确认 3D 效果和交互没问题，回工作台点「③ 我确认」→「④ 提升生产」。</p></div>
+    </div>
+    <p class="muted" style="margin-top:10px">📌 当前状态：云端测试环境已就绪；<b>电脑端拉取还差最后一步</b>——把 RemoteConfig 客户端补丁合入单一测试应用并编译验证后同步到你电脑固定入口。合入前，发布到测试只更新云端，你电脑上还看不到变化。需要时让 Muse 派活完成这步。</p>
   </div>
 
   <!-- 第一步：编辑 -->
@@ -331,7 +417,7 @@ async function doLogin(){
     await refreshAll();
     $("login-view").classList.add("hidden");
     $("main-view").classList.remove("hidden");
-    renderPresetCards(); renderFeatureToggles(); syncToggles();
+    renderPresetCards(); renderFeatureToggles(); syncToggles(); pvInit();
   } catch(e){ $("login-err").textContent = "进不去：" + e.message + "（检查管理密钥是否填对）"; }
 }
 function doLogout(){ sessionStorage.removeItem("wb_admin_key"); location.reload(); }
@@ -432,6 +518,7 @@ function renderOps(ops){
 
 // ---------- 开关状态同步 ----------
 function syncToggles(){
+  if (typeof pvRenderOverlays==="function" && $("pv-banner")) pvRenderOverlays();
   const map = [["f-ann-enabled","st-ann","sec-ann"],["f-act-enabled","st-act","sec-act"],["f-lim-enabled","st-lim","sec-lim"]];
   for (const [box,st,sec] of map){
     const on = $(box).checked;
@@ -475,7 +562,7 @@ function fillEditor(config, baseLabel){
   state.editorBase = baseLabel;
   $("editor-base").innerHTML = baseLabel ? `📌 当前编辑内容来自：<b>${esc(baseLabel)}</b>（改动还没发布，不影响任何用户）` : "";
   $("diff-box").classList.add("hidden");
-  syncToggles(); renderPresetCards(); renderFeatureToggles();
+  syncToggles(); renderPresetCards(); renderFeatureToggles(); pv.idx=0; pvRenderControls();
 }
 function parsePresets(){
   let arr;
@@ -526,7 +613,7 @@ function renderFeatureToggles(){
 }
 function setFeature(k,on){
   let f={}; try{ f=JSON.parse($("f-features").value||"{}"); }catch{}
-  f[k]=on; $("f-features").value=JSON.stringify(f,null,2); renderFeatureToggles();
+  f[k]=on; $("f-features").value=JSON.stringify(f,null,2); renderFeatureToggles(); if(typeof pvRenderFeatures==="function") pvRenderFeatures();
 }
 function collectConfig(){
   let features;
@@ -711,6 +798,203 @@ function confirmRollbackProd(v, digest){
       expectedVersion: state.pointers.prod?.version ?? null}}),
       `生产已回滚到 v${v}`),
   });
+}
+
+// ---------- 云端测试客户端预览 ----------
+const PV_DEMO = {Id:"demo_cat",Name:"示例·小黑猫（导入后换成你的）",Species:0,PrimaryFur:"3A3238",MarkingFur:"241E24",BellyFur:"FFF6EA",LeftEye:"E8A33D",Outline:"241E24",InnerEar:"F8A8BC",Chub:1.15,HeadScale:1.15,FaceWidth:1.15,EarScale:1,Fluff:1.2,EyeSize:1.15,PupilSize:0.85,Blush:true};
+const PV_COLORS = [["PrimaryFur","主毛色"],["MarkingFur","花纹色"],["BellyFur","肚皮色"],["LeftEye","眼睛色"],["InnerEar","耳内色"],["Outline","描边色"],["AccessoryColor","配饰色"]];
+const PV_SLIDERS = [["Chub","胖瘦",0.7,1.6],["HeadScale","头大小",0.8,1.4],["FaceWidth","脸宽",0.8,1.4],["EarScale","耳朵大小",0.4,1.9],["Fluff","毛茸茸",0.5,2.5],["EyeSize","眼睛大小",0.6,1.6]];
+let pv = {idx:0, demo:true, mode:"idle", mx:270, my:150, px:270, jump:0, hearts:[], blink:0, t:0};
+function pvPresets(){ try { return parsePresets(); } catch { return []; } }
+function pvCurrent(){ const a=pvPresets(); return a.length ? a[Math.min(pv.idx,a.length-1)] : PV_DEMO; }
+function pvWrite(arr){
+  $("f-presets").value = JSON.stringify(arr,null,2);
+  renderPresetCards(); pvRenderControls();
+}
+function pvRenderControls(){
+  const a = pvPresets(); pv.demo = !a.length;
+  if (pv.idx >= a.length) pv.idx = Math.max(0,a.length-1);
+  $("pv-petlist").innerHTML = a.length
+    ? a.map((p,i)=>`<button class="pv-chip ${i===pv.idx?"sel":""}" onclick="pvSelect(${i})">🐾 ${esc(p.Name)}</button>`).join("")
+    : `<span class="muted">草稿里还没有萌宠，左边是示例猫。点「⬇️ 一键导入官网当前版本」把线上限定款带进来，或点「复制新增」从示例开始做一只。</span>
+       <button class="btn primary small" onclick="importFromSite()">⬇️ 一键导入官网当前版本</button>`;
+  const p = pvCurrent();
+  $("pv-name").value = p.Name||""; $("pv-name").disabled = pv.demo;
+  const sel = $("pv-species");
+  if (![...sel.options].some(o=>+o.value===p.Species)){
+    const o=document.createElement("option"); o.value=p.Species; o.textContent="物种编号 "+p.Species+"（预览按猫形）"; sel.appendChild(o);
+  }
+  sel.value = p.Species; sel.disabled = pv.demo;
+  $("pv-colors").innerHTML = PV_COLORS.map(([k,label])=>{
+    const v = /^[0-9A-Fa-f]{6}$/.test(p[k]||"") ? "#"+p[k] : "#F29BB0";
+    return `<label class="pv-color"><input type="color" value="${v}" ${pv.demo?"disabled":""} oninput="pvEdit('${k}',this.value.slice(1).toUpperCase())">${label}</label>`;
+  }).join("");
+  $("pv-sliders").innerHTML = PV_SLIDERS.map(([k,label,min,max])=>{
+    const v = typeof p[k]==="number" ? p[k] : 1;
+    return `<div class="pv-slider"><span>${label}</span><input type="range" min="${min}" max="${max}" step="0.01" value="${v}" ${pv.demo?"disabled":""} oninput="pvEdit('${k}',parseFloat(this.value));this.nextElementSibling.value=parseFloat(this.value).toFixed(2)"><output>${v.toFixed(2)}</output></div>`;
+  }).join("");
+  $("pv-blush").checked = !!p.Blush; $("pv-blush").disabled = pv.demo;
+  $("pv-status").innerHTML = pv.demo
+    ? "👀 现在看的是<b>示例萌宠</b>，还没导入你的配置。"
+    : `✏️ 正在编辑草稿里的「<b>${esc(p.Name)}</b>」（共 ${a.length} 只），改动已写进草稿，<b>还没发布</b>，不影响用户。调好后生成版本→发布测试。`;
+  pvRenderOverlays(); pvRenderFeatures();
+}
+function pvSelect(i){ pv.idx=i; pv.jump=1; pvRenderControls(); }
+function pvEdit(k,v){
+  const a = pvPresets(); if (!a.length) return;
+  a[pv.idx][k] = v;
+  $("f-presets").value = JSON.stringify(a,null,2);
+  renderPresetCards();
+  if (k==="Name"||k==="Species") pvRenderControls();
+  else $("pv-status").innerHTML = `✏️ 已改「<b>${esc(a[pv.idx].Name)}</b>」，写进草稿，<b>还没发布</b>。`;
+}
+function pvAddPet(){
+  const a = pvPresets();
+  const base = a.length ? {...a[pv.idx]} : {...PV_DEMO, Name:"我的新萌宠"};
+  let id = "cloud_pet_" + Date.now().toString(36);
+  base.Id = id; base.Name = (base.Name.replace(/（副本.*）$/,"") + "（副本）").slice(0,60);
+  a.push(base); pv.idx = a.length-1; pvWrite(a); pv.jump=1;
+  toast("已新增一只，改名字和颜色做成你的限定款");
+}
+function pvDeletePet(){
+  const a = pvPresets(); if (!a.length){ toast("草稿里没有萌宠可删"); return; }
+  if (!confirm(`删除「${a[pv.idx].Name}」？\n只是从草稿里删，发布后用户那边才会下架它。`)) return;
+  a.splice(pv.idx,1); pv.idx = Math.max(0,pv.idx-1); pvWrite(a);
+  toast("已从草稿删除");
+}
+function pvRenderFeatures(){
+  let f={}; try{ f=JSON.parse($("f-features").value||"{}"); }catch{}
+  const keys=Object.keys(f);
+  $("pv-features").innerHTML = keys.length ? keys.map(k=>`
+    <label class="toggle" style="margin:4px 16px 4px 0"><input type="checkbox" ${f[k]?"checked":""} onchange="setFeature('${esc(k)}',this.checked)"><span class="track"></span><span>${esc(k)}</span><span class="st">${f[k]?"已开启":"已关闭"}</span></label>`).join("")
+    : `<span class="muted">当前没有功能开关（正常）。</span>`;
+}
+function pvRenderOverlays(){
+  const annOn = $("f-ann-enabled").checked, title=$("f-ann-title").value.trim(), text=$("f-ann-text").value.trim();
+  const b=$("pv-banner");
+  if (annOn && (title||text)){ b.classList.remove("hidden"); b.innerHTML=`📣 <b>${esc(title||"公告")}</b><br>${esc(text)}`; }
+  else b.classList.add("hidden");
+  const ver=$("f-upd-version").value.trim(), notes=$("f-upd-notes").value.trim();
+  const u=$("pv-update");
+  if (ver){ u.classList.remove("hidden"); u.innerHTML=`⬆️ <b>有新版本 v${esc(ver)}</b><br>${esc(notes.slice(0,90))}${notes.length>90?"…":""}<br><button class="btn primary small" style="margin-top:6px">立即更新</button> <span class="muted">（用户看到的样子）</span>`; }
+  else u.classList.add("hidden");
+  const badges=[];
+  if ($("f-act-enabled").checked && $("f-act-name").value.trim()) badges.push("🎉 "+$("f-act-name").value.trim());
+  if ($("f-lim-enabled").checked) badges.push("💎 "+($("f-lim-note").value.trim()||"限定款开放中"));
+  $("pv-badges").innerHTML = badges.map(x=>`<span class="pv-badge">${esc(x)}</span>`).join("");
+  $("pv-clock").textContent = new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});
+}
+function pvToggleMode(){
+  pv.mode = pv.mode==="idle" ? "chase" : "idle";
+  $("pv-mode-btn").textContent = pv.mode==="chase" ? "💤 演示：待机" : "🎯 演示：追光标";
+  toast(pv.mode==="chase" ? "追光标演示：在桌面上移动鼠标，萌宠会跟过来" : "待机演示");
+}
+function pvFeed(){ pv.jump=1; for(let i=0;i<6;i++) pv.hearts.push({x:pv.px+(Math.random()-0.5)*90,y:210,v:0.6+Math.random(),s:12+Math.random()*10,e:["💗","🍰","✨"][i%3]}); }
+function pvHex(h,fb){ return "#"+(/^[0-9A-Fa-f]{6}$/.test(h||"")?h:fb); }
+function pvDraw(){
+  const cv=$("pv-canvas"); if(!cv) return;
+  const ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  pv.t+=0.016;
+  const p=pvCurrent();
+  const chub=p.Chub||1, head=p.HeadScale||1, face=p.FaceWidth||1, ear=p.EarScale||1, fluff=p.Fluff||1, eyeS=p.EyeSize||1;
+  const species=p.Species, isRabbit=/兔/.test(p.Name||"");
+  if (pv.mode==="chase") pv.px += (pv.mx-pv.px)*0.06; else pv.px += (W*0.34-pv.px)*0.03;
+  pv.px=Math.max(110,Math.min(W-110,pv.px));
+  const bounce = Math.sin(pv.t*2.2)*3 + (pv.jump>0 ? -Math.sin((1-pv.jump)*Math.PI)*46 : 0);
+  if (pv.jump>0) pv.jump=Math.max(0,pv.jump-0.03);
+  ctx.clearRect(0,0,W,H);
+  // 地面阴影
+  ctx.fillStyle="rgba(90,60,30,.18)"; ctx.beginPath(); ctx.ellipse(pv.px,332,86*chub,13,0,0,7); ctx.fill();
+  const cx=pv.px, ground=330+bounce;
+  const bodyW=92*chub, bodyH=72*(species===5?0.82:1);
+  const headW=82*head*face, headH=70*head;
+  const hy=ground-bodyH-headH*0.62;
+  const prim=pvHex(p.PrimaryFur,"F5C97B"), mark=pvHex(p.MarkingFur,"D49046"), belly=pvHex(p.BellyFur,"FFF9EE"),
+        inner=pvHex(p.InnerEar,"F8A8BC"), outline=pvHex(p.Outline,"8C6A4A"), eyeC=pvHex(p.LeftEye,"3B271D");
+  ctx.lineWidth=3; ctx.strokeStyle=outline;
+  // 尾巴
+  ctx.strokeStyle=prim; ctx.lineWidth=species===8?13:11; ctx.lineCap="round"; ctx.beginPath();
+  if (species===8){ ctx.moveTo(cx+bodyW*0.85,ground-34); ctx.quadraticCurveTo(cx+bodyW*1.12,ground-58,cx+bodyW*1.05,ground-78); }
+  else if (species===5||isRabbit){ ctx.moveTo(cx+bodyW*0.8,ground-20); ctx.quadraticCurveTo(cx+bodyW*1.05,ground-26,cx+bodyW*1.02,ground-42); }
+  else { const wag=Math.sin(pv.t*3)*10; ctx.moveTo(cx+bodyW*0.85,ground-26); ctx.quadraticCurveTo(cx+bodyW*1.35,ground-40+wag,cx+bodyW*1.28,ground-96+wag); }
+  ctx.stroke();
+  // 腿
+  ctx.fillStyle=prim; ctx.strokeStyle=outline; ctx.lineWidth=2.5;
+  const legH=species===8?20:28, legW=24;
+  for (const dx of [-bodyW*0.55,-bodyW*0.18,bodyW*0.22,bodyW*0.58]){
+    ctx.beginPath(); ctx.roundRect(cx+dx-legW/2,ground-legH,legW,legH+4,9); ctx.fill(); ctx.stroke();
+  }
+  // 身体
+  ctx.fillStyle=prim; ctx.beginPath(); ctx.ellipse(cx,ground-bodyH/2-6,bodyW,bodyH/2+12,0,0,7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=belly; ctx.beginPath(); ctx.ellipse(cx,ground-bodyH*0.36,bodyW*0.55,bodyH*0.34,0,0,7); ctx.fill();
+  // 花纹斑
+  ctx.fillStyle=mark; ctx.globalAlpha=0.75;
+  ctx.beginPath(); ctx.ellipse(cx-bodyW*0.55,ground-bodyH*0.72,bodyW*0.3,bodyH*0.24,-0.4,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+bodyW*0.62,ground-bodyH*0.5,bodyW*0.24,bodyH*0.2,0.4,0,7); ctx.fill();
+  ctx.globalAlpha=1;
+  // 毛茸茸边缘
+  if (fluff>1.25){ ctx.strokeStyle=prim; ctx.lineWidth=5; ctx.setLineDash([2,7]); ctx.beginPath(); ctx.ellipse(cx,hy,headW*1.02,headH*1.02,0,0,7); ctx.stroke(); ctx.setLineDash([]); }
+  // 耳朵
+  ctx.fillStyle=prim; ctx.strokeStyle=outline; ctx.lineWidth=2.5;
+  const earY=hy-headH*0.78;
+  if (isRabbit){
+    for (const sgn of [-1,1]){ ctx.save(); ctx.translate(cx+sgn*headW*0.42,earY+8); ctx.rotate(sgn*0.16);
+      ctx.beginPath(); ctx.ellipse(0,-34*ear,15*ear,42*ear,0,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=inner; ctx.beginPath(); ctx.ellipse(0,-32*ear,7*ear,30*ear,0,0,7); ctx.fill(); ctx.fillStyle=prim; ctx.restore(); }
+  } else if (species===5){
+    for (const sgn of [-1,1]){ ctx.beginPath(); ctx.arc(cx+sgn*headW*0.72,earY+16,15*ear,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=inner; ctx.beginPath(); ctx.arc(cx+sgn*headW*0.72,earY+16,7*ear,0,7); ctx.fill(); ctx.fillStyle=prim; }
+  } else {
+    for (const sgn of [-1,1]){ const ex=cx+sgn*headW*0.62, ew=30*ear, eh=(species===8?52:42)*ear;
+      ctx.beginPath(); ctx.moveTo(ex-ew/2,earY+16); ctx.quadraticCurveTo(ex,earY-eh,ex+ew/2,earY+16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=inner; ctx.beginPath(); ctx.moveTo(ex-ew/4,earY+12); ctx.quadraticCurveTo(ex,earY-eh*0.55,ex+ew/4,earY+12); ctx.closePath(); ctx.fill(); ctx.fillStyle=prim; }
+  }
+  // 头
+  ctx.fillStyle=prim; ctx.strokeStyle=outline; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.ellipse(cx,hy,headW,headH,0,0,7); ctx.fill(); ctx.stroke();
+  // 脸部花纹/口鼻
+  if (species===5){ ctx.fillStyle=belly; ctx.beginPath(); ctx.ellipse(cx,hy+headH*0.42,headW*0.52,headH*0.4,0,0,7); ctx.fill(); }
+  else if (species===8){ ctx.fillStyle=belly; ctx.beginPath(); ctx.ellipse(cx,hy+headH*0.34,headW*0.46,headH*0.42,0,0,7); ctx.fill();
+    ctx.fillStyle=belly; ctx.beginPath(); ctx.ellipse(cx,hy-headH*0.55,headW*0.2,headH*0.42,0,0,7); ctx.fill(); }
+  else { ctx.fillStyle=mark; ctx.globalAlpha=0.8; ctx.beginPath(); ctx.ellipse(cx-headW*0.55,hy-headH*0.45,headW*0.34,headH*0.3,-0.3,0,7); ctx.fill(); ctx.globalAlpha=1;
+    ctx.fillStyle=belly; ctx.beginPath(); ctx.ellipse(cx,hy+headH*0.45,headW*0.5,headH*0.36,0,0,7); ctx.fill(); }
+  // 眼睛（跟随鼠标+眨眼）
+  const lookX=Math.max(-6,Math.min(6,(pv.mx-cx)*0.02)), lookY=Math.max(-4,Math.min(5,(pv.my-hy)*0.015));
+  pv.blink = (pv.t%3.4)>3.22 ? 0.12 : 1;
+  for (const sgn of [-1,1]){
+    const ex=cx+sgn*headW*0.38, ey=hy-headH*0.08, er=13*eyeS;
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.ellipse(ex,ey,er,er*pv.blink,0,0,7); ctx.fill();
+    if (pv.blink>0.5){ ctx.fillStyle=eyeC; ctx.beginPath(); ctx.arc(ex+lookX,ey+lookY,er*0.62*(p.PupilSize||0.85)+2,0,7); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(ex+lookX+3,ey+lookY-3,3,0,7); ctx.fill(); }
+  }
+  // 鼻子嘴巴
+  ctx.fillStyle="#E87A90"; ctx.beginPath(); ctx.ellipse(cx,hy+headH*0.3,7,5,0,0,7); ctx.fill();
+  ctx.strokeStyle=outline; ctx.lineWidth=2.5; ctx.beginPath();
+  ctx.arc(cx-8,hy+headH*0.38,8,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx+8,hy+headH*0.38,8,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  if (species===0){ ctx.strokeStyle="rgba(90,70,55,.55)"; ctx.lineWidth=1.6;
+    for (const sgn of [-1,1]) for (const dy of [-4,3]){ ctx.beginPath(); ctx.moveTo(cx+sgn*headW*0.42,hy+headH*0.3+dy); ctx.lineTo(cx+sgn*headW*0.95,hy+headH*0.26+dy*1.6); ctx.stroke(); } }
+  if (p.Blush){ ctx.fillStyle="rgba(242,155,176,.75)";
+    for (const sgn of [-1,1]){ ctx.beginPath(); ctx.ellipse(cx+sgn*headW*0.66,hy+headH*0.3,13,8,0,0,7); ctx.fill(); } }
+  if (p.AccessoryColor){ ctx.fillStyle=pvHex(p.AccessoryColor,"E86A42");
+    ctx.beginPath(); ctx.arc(cx+headW*0.72,hy-headH*0.72,10,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+headW*0.58,hy-headH*0.82,8,0,7); ctx.fill(); }
+  // 爱心粒子
+  pv.hearts=pv.hearts.filter(h=>h.y>60);
+  for (const h of pv.hearts){ h.y-=h.v; ctx.font=h.s+"px serif"; ctx.fillText(h.e,h.x,h.y); }
+  requestAnimationFrame(pvDraw);
+}
+function pvInit(){
+  const cv=$("pv-canvas"); if(!cv) return;
+  const stage=$("pv-stage");
+  stage.addEventListener("mousemove",(e)=>{ const r=cv.getBoundingClientRect();
+    pv.mx=(e.clientX-r.left)*cv.width/r.width; pv.my=(e.clientY-r.top)*cv.height/r.height; });
+  cv.addEventListener("click",(e)=>{ const r=cv.getBoundingClientRect();
+    const x=(e.clientX-r.left)*cv.width/r.width, y=(e.clientY-r.top)*cv.height/r.height;
+    if (Math.abs(x-pv.px)<130 && y>90 && y<345) pvFeed(); });
+  for (const id of ["f-ann-title","f-ann-text","f-act-name","f-lim-note","f-upd-version","f-upd-notes"])
+    $(id).addEventListener("input",pvRenderOverlays);
+  pvRenderControls(); pvDraw();
 }
 $("key-input").addEventListener("keydown", (e)=>{ if(e.key==="Enter") doLogin(); });
 </script>
