@@ -90,6 +90,17 @@ th{color:var(--muted);white-space:nowrap}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
 .checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer;line-height:1.6}
 .checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral)}
+.local-client{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--coral-soft);border:2px solid #F3B79B;border-radius:18px;padding:16px;margin-bottom:16px}
+.local-client .lc-main{flex:1;min-width:260px}.local-client h3{font-size:16px;margin-bottom:5px}
+.local-btn{display:inline-block;text-decoration:none;box-shadow:0 6px 16px rgba(201,79,40,.28)}
+.local-client code{user-select:all;word-break:break-all;background:#fff;border:1px solid var(--border);border-radius:8px;padding:2px 7px;font-size:12px}
+.env-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+@media(max-width:860px){.env-flow{grid-template-columns:1fr}.env-arrow{transform:rotate(90deg);justify-self:center}}
+.env-step{border:2px solid var(--border);border-radius:16px;padding:14px;background:#fff}
+.env-step.test{border-color:#F0C98A;background:var(--cream)}.env-step.prod{border-color:#F3B79B;background:#FFF9F2}
+.env-step h4{font-size:15px;margin-bottom:6px}.env-step p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.env-arrow{align-self:center;font-size:22px;font-weight:900;color:var(--coral)}
+.draft-hint{background:var(--green-soft);border:1.5px dashed #8FC7A6;border-radius:14px;padding:12px 16px;font-size:13.5px;line-height:1.8;margin-top:14px}
 </style>
 </head>
 <body>
@@ -129,6 +140,12 @@ th{color:var(--muted);white-space:nowrap}
 <!-- 总览 -->
 <div class="tab-panel" id="tab-overview">
   <div class="boundary">📌 <b>先分清边界：</b>工作台只管<b>云端下发</b>的内容（云端限定萌宠、公告、活动、开关、更新提示）。<b>卡皮巴拉、板栗、朵朵、小黑猫等内置物种和3D建模在开发版客户端里，不在工作台</b>，这里找不到是正常的。真机体验和建模编辑在你电脑测试应用（<code>D:\Ai\咕噜桌宠3D-测试版客户端\00_单一测试应用\GuluDeskTestApp.exe</code>），工作台发布测试后它自动拉取热更新。</div>
+  <div class="local-client">
+    <div class="lc-main"><h3>🖥️ 真机编辑与确认在本地测试客户端</h3>
+    <p class="muted">工作台只管云端配置发布，不做云端预览。点右侧按钮唤起你电脑上的测试客户端（测试环境），在真机里看效果、改外观参数。</p>
+    <p class="muted" style="margin-top:6px">⚠️ 如果点了没反应（协议还没注册/未唤起），手动打开兜底：<code>D:\Ai\咕噜桌宠3D-测试版客户端\00_单一测试应用\GuluDeskTestApp.exe</code></p></div>
+    <a class="btn primary big local-btn" href="guludesk-test://open?env=test">🖥️ 打开本地测试客户端编辑</a>
+  </div>
   <div class="card"><h3>📍 现在是什么状态？</h3>
     <div class="qa-grid" id="ov-answers" style="margin-top:12px"></div>
     <div class="grid2" style="margin-top:14px">
@@ -136,6 +153,24 @@ th{color:var(--muted);white-space:nowrap}
       <div class="env-card prod"><div class="env-name">🚀 生产环境 · 所有正式用户看到</div><div id="ov-prod"></div></div>
     </div>
     <div class="next-hint" id="next-hint">加载中…</div>
+  </div>
+  <div class="card"><h3>🗺️ 三个环境怎么流转？（开发 → 测试 → 生产）</h3>
+    <p class="card-sub">一句话：<b>建模和程序走发版，云端配置走工作台。</b>两条线别混——工作台里找不到内置物种是正常的，客户端里改的云端参数也要回工作台发布才对用户生效。</p>
+    <div class="env-flow">
+      <div class="env-step"><h4>🛠️ 开发版</h4><p><b>装什么：</b>内置物种（小黑猫、卡皮巴拉、板栗、朵朵等）、3D建模本体、客户端程序与新功能。<br><b>在哪改：</b>开发版客户端/代码里改。<br><b>怎么出去：</b>走<b>客户端发版流程</b>打包新版，<b>不进工作台</b>。</p></div>
+      <div class="env-arrow">→</div>
+      <div class="env-step test"><h4>🧪 测试</h4><p><b>装什么：</b>工作台 <b>test</b> 云端配置 + 你电脑上的本地测试客户端。<br><b>在哪改：</b>工作台编辑，或在测试客户端改完上传草稿回工作台。<br><b>怎么确认：</b>发布到测试后，<b>只有你的测试客户端看到</b>，真机亲眼确认；确认<b>不等于</b>自动上生产。</p></div>
+      <div class="env-arrow">→</div>
+      <div class="env-step prod"><h4>🚀 生产</h4><p><b>装什么：</b>已提升的云端配置（不是整个客户端程序）。<br><b>怎么进来：</b>测试确认后在工作台点「提升生产」（二次确认）。<br><b>用户怎么收到：</b>正式用户客户端自动拉取，约1分钟陆续生效；发错可回滚配置。</p></div>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>边界</th><th>✅ 能上传云端草稿（工作台管）</th><th>🚫 不能靠云端草稿（走发版）</th></tr></thead>
+      <tbody>
+        <tr><td><b>内容</b></td><td>云端限定萌宠的外观参数、公告、活动、限定款说明、功能开关、版本更新提示</td><td>内置物种与3D建模本体（网格/贴图）、客户端程序与新功能代码</td></tr>
+        <tr><td><b>流转</b></td><td>编辑/客户端上传草稿 → 工作台看 diff → 生成版本 → 发布测试 → 真机确认 → 提升生产 → 用户自动收到</td><td>开发版改好 → 打包发新版客户端 → 用户更新客户端后才有</td></tr>
+        <tr><td><b>回滚</b></td><td>工作台一键回滚到旧版配置</td><td>配置回滚退不回客户端程序，程序问题要发修复版</td></tr>
+      </tbody>
+    </table></div>
   </div>
   <div class="card"><h3>⚡ 快捷开始</h3>
     <p class="card-sub">改配置最安全的做法：在当前版本基础上改。先载入一份，再去对应页签编辑，最后到「🚀 发布」页生成版本。</p>
@@ -147,6 +182,7 @@ th{color:var(--muted);white-space:nowrap}
       <button class="btn" onclick="saveDraft().then(()=>{dirty=false;renderStatusBar();})">💾 存草稿</button>
     </div>
     <p class="muted" id="editor-base" style="margin-top:10px"></p>
+    <div class="draft-hint">📥 <b>从本地测试客户端改的？</b>客户端上传草稿后，回到这里点「载入上次草稿」，再去「🚀 发布」页点「👀 看改了什么」看 diff，确认无误后「生成新版本」——<b>上传草稿不会自动生成版本、更不会自动发布</b>，生成与发布都要你在这里手动确认。</div>
     <div id="editor-msg"></div>
   </div>
   <div class="card"><h3>🧭 发布流程（照着走）</h3>
@@ -245,6 +281,13 @@ th{color:var(--muted);white-space:nowrap}
 
 <!-- 发布 -->
 <div class="tab-panel hidden" id="tab-publish">
+  <div class="local-client">
+    <div class="lc-main"><h3>🖥️ 真机编辑与确认在本地测试客户端</h3>
+    <p class="muted">工作台只管云端配置发布，不做云端预览。点右侧按钮唤起你电脑上的测试客户端（测试环境），在真机里看效果、改外观参数。</p>
+    <p class="muted" style="margin-top:6px">⚠️ 如果点了没反应（协议还没注册/未唤起），手动打开兜底：<code>D:\Ai\咕噜桌宠3D-测试版客户端\00_单一测试应用\GuluDeskTestApp.exe</code></p></div>
+    <a class="btn primary big local-btn" href="guludesk-test://open?env=test">🖥️ 打开本地测试客户端编辑</a>
+  </div>
+  <div class="draft-hint" style="margin:0 0 16px">📥 <b>草稿在这里收口：</b>本地测试客户端上传草稿后，先回总览点「载入上次草稿」，再在本页点「👀 看改了什么（和生产对比）」看 diff，确认后「✅ 生成新版本」，然后依次发布测试 → 真机确认 → 提升生产。上传草稿本身不生成版本、不影响任何用户。</div>
   <div class="card"><h3>🚀 生成版本并发布</h3>
     <p class="card-sub">先看改了什么，确认后生成版本（不影响任何用户），再在下方列表依次点「发布测试→真机确认→提升生产」。</p>
     <label class="f">这一版备注 <span class="tip">（给自己认版本）</span></label>
