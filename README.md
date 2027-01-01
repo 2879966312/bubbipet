@@ -166,3 +166,6 @@ GuluDesk 采用独立设计与实现的技术方案，使用 Rust、Direct3D 11 
 <div align="center">
   <sub>如果这只 3.45 MB 的 3D 小猫治愈了你的桌面，欢迎右上角点一颗 ⭐ <b>Star</b> 支持持续更新！</sub>
 </div>
+
+> 皮肤包兼容：已发布的 `.bubbipet` 文件继续保留；新的 `.guludesk` 扩展名已在客户端源码中支持，尚需构建验证与发布。
+
