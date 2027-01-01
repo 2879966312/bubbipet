@@ -370,6 +370,7 @@ async function refreshAll(){
   state.prodConfig = state.testConfig = null;
   if (ov.pointers.prod) try { state.prodConfig = (await api(`/api/admin/version-content?version=${ov.pointers.prod.version}&source=prod`)).envelope.config; } catch {}
   if (ov.pointers.test) try { state.testConfig = (await api(`/api/admin/version-content?version=${ov.pointers.test.version}&source=test`)).envelope.config; } catch {}
+  renderOverview();
 }
 
 const STATUS = {draft:["已生成，未发布","gray"], test_published:["已发测试，等你确认","amber"], test_passed:["你已确认，可上生产","green"], prod_published:["已上生产","green"], creating:["创建中","amber"], failed:["创建失败","gray"]};
@@ -456,7 +457,7 @@ function fillEditor(config, baseLabel){
   state.editorBase = baseLabel;
   $("editor-base").innerHTML = baseLabel ? `📌 当前编辑内容来自：<b>${esc(baseLabel)}</b>（改动还没发布，不影响任何用户）` : "";
   $("diff-box").classList.add("hidden");
-  syncToggles(); renderPresetCards(); renderFeatureToggles();
+  syncToggles(); renderPresetCards(); renderFeatureToggles(); dirty=false; renderStatusBar(); renderOverview();
 }
 function parsePresets(){
   let arr;
