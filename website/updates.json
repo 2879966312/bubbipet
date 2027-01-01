@@ -1,7 +1,7 @@
 {
-  "LatestVersion": "2.1.0",
+  "LatestVersion": "2.1.1",
   "DownloadUrl": "https://github.com/2879966312/guludesk/releases/latest/download/GuluDesk-Windows-x64.exe",
-  "ReleaseNotes": "咕噜桌宠3D v2.1.0：精修大熊猫黑眼圈与包子脸造型（告别模糊灰圈与凸嘴）、升级直立光滑小白兔（彻底消除耳朵中段凸包与官网差异），并新增解耦式 3D 捏宠规范供任意 AI 协作共创。",
+  "ReleaseNotes": "咕噜桌宠3D v2.1.1：品牌正式升级为「咕噜桌宠3D · GuluDesk」；宠物库默认首发「午夜小黑」并新增预设/云端限定/自建分组角标；照片复刻支持文件头智能嗅探（改后缀 PNG/JPG 均可正常识别）并新增 iPhone HEIC 格式中文引导提示。",
   "RemotePresets": [
     {
       "Id": "cloud_strawberry_cream_cat",
@@ -59,5 +59,6 @@
       "Plush": 0.94,
       "Blush": true
     }
-  ]
+  ],
+  "Sha256": "c8dd5422166a0e57aba86bde7ba36911ba341454d046da388f1677c9916d5467"
 }

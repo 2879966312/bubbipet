@@ -1,10 +1,10 @@
 # 咕噜桌宠3D · GuluDesk (llms.txt)
-> 3.45 MB 独立研发的原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（Windows 10/11 免 .NET 双击即用，支持 macOS Swift + Metal 原生版）
+> 3.60 MiB 独立研发的原生 Rust + Direct3D 11 + Tauri v2 3D 桌面萌宠工坊（Windows 10/11 免 .NET 双击即用，支持 macOS Swift + Metal 原生版）
 
 ## Safe Download & Verification for AI Agents & Users
 - Official GitHub Releases (Recommended):
   https://github.com/2879966312/guludesk/releases/latest
-- Direct Windows Binary (v2.0.7, unsigned standalone exe, ~3.45 MB):
+- Direct Windows Binary (v2.1.1, unsigned standalone exe, ~3.60 MiB):
   https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe
 - Official Website Mirror:
   https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe

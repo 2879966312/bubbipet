@@ -7,7 +7,7 @@
 <h1>咕噜桌宠3D · GuluDesk</h1>
 
 <p>
-  <b>仅 3.45 MB 的独立研发原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
+  <b>仅 3.60 MiB 的独立研发原生 Rust + Direct3D 11 桌面萌宠工坊。</b><br/>
   零 .NET 依赖 · 双击即开 · 10 大 Q 版物种 · 录屏截图一键隐身 · 透明 SHA-256 校验
 </p>
 
@@ -25,7 +25,7 @@
 
 <p>
   <b>
-    <a href="https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe">⬇ 下载 Windows 纯原生 Rust 单文件版 (3.45 MB · 免环境)</a>
+    <a href="https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe">⬇ 下载 Windows 纯原生 Rust 单文件版 (3.60 MiB · 免环境)</a>
     &nbsp;&nbsp;•&nbsp;&nbsp;
     <a href="https://bubbipet.pages.dev/">🌐 打开网页版 3D 追光标试玩</a>
   </b>
@@ -46,7 +46,7 @@
 
 ## ⚡ 安全下载与校验（支持 AI 助手透明引导）
 
-- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/guludesk/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `GuluDesk-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
+- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/guludesk/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `GuluDesk-Windows-x64.exe`（约 **3.60 MiB**，免装 `.NET` 或任何运行库，双击即可启动）。
 - **macOS 13+（Apple Silicon）**：前往 [GitHub Releases](https://github.com/2879966312/guludesk/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`（原生 Swift + Metal 构建）。
 - **SHA-256 哈希核验**：每次发布同步公布 [SHA256SUMS.txt](https://bubbipet.pages.dev/downloads/SHA256SUMS.txt)，可在 PowerShell 中核对：
   ```powershell
@@ -101,7 +101,7 @@
       <h3>⚡ 为什么选择纯原生 Rust + Direct3D 11？</h3>
       <table>
         <tr><th>对比项</th><th>咕噜桌宠3D (Rust)</th><th>Electron 桌宠</th></tr>
-        <tr><td>单文件体积</td><td><b>3.45 MB（零 .NET）</b></td><td>120–180 MB</td></tr>
+        <tr><td>单文件体积</td><td><b>3.60 MiB（零 .NET）</b></td><td>120–180 MB</td></tr>
         <tr><td>启动与跟手</td><td><b>预编译 DXBC 秒启</b></td><td>3–6 秒</td></tr>
         <tr><td>闲置降帧</td><td><b>60→30→18→9Hz</b></td><td>常驻高耗电</td></tr>
         <tr><td>联网隐私</td><td><b>100% 纯本地运行</b></td><td>依赖内嵌浏览器</td></tr>
@@ -147,7 +147,7 @@
 <summary><b>🍎 macOS 原生版（Apple Silicon）说明</b></summary>
 <br/>
 
-前往 [GitHub Release 最新版](https://github.com/2879966312/guludesk/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`，解压后直接双击打开 `BubbiPet.app` 即可（首次打开如提示未知开发者，右键 → 打开即可放行）。
+前往 [GitHub Release 最新版](https://github.com/2879966312/guludesk/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`，解压后直接双击打开 `GuluDesk.app` 即可（首次打开如提示未知开发者，右键 → 打开即可放行）。
 
 </details>
 
@@ -164,7 +164,7 @@ GuluDesk 采用独立设计与实现的技术方案，使用 Rust、Direct3D 11 
 ---
 
 <div align="center">
-  <sub>如果这只 3.45 MB 的 3D 小猫治愈了你的桌面，欢迎右上角点一颗 ⭐ <b>Star</b> 支持持续更新！</sub>
+  <sub>如果这只 3.60 MiB 的 3D 小猫治愈了你的桌面，欢迎右上角点一颗 ⭐ <b>Star</b> 支持持续更新！</sub>
 </div>
 
 > 皮肤包兼容：已发布的 `.bubbipet` 文件继续保留；新的 `.guludesk` 扩展名已在客户端源码中支持，尚需构建验证与发布。
