@@ -236,7 +236,7 @@
           <h3 style="margin:0 0 8px;font-size:24px;color:var(--stage);font-weight:900;" data-en="Bring your own cat to the desktop">把家里的它带到桌面上</h3>
           <p style="margin:0 0 14px;font-size:14px;opacity:.8;" data-en="We sample fur and eye colors here on your device. Your photo stays private. Save the skin and drag it into the Windows app.">照片只在当前设备上取色，不会上传。预览满意后，保存皮肤包，拖进 Windows 版就能用。</p>
           <div class="drop-area" id="photo-drop" onclick="document.getElementById('photo-input').click()">
-            <input type="file" id="photo-input" accept="image/*,.bubbipet,.json" style="display:none" />
+            <input type="file" id="photo-input" accept="image/*,.guludesk,.bubbipet,.json" style="display:none" />
             <strong style="font-size:14.5px;" data-en="Choose a photo or skin file, or drop it here">点这里选照片或皮肤包，也可以直接拖进来</strong>
           </div>
           <div class="swatches" id="photo-swatches"></div>
@@ -815,7 +815,7 @@
       const lower = (file.name || "").toLowerCase();
       // Recognize older JSON skin packages by content when dropped onto the page.
       const jsonSkin = !file.type.startsWith("image/") && /^\s*\{/.test(await file.slice(0, 128).text());
-      if (lower.endsWith(".bubbipet") || lower.endsWith(".json") || jsonSkin) {
+      if (lower.endsWith(".guludesk") || lower.endsWith(".bubbipet") || lower.endsWith(".json") || jsonSkin) {
         const rd = new FileReader();
         rd.onload = () => {
           try {
@@ -1138,7 +1138,7 @@
         };
         window.bubbiTrack("page_view", location.hash || "/");
         document.addEventListener("click", function (e) {
-          const a = e.target.closest("a[download], a[href*='BubbiPet-Windows'], a[href*='releases/latest']");
+          const a = e.target.closest("a[download], a[href*='GuluDesk-Windows'], a[href*='BubbiPet-Windows'], a[href*='releases/latest']");
           if (a) { window.bubbiTrack("download_click", a.getAttribute("download") || a.textContent.trim().slice(0, 40)); return; }
           const card = e.target.closest("#skin-wall .skin-card");
           if (card) {
