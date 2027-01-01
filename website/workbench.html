@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>咕噜桌宠3D · 运营工作台</title>
+<!-- 无外部 CDN 依赖：样式与脚本全部内嵌，与官网 admin.html 同色系。需与 /api/admin/* 部署在同一 Pages 项目。 -->
+<style>
+  :root{--bg:#F6F2EA;--card:#fff;--ink:#201B17;--muted:#7A7169;--coral:#E86A42;--coral-soft:#FFF1EA;--border:#E8E0D6;--green:#1E8E4F;--amber:#B7791F;--red:#D93025}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .brand{font-size:20px;font-weight:900}
+  .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(32,27,23,.04);margin-bottom:16px}
+  h3{font-size:15px;font-weight:800;margin-bottom:12px}
+  .btn{border:1px solid var(--border);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn:hover{border-color:var(--coral)}
+  .btn.primary{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn.small{padding:4px 10px;font-size:12px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .env-card{border:1.5px solid var(--border);border-radius:14px;padding:14px}
+  .env-card.prod{border-color:#F3B79B;background:#FFF9F5}
+  .env-name{font-size:13px;font-weight:800;color:var(--muted)}
+  .env-ver{font-size:30px;font-weight:900;margin:4px 0}
+  .env-meta{font-size:12px;color:var(--muted);line-height:1.7;word-break:break-all}
+  label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+  input[type=text],input[type=password],input[type=url],textarea,select{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:1}
+  .switch{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer}
+  .switch input{width:18px;height:18px;accent-color:var(--coral)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #F1EAE0;vertical-align:top}
+  th{color:var(--muted);font-weight:700;white-space:nowrap}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--coral-soft);color:var(--coral);white-space:nowrap}
+  .pill.green{background:#E6F4EC;color:var(--green)}
+  .pill.amber{background:#FFF3D6;color:var(--amber)}
+  .pill.gray{background:#F0ECE6;color:var(--muted)}
+  .mono{font-family:Consolas,monospace;font-size:11.5px}
+  .muted{color:var(--muted);font-size:12.5px;line-height:1.7}
+  .warn{background:#FFF7E8;border:1.5px solid #F4C46A;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+  .err{color:var(--red);font-size:12.5px;margin-top:8px;white-space:pre-wrap}
+  .ok-msg{color:var(--green);font-size:12.5px;margin-top:8px}
+  .hidden{display:none!important}
+  .gate{max-width:400px;margin:80px auto;text-align:center}
+  .modal-bg{position:fixed;inset:0;background:rgba(32,27,23,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px}
+  .modal h3{font-size:17px}
+  .diff-old{color:var(--red);text-decoration:line-through;word-break:break-all}
+  .diff-new{color:var(--green);font-weight:700;word-break:break-all}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div id="login-view" class="card gate">
+  <div style="font-size:34px">🐱</div>
+  <h2 style="margin:8px 0 4px">咕噜桌宠3D 运营工作台</h2>
+  <p class="muted">已通过 Cloudflare Access 登录可直接进入；<br>未启用 Access 时输入管理密钥（仅存本标签页会话）。</p>
+  <input id="key-input" type="password" placeholder="管理密钥（Access 已登录可留空）" style="margin:16px 0 10px" />
+  <button class="btn primary" style="width:100%;padding:11px" onclick="doLogin()">进入工作台</button>
+  <div id="login-err" class="err"></div>
+</div>
+
+<div id="main-view" class="wrap hidden">
+  <div class="top">
+    <div class="brand">🐱 咕噜桌宠3D · 运营工作台
+      <small id="actor-line">配置编辑 → 发布测试 → 验收标记通过 → 提升生产（可回滚）。测试与生产真隔离，服务端强制两步。</small>
+    </div>
+    <div class="row" style="flex:0">
+      <button class="btn" onclick="refreshAll()">🔄 刷新</button>
+      <button class="btn" onclick="doLogout()">退出</button>
+    </div>
+  </div>
+
+  <div id="bind-warn" class="warn hidden"></div>
+
+  <!-- 总览 -->
+  <div class="card">
+    <h3>📊 总览（双环境当前版本）</h3>
+    <div class="grid2">
+      <div class="env-card"><div class="env-name">🧪 测试环境（测试客户端拉取）</div><div id="ov-test"></div></div>
+      <div class="env-card prod"><div class="env-name">🚀 生产环境（正式客户端拉取，改动需二次确认）</div><div id="ov-prod"></div></div>
+    </div>
+    <p class="muted" style="margin-top:10px">发布后全球生效可能有短暂延迟（KV 传播 + 生产缓存约 1 分钟），界面显示「已提交发布 + 版本号」，以客户端拉到的版本号为准。</p>
+  </div>
+
+  <!-- 配置编辑 -->
+  <div class="card">
+    <h3>✏️ 配置编辑</h3>
+    <div class="row">
+      <button class="btn small" onclick="loadIntoEditor('prod')">载入生产当前版</button>
+      <button class="btn small" onclick="loadIntoEditor('test')">载入测试当前版</button>
+      <button class="btn small" onclick="loadDraft()">载入草稿</button>
+      <button class="btn small" onclick="saveDraft()">💾 保存草稿</button>
+      <span class="muted" id="editor-base"></span>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label class="switch"><input type="checkbox" id="f-ann-enabled"> 公告开关</label>
+        <label class="f">公告标题</label><input type="text" id="f-ann-title" maxlength="80">
+        <label class="f">公告正文</label><textarea id="f-ann-text" rows="3" maxlength="500"></textarea>
+        <label class="f">公告链接（https，可空）</label><input type="url" id="f-ann-url" placeholder="https://…">
+        <label class="switch"><input type="checkbox" id="f-act-enabled"> 活动开关</label>
+        <label class="f">活动名称</label><input type="text" id="f-act-name" maxlength="80">
+        <div class="row">
+          <div><label class="f">活动开始（ISO，可空）</label><input type="text" id="f-act-start" placeholder="2027-01-02T00:00:00+08:00"></div>
+          <div><label class="f">活动结束（ISO，可空）</label><input type="text" id="f-act-end" placeholder="2027-01-09T00:00:00+08:00"></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="f-lim-enabled"> 限定款开关</label>
+        <label class="f">限定说明</label><input type="text" id="f-lim-note" maxlength="200">
+      </div>
+      <div>
+        <label class="f">客户端最新版本（x.y.z，可空）</label><input type="text" id="f-upd-version" placeholder="2.1.0">
+        <label class="f">下载地址（https）</label><input type="url" id="f-upd-url">
+        <label class="f">更新说明</label><textarea id="f-upd-notes" rows="3" maxlength="2000"></textarea>
+        <label class="f">安装包 SHA-256（64 位十六进制，可空）</label><input type="text" id="f-upd-sha" class="mono">
+        <label class="f">功能开关 features（JSON 对象，值须为布尔）</label>
+        <textarea id="f-features" rows="3" spellcheck="false">{}</textarea>
+      </div>
+    </div>
+
+    <label class="f">云端限定预设 presets（JSON 数组，字段同现有 updates.json 的 RemotePresets）</label>
+    <textarea id="f-presets" rows="10" spellcheck="false">[]</textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn small" onclick="validatePresets(true)">校验预设 JSON</button>
+      <button class="btn small" onclick="formatPresets()">格式化</button>
+      <span id="presets-msg" class="muted"></span>
+    </div>
+
+    <label class="f">版本备注（给自己看的，如「春节活动+卡皮巴拉限定」）</label>
+    <input type="text" id="f-note" maxlength="200">
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="previewDiff()">👀 变更预览（与生产对比）</button>
+      <button class="btn primary" onclick="createVersion()">生成新版本（不可变）</button>
+    </div>
+    <div id="editor-msg"></div>
+    <div id="diff-box" class="hidden" style="margin-top:14px"></div>
+  </div>
+
+  <!-- 发布中心 -->
+  <div class="card">
+    <h3>🚀 发布中心（版本列表）</h3>
+    <p class="muted" style="margin-bottom:10px">流程：生成新版本 → 发布到测试 → 在测试客户端验收 → 标记测试通过 → 提升生产。回滚 = 指针指回旧版本，同样留操作记录。</p>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>版本</th><th>状态</th><th>备注 / 摘要</th><th>创建</th><th>测试通过</th><th>操作</th></tr></thead>
+      <tbody id="versions-body"><tr><td colspan="6" class="muted">加载中…</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <!-- 操作记录 -->
+  <div class="card">
+    <h3>🧾 操作记录</h3>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>时间</th><th>操作</th><th>环境</th><th>版本</th><th>操作者</th><th>结果</th><th>详情</th></tr></thead>
+      <tbody id="ops-body"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
+    </table></div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime = (ms) => ms ? new Date(ms).toLocaleString("zh-CN", {hour12:false}) : "—";
+const shortDigest = (d) => d ? d.slice(0,12) + "…" : "—";
+let state = { overview:null, versions:[], pointers:{test:null,prod:null}, prodConfig:null, testConfig:null, editorBase:null };
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.remove("hidden"); setTimeout(()=>t.classList.add("hidden"), 3600); }
+async function api(path, opts={}){
+  const headers = {"content-type":"application/json"};
+  const key = sessionStorage.getItem("wb_admin_key");
+  if (key) headers["x-admin-key"] = key;
+  const res = await fetch(path, {method: opts.method||"GET", headers, credentials:"same-origin",
+    body: opts.body===undefined ? undefined : JSON.stringify(opts.body)});
+  let data = {};
+  try { data = await res.json(); } catch {}
+  if (!res.ok || data.ok === false) {
+    const detail = Array.isArray(data.details) ? "\n" + data.details.join("\n") : "";
+    throw new Error((data.message || ("请求失败 HTTP " + res.status)) + detail);
+  }
+  return data;
+}
+
+async function doLogin(){
+  const key = $("key-input").value.trim();
+  if (key) sessionStorage.setItem("wb_admin_key", key); else sessionStorage.removeItem("wb_admin_key");
+  $("login-err").textContent = "";
+  try {
+    await refreshAll();
+    $("login-view").classList.add("hidden");
+    $("main-view").classList.remove("hidden");
+  } catch(e){ $("login-err").textContent = e.message; }
+}
+function doLogout(){ sessionStorage.removeItem("wb_admin_key"); location.reload(); }
+
+function envCard(p, emptyText){
+  if (!p) return `<div class="env-ver">未发布</div><div class="env-meta">${esc(emptyText)}</div>`;
+  return `<div class="env-ver">v${p.version}</div>
+    <div class="env-meta">摘要 <span class="mono">${esc(shortDigest(p.digest))}</span><br>
+    发布时间 ${fmtTime(p.updated_at)} · 操作者 ${esc(p.updated_by)}<br>
+    上一版本 ${p.previous_version ? "v"+p.previous_version : "—"}</div>`;
+}
+
+async function refreshAll(){
+  const [ov, vs, ops] = await Promise.all([
+    api("/api/admin/overview"), api("/api/admin/versions?limit=50"), api("/api/admin/operations?limit=50"),
+  ]);
+  state.overview = ov; state.versions = vs.versions; state.pointers = ov.pointers;
+  $("actor-line").textContent = `当前操作者：${ov.actor}（${ov.authMethod}）· 配置编辑 → 发布测试 → 验收标记通过 → 提升生产（可回滚）`;
+  $("ov-test").innerHTML = envCard(ov.pointers.test, "生成新版本后点「发布到测试」");
+  $("ov-prod").innerHTML = envCard(ov.pointers.prod, "测试验收通过后才能提升到这里");
+  const b = ov.bindings || {};
+  const missing = ["DB","CONFIG_TEST","CONFIG_PROD"].filter(k=>!b[k]);
+  if (missing.length){
+    $("bind-warn").classList.remove("hidden");
+    $("bind-warn").innerHTML = `⚙️ 服务端绑定未配齐：<b>${esc(missing.join("、"))}</b>。按部署清单在 Cloudflare 控制台新建 KV 双命名空间并绑定后刷新。Access ${b.accessConfigured?"已启用":"未启用（当前靠管理密钥兜底）"}。`;
+  } else $("bind-warn").classList.add("hidden");
+  renderVersions(); renderOps(ops.operations);
+  // 缓存双环境当前配置供 diff / 载入编辑（没有则置空，不阻塞页面）
+  state.prodConfig = state.testConfig = null;
+  if (ov.pointers.prod) try { state.prodConfig = (await api(`/api/admin/version-content?version=${ov.pointers.prod.version}&source=prod`)).envelope.config; } catch {}
+  if (ov.pointers.test) try { state.testConfig = (await api(`/api/admin/version-content?version=${ov.pointers.test.version}&source=test`)).envelope.config; } catch {}
+}
+
+const STATUS = {draft:["草稿版本","gray"], test_published:["已发测试","amber"], test_passed:["测试通过","green"], prod_published:["已上生产","green"], creating:["创建中","amber"], failed:["创建失败","gray"]};
+function renderVersions(){
+  const tb = $("versions-body");
+  if (!state.versions.length){ tb.innerHTML = `<tr><td colspan="6" class="muted">还没有版本。在上方编辑配置后点「生成新版本」。</td></tr>`; return; }
+  tb.innerHTML = state.versions.map(v=>{
+    const [label, cls] = STATUS[v.status] || [v.status,"gray"];
+    const badges = (v.isTestCurrent?` <span class="pill amber">测试当前</span>`:"") + (v.isProdCurrent?` <span class="pill">生产当前</span>`:"");
+    const canPromote = v.isTestCurrent && v.test_passed_digest === v.digest && !v.isProdCurrent;
+    return `<tr>
+      <td><b>v${v.version}</b>${badges}<br><span class="mono muted">${esc(shortDigest(v.digest))}</span></td>
+      <td><span class="pill ${cls}">${esc(label)}</span></td>
+      <td>${esc(v.note||"—")}<br><span class="muted">预设 ${v.summary?.presetCount ?? 0} 个 · 公告${v.summary?.announcementEnabled?"开":"关"} · 活动${v.summary?.activityEnabled?"开":"关"} · 限定${v.summary?.limitedEnabled?"开":"关"}</span></td>
+      <td>${fmtTime(v.created_at)}<br><span class="muted">${esc(v.created_by)}</span></td>
+      <td>${v.test_passed_at ? fmtTime(v.test_passed_at)+"<br><span class='muted'>"+esc(v.test_passed_by||"")+"</span>" : "—"}</td>
+      <td><div class="actions">
+        <button class="btn small" onclick="loadVersion(${v.version})">载入编辑</button>
+        ${v.isTestCurrent?"":`<button class="btn small" onclick="publishTest(${v.version})">发布到测试</button>`}
+        ${v.isTestCurrent && v.test_passed_digest!==v.digest?`<button class="btn small" onclick="markPassed(${v.version},'${v.digest}')">✔ 标记测试通过</button>`:""}
+        ${canPromote?`<button class="btn small primary" onclick="confirmPromote(${v.version},'${v.digest}')">🚀 提升生产</button>`:""}
+        ${!v.isProdCurrent && v.prod_published_at?`<button class="btn small" onclick="confirmRollbackProd(${v.version},'${v.digest}')">回滚生产到此版</button>`:""}
+        ${!v.isTestCurrent && v.test_published_at?`<button class="btn small" onclick="rollbackTest(${v.version})">回滚测试到此版</button>`:""}
+      </div></td></tr>`;
+  }).join("");
+}
+const ACTION = {create_version:"生成版本", publish_test:"发布测试", test_passed:"标记测试通过", promote_prod:"提升生产", rollback:"回滚"};
+const RESULT = {completed:["成功","green"], rejected:["被拦截","amber"], failed:["失败","gray"], pending:["进行中","amber"]};
+function renderOps(ops){
+  const tb = $("ops-body");
+  if (!ops.length){ tb.innerHTML = `<tr><td colspan="7" class="muted">暂无操作记录。</td></tr>`; return; }
+  tb.innerHTML = ops.map(o=>{
+    const [rl, rc] = RESULT[o.result] || [o.result,"gray"];
+    const detail = o.detail?.message || o.detail?.reason || (o.previous_version?`上一版本 v${o.previous_version}`:"");
+    return `<tr><td>${fmtTime(o.ts)}</td><td>${esc(ACTION[o.action]||o.action)}</td><td>${esc(o.env||"—")}</td>
+      <td>${o.version?("v"+o.version):"—"}<br><span class="mono muted">${esc(shortDigest(o.digest))}</span></td>
+      <td>${esc(o.actor)}<br><span class="muted">${esc(o.auth_method)}</span></td>
+      <td><span class="pill ${rc}">${rl}</span></td><td class="muted">${esc(detail)}</td></tr>`;
+  }).join("");
+}
+
+// ---------- 编辑器 ----------
+function fillEditor(config, baseLabel){
+  const c = config || {};
+  $("f-ann-enabled").checked = !!c.announcement?.enabled;
+  $("f-ann-title").value = c.announcement?.title || "";
+  $("f-ann-text").value = c.announcement?.text || "";
+  $("f-ann-url").value = c.announcement?.url || "";
+  $("f-act-enabled").checked = !!c.activity?.enabled;
+  $("f-act-name").value = c.activity?.name || "";
+  $("f-act-start").value = c.activity?.startsAt || "";
+  $("f-act-end").value = c.activity?.endsAt || "";
+  $("f-lim-enabled").checked = !!c.limited?.enabled;
+  $("f-lim-note").value = c.limited?.note || "";
+  $("f-upd-version").value = c.update?.latestVersion || "";
+  $("f-upd-url").value = c.update?.downloadUrl || "";
+  $("f-upd-notes").value = c.update?.releaseNotes || "";
+  $("f-upd-sha").value = c.update?.sha256 || "";
+  $("f-features").value = JSON.stringify(c.features || {}, null, 2);
+  $("f-presets").value = JSON.stringify(c.presets || [], null, 2);
+  state.editorBase = baseLabel;
+  $("editor-base").textContent = baseLabel ? `编辑基准：${baseLabel}` : "";
+  $("diff-box").classList.add("hidden");
+}
+function parsePresets(){
+  let arr;
+  try { arr = JSON.parse($("f-presets").value || "[]"); }
+  catch(e){ throw new Error("预设 JSON 解析失败：" + e.message); }
+  if (!Array.isArray(arr)) throw new Error("预设必须是 JSON 数组");
+  const ids = new Set();
+  arr.forEach((p,i)=>{
+    if (!p || typeof p!=="object") throw new Error(`presets[${i}] 必须是对象`);
+    if (!p.Id || ids.has(p.Id)) throw new Error(`presets[${i}].Id 缺失或重复：${p.Id||""}`);
+    ids.add(p.Id);
+    if (!p.Name) throw new Error(`presets[${i}].Name 缺失`);
+    if (!Number.isInteger(p.Species)) throw new Error(`presets[${i}].Species 须为整数`);
+  });
+  return arr;
+}
+function validatePresets(showOk){
+  try { const a = parsePresets(); $("presets-msg").textContent = `✔ 预设校验通过，共 ${a.length} 个`; $("presets-msg").style.color="var(--green)"; return a; }
+  catch(e){ $("presets-msg").textContent = "✖ " + e.message; $("presets-msg").style.color="var(--red)"; if(showOk) toast(e.message); throw e; }
+}
+function formatPresets(){ try { $("f-presets").value = JSON.stringify(parsePresets(), null, 2); } catch(e){ toast(e.message); } }
+function collectConfig(){
+  let features;
+  try { features = JSON.parse($("f-features").value || "{}"); }
+  catch(e){ throw new Error("features JSON 解析失败：" + e.message); }
+  return {
+    schemaVersion: 1,
+    announcement: {enabled:$("f-ann-enabled").checked, title:$("f-ann-title").value.trim(), text:$("f-ann-text").value.trim(), url:$("f-ann-url").value.trim()},
+    activity: {enabled:$("f-act-enabled").checked, name:$("f-act-name").value.trim(), startsAt:$("f-act-start").value.trim(), endsAt:$("f-act-end").value.trim()},
+    limited: {enabled:$("f-lim-enabled").checked, note:$("f-lim-note").value.trim()},
+    update: {latestVersion:$("f-upd-version").value.trim(), downloadUrl:$("f-upd-url").value.trim(), releaseNotes:$("f-upd-notes").value.trim(), sha256:$("f-upd-sha").value.trim()},
+    presets: validatePresets(false),
+    features,
+  };
+}
+function editorMsg(text, ok){
+  $("editor-msg").innerHTML = `<div class="${ok?"ok-msg":"err"}">${esc(text)}</div>`;
+}
+async function loadIntoEditor(envName){
+  const cfg = envName==="prod" ? state.prodConfig : state.testConfig;
+  const p = state.pointers[envName];
+  if (!cfg || !p){ toast(`${envName==="prod"?"生产":"测试"}环境还没有已发布版本可载入`); return; }
+  fillEditor(cfg, `${envName==="prod"?"生产":"测试"} v${p.version}`);
+  toast(`已载入${envName==="prod"?"生产":"测试"} v${p.version} 到编辑器`);
+}
+async function loadVersion(version){
+  try {
+    const src = state.versions.find(v=>v.version===version)?.prod_published_at ? "prod" : "test";
+    const env = (await api(`/api/admin/version-content?version=${version}&source=${src}`)).envelope;
+    fillEditor(env.config, `v${version}`);
+    $("f-note").value = env.note || "";
+    window.scrollTo({top:0, behavior:"smooth"});
+  } catch(e){ toast(e.message); }
+}
+async function loadDraft(){
+  try {
+    const d = (await api("/api/admin/draft")).draft;
+    if (!d){ toast("没有已保存的草稿"); return; }
+    fillEditor(d.config, `草稿（${fmtTime(d.updatedAt)} 保存）`);
+  } catch(e){ toast(e.message); }
+}
+async function saveDraft(){
+  try {
+    await api("/api/admin/draft", {method:"PUT", body:{config:collectConfig(), baseVersion: state.pointers.test?.version ?? null}});
+    editorMsg("草稿已保存（不影响任何环境）。", true);
+  } catch(e){ editorMsg(e.message, false); }
+}
+async function createVersion(){
+  try {
+    const r = await api("/api/admin/versions", {method:"POST", body:{config:collectConfig(), note:$("f-note").value.trim()}});
+    editorMsg(`已生成新版本 v${r.version}（摘要 ${shortDigest(r.digest)}）。下一步：在发布中心点「发布到测试」，验收后再提升生产。`, true);
+    await refreshAll();
+  } catch(e){ editorMsg(e.message, false); }
+}
+
+// ---------- diff 预览 ----------
+function flatten(obj, prefix, out){
+  for (const [k,v] of Object.entries(obj||{})){
+    const path = prefix ? prefix+"."+k : k;
+    if (v && typeof v==="object" && !Array.isArray(v)) flatten(v, path, out);
+    else if (k!=="presets") out[path] = v;
+  }
+  return out;
+}
+function diffRows(oldCfg, newCfg){
+  const a = flatten(oldCfg||{}, "", {}), b = flatten(newCfg||{}, "", {});
+  const rows = [];
+  for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()){
+    if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) rows.push([k, a[k], b[k]]);
+  }
+  const oldP = new Map((oldCfg?.presets||[]).map(p=>[p.Id,p])), newP = new Map((newCfg?.presets||[]).map(p=>[p.Id,p]));
+  for (const id of newP.keys()) if (!oldP.has(id)) rows.push([`presets 新增`, "—", id]);
+  for (const id of oldP.keys()) if (!newP.has(id)) rows.push([`presets 删除`, id, "—"]);
+  for (const [id,p] of newP) if (oldP.has(id) && JSON.stringify(oldP.get(id))!==JSON.stringify(p)) rows.push([`presets 修改`, id, id+"（参数变化）"]);
+  return rows;
+}
+function previewDiff(){
+  try {
+    const rows = diffRows(state.prodConfig, collectConfig());
+    const box = $("diff-box");
+    box.classList.remove("hidden");
+    if (!rows.length){ box.innerHTML = `<p class="muted">与生产当前版${state.pointers.prod?(" v"+state.pointers.prod.version):"（未发布）"}相比没有变化。</p>`; return; }
+    box.innerHTML = `<h3>👀 变更预览（生产${state.pointers.prod?(" v"+state.pointers.prod.version):"未发布"} → 编辑器内容）</h3>
+      <table><thead><tr><th>字段</th><th>生产现值</th><th>新值</th></tr></thead><tbody>${
+      rows.map(([k,o,n])=>`<tr><td class="mono">${esc(k)}</td><td class="diff-old">${esc(o===undefined?"（无）":JSON.stringify(o))}</td><td class="diff-new">${esc(n===undefined?"（无）":JSON.stringify(n))}</td></tr>`).join("")
+      }</tbody></table>`;
+  } catch(e){ editorMsg(e.message, false); }
+}
+
+// ---------- 发布动作 ----------
+async function act(fn, okMsg){
+  try { await fn(); toast(okMsg); await refreshAll(); }
+  catch(e){ toast(e.message); await refreshAll().catch(()=>{}); }
+}
+function publishTest(v){
+  if (!confirm(`把 v${v} 发布到【测试】环境？\n生产环境不受影响。`)) return;
+  act(()=>api("/api/admin/publish-test",{method:"POST",body:{version:v, expectedTestVersion: state.pointers.test?.version ?? null}}),
+      `已提交发布 v${v} 到测试，请在测试客户端验收`);
+}
+function markPassed(v, digest){
+  if (!confirm(`确认 v${v} 已在测试客户端验收通过？\n标记后才能提升生产，摘要 ${shortDigest(digest)} 将被锁定核对。`)) return;
+  act(()=>api("/api/admin/test-passed",{method:"POST",body:{version:v, digest}}), `v${v} 已标记测试通过`);
+}
+function rollbackTest(v){
+  if (!confirm(`把【测试】环境回滚到 v${v}？`)) return;
+  act(()=>api("/api/admin/rollback",{method:"POST",body:{env:"test", version:v, expectedVersion: state.pointers.test?.version ?? null}}),
+      `测试环境已回滚到 v${v}`);
+}
+
+// 生产二次确认弹窗：必须勾选 + 输入版本号，与服务端 confirm 参数双保险。
+function prodConfirmModal({title, version, digest, bodyHtml, onConfirm}){
+  $("modal-root").innerHTML = `
+  <div class="modal-bg"><div class="modal">
+    <h3>${esc(title)}</h3>
+    <div class="muted" style="margin:10px 0">${bodyHtml}</div>
+    <p class="muted">目标版本 <b>v${version}</b> · 摘要 <span class="mono">${esc(shortDigest(digest))}</span><br>
+    当前生产：${state.pointers.prod ? "v"+state.pointers.prod.version : "未发布"}。操作将写入操作记录，可回滚。</p>
+    <label class="switch"><input type="checkbox" id="m-check"> 我确认这是要上【生产】的版本，已在测试环境验收</label>
+    <label class="f">输入版本号 ${version} 以确认</label>
+    <input type="text" id="m-version" inputmode="numeric" placeholder="${version}">
+    <div id="m-err" class="err"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn danger" id="m-ok">确认上生产</button>
+    </div>
+  </div></div>`;
+  $("m-ok").onclick = async () => {
+    if (!$("m-check").checked){ $("m-err").textContent = "请先勾选确认框"; return; }
+    if ($("m-version").value.trim() !== String(version)){ $("m-err").textContent = "版本号输入不一致"; return; }
+    closeModal();
+    await onConfirm();
+  };
+}
+function closeModal(){ $("modal-root").innerHTML = ""; }
+function confirmPromote(v, digest){
+  prodConfirmModal({
+    title:"🚀 提升到生产环境", version:v, digest,
+    bodyHtml:"正式客户端将在约 1 分钟内陆续拉到这一版（缓存+传播延迟）。",
+    onConfirm:()=>act(()=>api("/api/admin/promote-prod",{method:"POST",body:{
+      version:v, digest, confirm:true, confirmEnv:"prod",
+      expectedProdVersion: state.pointers.prod?.version ?? null}}),
+      `已提交提升 v${v} 到生产`),
+  });
+}
+function confirmRollbackProd(v, digest){
+  prodConfirmModal({
+    title:"⏪ 回滚生产环境", version:v, digest,
+    bodyHtml:"生产指针将指回这一旧版本（内容不可变，与当时上生产时逐字一致）。",
+    onConfirm:()=>act(()=>api("/api/admin/rollback",{method:"POST",body:{
+      env:"prod", version:v, confirm:true, confirmEnv:"prod", reason:"工作台手动回滚",
+      expectedVersion: state.pointers.prod?.version ?? null}}),
+      `生产已回滚到 v${v}`),
+  });
+}
+$("key-input").addEventListener("keydown", (e)=>{ if(e.key==="Enter") doLogin(); });
+</script>
+</body>
+</html>
