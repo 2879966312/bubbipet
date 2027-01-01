@@ -4,304 +4,265 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>咕噜桌宠3D · 运营工作台</title>
-<!-- 运营工作台 v4：配置发布 + 大白话说明 + 发布向导 + 一键导入官网当前版。真机体验在电脑测试应用，工作台不做云端预览。无外部 CDN，与 /api/admin/* 同站部署。 -->
+<!-- 运营工作台 v5 重构：状态条+页签导航+总览四问，每屏一件事。工作台只管云端配置发布，真机体验在电脑测试应用，不做云端预览。无CDN。 -->
 <style>
-  :root{--bg:#FBF6EC;--card:#FFFDF8;--ink:#33261C;--muted:#8A7A6B;--coral:#E86A42;--coral-dark:#C94F28;--coral-soft:#FFF1EA;--cream:#FFF7E8;--border:#EFE3D2;--green:#1E8E4F;--green-soft:#E6F4EC;--amber:#B7791F;--amber-soft:#FFF3D6;--red:#D93025;--pink:#F29BB0}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px 16px 60px}
-  .wrap{max-width:1080px;margin:0 auto}
-  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
-  .brand{font-size:22px;font-weight:900}
-  .brand small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
-  .card{background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(120,80,40,.06);margin-bottom:16px}
-  .card>h3{font-size:16px;font-weight:900;margin-bottom:6px}
-  .card-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
-  .btn{border:1.5px solid var(--border);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.15s}
-  .btn:hover{border-color:var(--coral);transform:translateY(-1px)}
-  .btn.primary{background:var(--coral);color:#fff;border-color:var(--coral)}
-  .btn.primary:hover{background:var(--coral-dark)}
-  .btn.green{background:var(--green);color:#fff;border-color:var(--green)}
-  .btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
-  .btn.big{padding:12px 22px;font-size:15px}
-  .btn.small{padding:5px 12px;font-size:12.5px}
-  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
-  /* 状态总览 */
-  .env-card{border:2px solid var(--border);border-radius:18px;padding:16px;background:#fff}
-  .env-card.prod{border-color:#F3B79B;background:#FFF9F2}
-  .env-name{font-size:13px;font-weight:800;color:var(--muted)}
-  .env-ver{font-size:30px;font-weight:900;margin:4px 0}
-  .env-ver.none{color:var(--amber);font-size:22px}
-  .env-meta{font-size:12.5px;color:var(--muted);line-height:1.8;word-break:break-all}
-  .next-hint{margin-top:14px;background:var(--cream);border:1.5px dashed #F0C98A;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7}
-  .next-hint b{color:var(--coral-dark)}
-  /* 发布向导 */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-  .step{border:2px solid var(--border);border-radius:16px;padding:14px;background:#fff;opacity:.75}
-  .step .no{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#F0E6D8;color:var(--muted);align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-bottom:8px}
-  .step h4{font-size:14.5px;margin-bottom:5px}
-  .step p{font-size:12.5px;color:var(--muted);line-height:1.65}
-  .step.now{border-color:var(--coral);background:var(--coral-soft);opacity:1;box-shadow:0 6px 18px rgba(232,106,66,.15)}
-  .step.now .no{background:var(--coral);color:#fff}
-  .step.done{border-color:#BFE3CD;background:var(--green-soft);opacity:1}
-  .step.done .no{background:var(--green);color:#fff}
-  /* 配置区 */
-  .sec{border:1.5px solid var(--border);border-radius:18px;padding:16px;background:#fff;margin-bottom:14px}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-  .sec h4{font-size:15.5px;font-weight:900}
-  .sec .what{font-size:13px;color:var(--muted);line-height:1.75;margin:6px 0 4px}
-  .sec .what b{color:var(--ink)}
-  .example{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#7A5B2E;line-height:1.7;margin:8px 0}
-  label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}
-  label.f .tip{font-weight:400}
-  input[type=text],input[type=password],input[type=url],input[type=datetime-local],textarea{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
-  input:focus,textarea:focus{outline:2px solid #F6C6AF;border-color:var(--coral)}
-  textarea.mono{font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .row>*{flex:1}
-  .row .btn{flex:0 0 auto}
-  /* 开关 */
-  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:800;user-select:none}
-  .toggle input{display:none}
-  .toggle .track{width:46px;height:26px;border-radius:999px;background:#E4D8C6;position:relative;transition:.2s;flex:0 0 auto}
-  .toggle .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-  .toggle input:checked+.track{background:var(--green)}
-  .toggle input:checked+.track::after{left:23px}
-  .toggle .st{color:var(--muted)}
-  .toggle input:checked~.st{color:var(--green)}
-  .sec.off .sec-body{opacity:.45}
-  /* 预设卡片 */
-  .preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
-  .preset-card{border:1.5px solid var(--border);border-radius:16px;padding:14px;background:linear-gradient(160deg,#fff,#FFF9F0)}
-  .preset-card .pname{font-weight:900;font-size:14.5px;line-height:1.5}
-  .preset-card .psub{font-size:12px;color:var(--muted);margin:3px 0 9px}
-  .swatches{display:flex;gap:6px;flex-wrap:wrap}
-  .sw{width:30px;height:30px;border-radius:10px;border:1.5px solid rgba(0,0,0,.08)}
-  .sw-labels{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
-  details.adv{margin-top:10px}
-  details.adv summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);padding:6px 0}
-  /* 表格/徽标 */
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{text-align:left;padding:9px;border-bottom:1px solid #F4EBDC;vertical-align:top}
-  th{color:var(--muted);font-weight:700;white-space:nowrap}
-  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--coral-soft);color:var(--coral-dark);white-space:nowrap}
-  .pill.green{background:var(--green-soft);color:var(--green)}
-  .pill.amber{background:var(--amber-soft);color:var(--amber)}
-  .pill.gray{background:#F0ECE6;color:var(--muted)}
-  .mono{font-family:Consolas,monospace;font-size:11.5px}
-  .muted{color:var(--muted);font-size:12.5px;line-height:1.7}
-  .warn{background:#FFF7E8;border:1.5px solid #F4C46A;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
-  .err{color:var(--red);font-size:13px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
-  .ok-msg{color:var(--green);font-size:13.5px;margin-top:10px;line-height:1.7;font-weight:700}
-  .hidden{display:none!important}
-  .gate{max-width:420px;margin:70px auto;text-align:center}
-  .modal-bg{position:fixed;inset:0;background:rgba(51,38,28,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .modal{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px}
-  .modal h3{font-size:17px}
-  .diff-old{color:var(--red);text-decoration:line-through;word-break:break-all}
-  .diff-new{color:var(--green);font-weight:700;word-break:break-all}
-  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:92vw;text-align:center}
-  .actions{display:flex;gap:6px;flex-wrap:wrap}
-  .checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer;line-height:1.6}
-
-  select{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
-  .checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral)}
+:root{--bg:#FBF6EC;--card:#FFFDF8;--ink:#33261C;--muted:#8A7A6B;--coral:#E86A42;--coral-dark:#C94F28;--coral-soft:#FFF1EA;--cream:#FFF7E8;--border:#EFE3D2;--green:#1E8E4F;--green-soft:#E6F4EC;--amber:#B7791F;--amber-soft:#FFF3D6;--red:#D93025}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:0 16px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(120,80,40,.06);margin-bottom:16px}
+.card>h3{font-size:16px;font-weight:900;margin-bottom:6px}
+.card-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.btn{border:1.5px solid var(--border);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--coral)}
+.btn.primary{background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn.green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.big{padding:12px 22px;font-size:15px}.btn.small{padding:5px 12px;font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+/* 状态条 */
+.statusbar{position:sticky;top:0;z-index:40;background:rgba(251,246,236,.96);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--border);padding:12px 0;margin-bottom:14px}
+.sb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:900;margin-right:6px}
+.sb-pill{background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800}
+.sb-pill.warn{background:var(--amber-soft);border-color:#F0C98A;color:var(--amber)}
+.sb-spacer{flex:1}
+/* 页签 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{border:1.5px solid var(--border);background:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;color:var(--muted)}
+.tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* 总览四问 */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:860px){.qa-grid{grid-template-columns:1fr}}
+.qa{border:1.5px solid var(--border);border-radius:16px;padding:15px;background:#fff}
+.qa h4{font-size:14px;margin-bottom:6px}.qa p{font-size:13.5px;color:var(--muted);line-height:1.7}.qa p b{color:var(--ink)}
+.boundary{background:var(--cream);border:1.5px dashed #F0C98A;border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.8;margin-bottom:16px}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:2px solid var(--border);border-radius:16px;padding:14px;background:#fff;opacity:.75}
+.step .no{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#F0E6D8;color:var(--muted);align-items:center;justify-content:center;font-weight:900;font-size:14px;margin-bottom:8px}
+.step h4{font-size:14.5px;margin-bottom:5px}.step p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.step.now{border-color:var(--coral);background:var(--coral-soft);opacity:1}.step.now .no{background:var(--coral);color:#fff}
+.step.done{border-color:#BFE3CD;background:var(--green-soft);opacity:1}.step.done .no{background:var(--green);color:#fff}
+.env-card{border:2px solid var(--border);border-radius:18px;padding:16px;background:#fff}
+.env-card.prod{border-color:#F3B79B;background:#FFF9F2}
+.env-name{font-size:13px;font-weight:800;color:var(--muted)}.env-ver{font-size:30px;font-weight:900;margin:4px 0}
+.env-ver.none{color:var(--amber);font-size:22px}.env-meta{font-size:12.5px;color:var(--muted);line-height:1.8;word-break:break-all}
+.next-hint{margin-top:14px;background:var(--cream);border:1.5px dashed #F0C98A;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7}
+/* 配置区 */
+.sec{border:1.5px solid var(--border);border-radius:18px;padding:16px;background:#fff;margin-bottom:14px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sec h4{font-size:15.5px;font-weight:900}.sec .what{font-size:13px;color:var(--muted);line-height:1.75;margin:6px 0 4px}.sec .what b{color:var(--ink)}
+.example{background:var(--cream);border-radius:10px;padding:8px 12px;font-size:12.5px;color:#7A5B2E;line-height:1.7;margin:8px 0}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}label.f .tip{font-weight:400}
+input[type=text],input[type=password],input[type=url],input[type=datetime-local],textarea,select{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea.mono{font-family:Consolas,monospace;font-size:12.5px;line-height:1.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:800;user-select:none}
+.toggle input{display:none}.toggle .track{width:46px;height:26px;border-radius:999px;background:#E4D8C6;position:relative;transition:.2s;flex:0 0 auto}
+.toggle .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.toggle input:checked+.track{background:var(--green)}.toggle input:checked+.track::after{left:23px}
+.toggle .st{color:var(--muted)}.toggle input:checked~.st{color:var(--green)}
+.sec.off .sec-body{opacity:.45}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:10px 0}
+.preset-card{border:1.5px solid var(--border);border-radius:16px;padding:14px;background:linear-gradient(160deg,#fff,#FFF9F0)}
+.pname{font-weight:900;font-size:14.5px}.psub{font-size:12px;color:var(--muted);margin:3px 0 9px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}.sw{width:30px;height:30px;border-radius:10px;border:1.5px solid rgba(0,0,0,.08)}
+.sw-labels{font-size:11px;color:var(--muted);margin-top:6px}
+.preset-edit{margin-top:12px;border-top:1.5px dashed var(--border);padding-top:6px}
+.color-row{display:flex;gap:10px;flex-wrap:wrap}
+.color-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);font-weight:700}
+.color-item input{width:42px;height:34px;border:none;background:none;cursor:pointer;padding:0}
+input[type=range]{width:100%;accent-color:var(--coral)}
+details.adv{margin-top:10px}details.adv summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);padding:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid #F4EBDC;vertical-align:top}
+th{color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--coral-soft);color:var(--coral-dark);white-space:nowrap}
+.pill.green{background:var(--green-soft);color:var(--green)}.pill.amber{background:var(--amber-soft);color:var(--amber)}.pill.gray{background:#F0ECE6;color:var(--muted)}
+.mono{font-family:Consolas,monospace;font-size:11.5px}.muted{color:var(--muted);font-size:12.5px;line-height:1.7}
+.warn{background:#FFF7E8;border:1.5px solid #F4C46A;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;margin-bottom:14px}
+.err{color:var(--red);font-size:13px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
+.ok-msg{color:var(--green);font-size:13.5px;margin-top:10px;line-height:1.7;font-weight:700}
+.hidden{display:none!important}.gate{max-width:420px;margin:70px auto;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(51,38,28,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px}
+.diff-old{color:var(--red);text-decoration:line-through;word-break:break-all}.diff-new{color:var(--green);font-weight:700;word-break:break-all}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:700;z-index:60;max-width:92vw;text-align:center}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;margin-top:14px;cursor:pointer;line-height:1.6}
+.checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--coral)}
 </style>
 </head>
 <body>
-
 <div id="login-view" class="card gate">
   <div style="font-size:44px">🐱</div>
   <h2 style="margin:8px 0 6px">咕噜桌宠3D 运营工作台</h2>
-  <p class="muted">这里管的是<b>云端配置</b>：公告、活动、限定宠物、版本更新。<br>改完先发到测试环境，你确认没问题再上生产，不会直接影响正式用户。</p>
+  <p class="muted">这里管<b>云端配置</b>：云端限定萌宠、公告、活动、功能开关、版本更新。<br>改完先发测试、真机确认、再上生产，不会直接影响正式用户。</p>
   <input id="key-input" type="password" placeholder="输入管理密钥" style="margin:18px 0 12px;text-align:center" />
   <button class="btn primary big" style="width:100%" onclick="doLogin()">进入工作台</button>
   <div id="login-err" class="err"></div>
 </div>
 
-<div id="main-view" class="wrap hidden">
-  <div class="top">
-    <div class="brand">🐱 咕噜桌宠3D · 运营工作台
-      <small id="actor-line">改配置 → 发测试 → 你确认 → 上生产，全程可回滚</small>
-    </div>
-    <div class="row" style="flex:0">
-      <button class="btn" onclick="refreshAll()">🔄 刷新</button>
-      <button class="btn" onclick="doLogout()">退出</button>
-    </div>
-  </div>
+<div id="main-view" class="hidden">
+<div class="statusbar"><div class="wrap sb-row">
+  <span class="brand">🐱 运营工作台</span>
+  <span class="sb-pill" id="sb-test">🧪 测试 —</span>
+  <span class="sb-pill" id="sb-prod">🚀 生产 —</span>
+  <span class="sb-pill" id="sb-draft">草稿：未载入</span>
+  <span class="sb-spacer"></span>
+  <button class="btn primary" id="sb-next">下一步</button>
+  <button class="btn" onclick="refreshAll()">🔄</button>
+  <button class="btn" onclick="doLogout()">退出</button>
+</div></div>
 
-  <div id="bind-warn" class="warn hidden"></div>
+<div class="wrap">
+<div class="tabs">
+  <button class="tab-btn active" data-tab="overview" onclick="showTab('overview')">📍 总览</button>
+  <button class="tab-btn" data-tab="pets" onclick="showTab('pets')">🐾 云端萌宠</button>
+  <button class="tab-btn" data-tab="notice" onclick="showTab('notice')">📣 公告与活动</button>
+  <button class="tab-btn" data-tab="update" onclick="showTab('update')">⬆️ 版本更新</button>
+  <button class="tab-btn" data-tab="features" onclick="showTab('features')">🎛️ 功能开关</button>
+  <button class="tab-btn" data-tab="publish" onclick="showTab('publish')">🚀 发布</button>
+</div>
+<div id="bind-warn" class="warn hidden"></div>
+<p class="muted" id="actor-line" style="margin-bottom:12px"></p>
 
-  <!-- 状态总览 -->
-  <div class="card">
-    <h3>📍 现在是什么状态？</h3>
-    <p class="card-sub">左边是<b>测试环境</b>（只有你的测试客户端能看到），右边是<b>生产环境</b>（所有正式用户看到的）。两边完全隔离，改测试不会动到生产。</p>
-    <div class="grid2">
-      <div class="env-card"><div class="env-name">🧪 测试环境 · 先在这里试</div><div id="ov-test"></div></div>
-      <div class="env-card prod"><div class="env-name">🚀 生产环境 · 正式用户在用</div><div id="ov-prod"></div></div>
+<!-- 总览 -->
+<div class="tab-panel" id="tab-overview">
+  <div class="boundary">📌 <b>先分清边界：</b>工作台只管<b>云端下发</b>的内容（云端限定萌宠、公告、活动、开关、更新提示）。<b>卡皮巴拉、板栗、朵朵、小黑猫等内置物种和3D建模在开发版客户端里，不在工作台</b>，这里找不到是正常的。真机体验和建模编辑在你电脑测试应用（<code>D:\Ai\咕噜桌宠3D-测试版客户端\00_单一测试应用\GuluDeskTestApp.exe</code>），工作台发布测试后它自动拉取热更新。</div>
+  <div class="card"><h3>📍 现在是什么状态？</h3>
+    <div class="qa-grid" id="ov-answers" style="margin-top:12px"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="env-card"><div class="env-name">🧪 测试环境 · 只有你的测试客户端看到</div><div id="ov-test"></div></div>
+      <div class="env-card prod"><div class="env-name">🚀 生产环境 · 所有正式用户看到</div><div id="ov-prod"></div></div>
     </div>
     <div class="next-hint" id="next-hint">加载中…</div>
   </div>
-
-  <!-- 发布向导 -->
-  <div class="card">
-    <h3>🧭 发布流程（照着走就行）</h3>
-    <p class="card-sub">每次改配置都走这四步。当前该做的那步会高亮，生产提升有二次确认，不怕手滑。</p>
-    <div class="steps" id="steps"></div>
-  </div>
-
-  <!-- 同步到电脑真机测试 -->
-  <div class="card" style="border-color:#BFE3CD">
-    <h3>🖥️ 真机测试在你电脑上（工作台只管配置发布）</h3>
-    <p class="card-sub">这个工作台<b>只负责改配置和发布</b>（公告、活动、限定宠物、版本更新、功能开关），不做云端预览——网页画不出和客户端一样的 3D 效果，看了也没意义。<b>实时体验全部功能、检查问题、对功能和 3D 建模增删改查，都在你电脑的测试应用里做</b>，那才是和正式版同代码同形态的真机。网页不能直接写你电脑的硬盘，所以同步靠<b>测试应用主动拉取</b>，链路是这样的：</p>
-    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
-      <div class="step done"><span class="no">1</span><h4>工作台发布到测试</h4><p>在这里调好配置，生成版本后点「② 发布到测试」，配置存到云端测试环境。</p></div>
-      <div class="step now"><span class="no">2</span><h4>电脑测试应用自动拉取</h4><p>你电脑固定入口的单一测试应用启动/定时拉取测试配置，热更新萌宠与开关，不用重新解压安装。</p></div>
-      <div class="step"><span class="no">3</span><h4>真机看过再上生产</h4><p>在电脑上确认 3D 效果和交互没问题，回工作台点「③ 我确认」→「④ 提升生产」。</p></div>
-    </div>
-    <p class="muted" style="margin-top:10px">📌 分工记清楚：<b>工作台</b>=改配置、发测试、提升生产、回滚；<b>电脑测试应用</b>（固定入口 <code>D:\Ai\咕噜桌宠3D-测试版客户端\00_单一测试应用\GuluDeskTestApp.exe</code>）=真机体验和编辑验证。测试应用会标注「测试版本+版本号」，和正式版一眼分清。</p>
-  </div>
-
-  <!-- 第一步：编辑 -->
-  <div class="card" id="editor-card">
-    <h3>✏️ 第①步：准备要发布的配置</h3>
-    <p class="card-sub">不知道从哪开始？点下面第一个按钮，把<b>官网现在正在用的版本</b>一键导入进来，在它基础上改，最安全。</p>
-    <div class="row">
+  <div class="card"><h3>⚡ 快捷开始</h3>
+    <p class="card-sub">改配置最安全的做法：在当前版本基础上改。先载入一份，再去对应页签编辑，最后到「🚀 发布」页生成版本。</p>
+    <div class="quick">
       <button class="btn primary big" onclick="importFromSite()">⬇️ 一键导入官网当前版本</button>
       <button class="btn" onclick="loadIntoEditor('prod')">载入生产当前版</button>
       <button class="btn" onclick="loadIntoEditor('test')">载入测试当前版</button>
       <button class="btn" onclick="loadDraft()">载入上次草稿</button>
-      <button class="btn" onclick="saveDraft()">💾 存草稿</button>
+      <button class="btn" onclick="saveDraft().then(()=>{dirty=false;renderStatusBar();})">💾 存草稿</button>
     </div>
-    <p class="muted" id="editor-base" style="margin-top:8px"></p>
-
-    <div style="height:14px"></div>
-
-    <!-- 公告 -->
-    <div class="sec" id="sec-ann">
-      <div class="sec-head">
-        <h4>📣 公告</h4>
-        <label class="toggle"><input type="checkbox" id="f-ann-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-ann">已关闭</span></label>
-      </div>
-      <p class="what"><b>这是干嘛的：</b>给所有用户看的一条通知，比如新版本上线、活动预告、维护提醒。<br><b>用户会看到什么：</b>打开桌宠时弹出/显示这条公告，标题+正文，点链接可以跳到你填的网页。关掉开关用户就看不到。</p>
-      <div class="example">💡 示例：标题「新物种来啦！」正文「卡皮巴拉限定款上线，打开宠物库就能领养～」链接填官网或活动页。</div>
-      <div class="sec-body">
-        <label class="f">公告标题 <span class="tip">（一句话，≤80字）</span></label>
-        <input type="text" id="f-ann-title" maxlength="80" placeholder="例：新物种来啦！">
-        <label class="f">公告正文 <span class="tip">（≤500字）</span></label>
-        <textarea id="f-ann-text" rows="3" maxlength="500" placeholder="例：卡皮巴拉限定款上线啦，打开宠物库就能领养～"></textarea>
-        <label class="f">点击跳转的链接 <span class="tip">（可不填；填就必须是 https 开头）</span></label>
-        <input type="url" id="f-ann-url" placeholder="https://…">
-      </div>
-    </div>
-
-    <!-- 活动 -->
-    <div class="sec" id="sec-act">
-      <div class="sec-head">
-        <h4>🎉 活动</h4>
-        <label class="toggle"><input type="checkbox" id="f-act-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-act">已关闭</span></label>
-      </div>
-      <p class="what"><b>这是干嘛的：</b>标记一个限时活动（比如春节活动、新物种投票），带开始和结束时间。<br><b>用户会看到什么：</b>活动期间客户端会知道「现在在搞活动」，用来展示活动入口/限定内容；过了结束时间自动失效。</p>
-      <div class="example">💡 示例：名称「春节限定周」，开始 2月1日 00:00，结束 2月8日 23:59。</div>
-      <div class="sec-body">
-        <label class="f">活动名称</label>
-        <input type="text" id="f-act-name" maxlength="80" placeholder="例：春节限定周">
-        <div class="row">
-          <div><label class="f">开始时间 <span class="tip">（可不填）</span></label><input type="datetime-local" id="f-act-start"></div>
-          <div><label class="f">结束时间 <span class="tip">（可不填）</span></label><input type="datetime-local" id="f-act-end"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 限定款 -->
-    <div class="sec" id="sec-lim">
-      <div class="sec-head">
-        <h4>💎 限定款</h4>
-        <label class="toggle"><input type="checkbox" id="f-lim-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-lim">已关闭</span></label>
-      </div>
-      <p class="what"><b>这是干嘛的：</b>限定宠物的总开关，比如「前5000名免费领卡皮巴拉」这类限量活动。<br><b>用户会看到什么：</b>打开后客户端展示限定款入口和你写的说明；关闭后入口隐藏。</p>
-      <div class="example">💡 示例：说明填「首发限定：前5000名免费领养卡皮巴拉，先到先得」。</div>
-      <div class="sec-body">
-        <label class="f">限定说明 <span class="tip">（用户能看到的一句话，≤200字）</span></label>
-        <input type="text" id="f-lim-note" maxlength="200" placeholder="例：首发限定：前5000名免费领养卡皮巴拉">
-      </div>
-    </div>
-
-    <!-- 版本更新 -->
-    <div class="sec">
-      <div class="sec-head"><h4>⬆️ 客户端版本更新</h4></div>
-      <p class="what"><b>这是干嘛的：</b>告诉所有用户的桌宠「最新版是几号、去哪下载」。<br><b>用户会看到什么：</b>如果他的版本比这里填的旧，就会收到更新提示，看到更新说明，点下载跳到下载地址。<b>没发新版时不要改这里</b>，保持和官网一致即可（一键导入会自动填好）。</p>
-      <div class="example">💡 示例：最新版本 2.1.0，下载地址填 GitHub 发布页的安装包直链，更新说明写这版改了什么。</div>
-      <div class="sec-body">
-        <div class="row">
-          <div><label class="f">最新版本号 <span class="tip">（x.y.z 格式）</span></label><input type="text" id="f-upd-version" placeholder="2.1.0"></div>
-          <div style="flex:2"><label class="f">下载地址 <span class="tip">（https）</span></label><input type="url" id="f-upd-url" placeholder="https://github.com/…/GuluDesk-Windows-x64.exe"></div>
-        </div>
-        <label class="f">更新说明 <span class="tip">（用户在更新弹窗里看到的话）</span></label>
-        <textarea id="f-upd-notes" rows="3" maxlength="2000" placeholder="例：精修大熊猫和兔子造型，新增…"></textarea>
-        <details class="adv">
-          <summary>🔧 高级：安装包校验码 SHA-256（一般不用填）</summary>
-          <p class="muted" style="margin:6px 0">防下载包被篡改的安全校验。填了客户端会自动核对，不对就不安装；不填则不自动安装更新。发新版时让 Muse 算好填进来。</p>
-          <input type="text" id="f-upd-sha" class="mono" placeholder="64位十六进制，可留空">
-        </details>
-      </div>
-    </div>
-
-    <!-- 云端限定预设 -->
-    <div class="sec">
-      <div class="sec-head"><h4>🐾 云端限定宠物（预设）</h4></div>
-      <p class="what"><b>这是干嘛的：</b>不用发新版、直接从云端下发给用户的限定宠物外观，比如草莓奶盖猫、芝士布丁柯基。<br><b>用户会看到什么：</b>宠物库里多出这几只限定款，可以直接领养。删掉某只 = 用户那边下架它。</p>
-      <div class="example">💡 怎么增删：点「一键导入官网当前版本」会自动带入现在线上的限定款；新增/改外观让 Muse 生成参数后粘到下方高级区，再点校验看卡片对不对。</div>
-      <div id="preset-cards"></div>
-      <details class="adv" id="preset-adv">
-        <summary>🔧 高级：预设参数 JSON（改外观参数在这里）</summary>
-        <textarea id="f-presets" class="mono" rows="10" spellcheck="false" style="margin-top:8px">[]</textarea>
-        <div class="row" style="margin-top:8px">
-          <button class="btn small" onclick="validatePresets(true);renderPresetCards()">校验并刷新卡片</button>
-          <button class="btn small" onclick="formatPresets()">格式化</button>
-          <span id="presets-msg" class="muted"></span>
-        </div>
-      </details>
-    </div>
-
-    <!-- 功能开关 -->
-    <div class="sec">
-      <div class="sec-head"><h4>🎛️ 功能开关</h4></div>
-      <p class="what"><b>这是干嘛的：</b>远程打开/关闭客户端里的某个功能，不用发新版。<br><b>用户会看到什么：</b>对应功能入口出现或消失。没有要开关的功能时保持空着就行。</p>
-      <div id="feature-toggles"></div>
-      <details class="adv">
-        <summary>🔧 高级：功能开关 JSON（新增开关在这里加，格式 {"开关名": true}）</summary>
-        <textarea id="f-features" class="mono" rows="3" spellcheck="false" style="margin-top:8px" oninput="renderFeatureToggles()">{}</textarea>
-      </details>
-    </div>
-
-    <label class="f">这一版的备注 <span class="tip">（给自己看的，方便以后认版本）</span></label>
-    <input type="text" id="f-note" maxlength="200" placeholder="例：导入官网2.1.0当前版，首次走工作台发布">
-    <div class="row" style="margin-top:16px">
-      <button class="btn big" onclick="previewDiff()">👀 先看看改了什么（和生产对比）</button>
-      <button class="btn primary big" onclick="createVersion()">✅ 没问题，生成新版本</button>
-    </div>
-    <p class="muted" style="margin-top:8px">「生成新版本」只是把这份配置存成一个带编号的版本，还不会影响任何用户。下一步在下方版本列表里点「发布到测试」。</p>
+    <p class="muted" id="editor-base" style="margin-top:10px"></p>
     <div id="editor-msg"></div>
+  </div>
+  <div class="card"><h3>🧭 发布流程（照着走）</h3>
+    <div class="steps" id="steps" style="margin-top:12px"></div>
+    <p class="muted" style="margin-top:10px">顶部状态条的「下一步」按钮会按当前状态自动变成该点的那一步。生产提升有二次确认，发错随时在发布页回滚。</p>
+  </div>
+</div>
+
+<!-- 云端萌宠 -->
+<div class="tab-panel hidden" id="tab-pets">
+  <div class="card"><h3>🐾 云端限定萌宠</h3>
+    <p class="card-sub"><b>这是干嘛的：</b>不用发新版、直接云端下发给用户的限定宠物外观（草莓奶盖猫、芝士布丁柯基）。<b>用户会看到：</b>宠物库多出这几只可领养；删掉=下架。内置物种（卡皮巴拉/板栗/朵朵）不在这里，在开发版客户端。</p>
+    <div class="quick"><button class="btn primary" onclick="addPreset()">＋ 新增一只</button>
+    <button class="btn" onclick="importFromSite()">⬇️ 导入官网现有的</button></div>
+    <div id="preset-cards"></div>
+    <details class="adv" id="preset-adv"><summary>🔧 高级：预设参数 JSON</summary>
+      <textarea id="f-presets" class="mono" rows="10" spellcheck="false" style="margin-top:8px">[]</textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn small" onclick="validatePresets(true);renderPresetCards()">校验并刷新卡片</button>
+        <button class="btn small" onclick="formatPresets()">格式化</button>
+        <span id="presets-msg" class="muted"></span>
+      </div></details>
+    <p class="muted" style="margin-top:12px">改完去「🚀 发布」页：生成版本 → 发布测试 → 真机看效果 → 确认 → 提升生产。</p>
+  </div>
+</div>
+
+<!-- 公告与活动 -->
+<div class="tab-panel hidden" id="tab-notice">
+  <div class="sec" id="sec-ann">
+    <div class="sec-head"><h4>📣 公告</h4>
+      <label class="toggle"><input type="checkbox" id="f-ann-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-ann">已关闭</span></label></div>
+    <p class="what"><b>干嘛的：</b>给所有用户的一条通知（新版上线/活动预告/维护提醒）。<b>用户看到：</b>打开桌宠显示标题+正文，可点链接跳转。关开关就看不到。</p>
+    <div class="example">💡 示例：标题「新物种来啦！」正文「卡皮巴拉限定款上线，打开宠物库就能领养～」</div>
+    <div class="sec-body">
+      <label class="f">公告标题 <span class="tip">（≤80字）</span></label>
+      <input type="text" id="f-ann-title" maxlength="80" placeholder="例：新物种来啦！">
+      <label class="f">公告正文 <span class="tip">（≤500字）</span></label>
+      <textarea id="f-ann-text" rows="3" maxlength="500" placeholder="例：卡皮巴拉限定款上线啦～"></textarea>
+      <label class="f">跳转链接 <span class="tip">（可不填，https开头）</span></label>
+      <input type="url" id="f-ann-url" placeholder="https://…">
+    </div>
+  </div>
+  <div class="sec" id="sec-act">
+    <div class="sec-head"><h4>🎉 活动</h4>
+      <label class="toggle"><input type="checkbox" id="f-act-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-act">已关闭</span></label></div>
+    <p class="what"><b>干嘛的：</b>限时活动标记（春节活动/新物种投票），带起止时间。<b>用户看到：</b>活动期间客户端展示活动入口，过期自动失效。</p>
+    <div class="example">💡 示例：名称「春节限定周」，2月1日00:00 到 2月8日23:59。</div>
+    <div class="sec-body">
+      <label class="f">活动名称</label>
+      <input type="text" id="f-act-name" maxlength="80" placeholder="例：春节限定周">
+      <div class="row">
+        <div><label class="f">开始时间</label><input type="datetime-local" id="f-act-start"></div>
+        <div><label class="f">结束时间</label><input type="datetime-local" id="f-act-end"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec" id="sec-lim">
+    <div class="sec-head"><h4>💎 限定款</h4>
+      <label class="toggle"><input type="checkbox" id="f-lim-enabled" onchange="syncToggles()"><span class="track"></span><span class="st" id="st-lim">已关闭</span></label></div>
+    <p class="what"><b>干嘛的：</b>限定宠物总开关（前5000名免费领卡皮巴拉）。<b>用户看到：</b>限定入口+说明；关闭后入口隐藏。</p>
+    <div class="sec-body">
+      <label class="f">限定说明 <span class="tip">（≤200字）</span></label>
+      <input type="text" id="f-lim-note" maxlength="200" placeholder="例：首发限定：前5000名免费领养卡皮巴拉">
+    </div>
+  </div>
+</div>
+
+<!-- 版本更新 -->
+<div class="tab-panel hidden" id="tab-update">
+  <div class="card"><h3>⬆️ 客户端版本更新</h3>
+    <p class="card-sub"><b>干嘛的：</b>告诉用户桌宠「最新版几号、去哪下载」。<b>用户看到：</b>版本旧就收到更新提示和说明。<b>没发新版不要改</b>，一键导入会自动填好。</p>
+    <div class="row">
+      <div><label class="f">最新版本号 <span class="tip">（x.y.z）</span></label><input type="text" id="f-upd-version" placeholder="2.1.0"></div>
+      <div style="flex:2"><label class="f">下载地址 <span class="tip">（https）</span></label><input type="url" id="f-upd-url" placeholder="https://github.com/…/GuluDesk-Windows-x64.exe"></div>
+    </div>
+    <label class="f">更新说明</label>
+    <textarea id="f-upd-notes" rows="3" maxlength="2000" placeholder="例：精修大熊猫和兔子造型，新增…"></textarea>
+    <details class="adv"><summary>🔧 高级：安装包校验码 SHA-256（一般不用填）</summary>
+      <p class="muted" style="margin:6px 0">防下载包被篡改。填了客户端自动核对；不填不自动安装。发新版让Claude算好填。</p>
+      <input type="text" id="f-upd-sha" class="mono" placeholder="64位十六进制，可留空">
+    </details>
+  </div>
+</div>
+
+<!-- 功能开关 -->
+<div class="tab-panel hidden" id="tab-features">
+  <div class="card"><h3>🎛️ 功能开关</h3>
+    <p class="card-sub"><b>干嘛的：</b>远程打开/关闭客户端功能，不用发新版。<b>用户看到：</b>对应入口出现或消失。没有要开关的保持空着。</p>
+    <div id="feature-toggles"></div>
+    <details class="adv"><summary>🔧 高级：开关 JSON（新增在这里加 {"开关名": true}）</summary>
+      <textarea id="f-features" class="mono" rows="3" spellcheck="false" style="margin-top:8px" oninput="renderFeatureToggles()">{}</textarea>
+    </details>
+  </div>
+</div>
+
+<!-- 发布 -->
+<div class="tab-panel hidden" id="tab-publish">
+  <div class="card"><h3>🚀 生成版本并发布</h3>
+    <p class="card-sub">先看改了什么，确认后生成版本（不影响任何用户），再在下方列表依次点「发布测试→真机确认→提升生产」。</p>
+    <label class="f">这一版备注 <span class="tip">（给自己认版本）</span></label>
+    <input type="text" id="f-note" maxlength="200" placeholder="例：新增草莓奶盖猫，公告开">
+    <div class="row" style="margin-top:14px">
+      <button class="btn big" onclick="previewDiff()">👀 看改了什么（和生产对比）</button>
+      <button class="btn primary big" onclick="createVersion()">✅ 生成新版本</button>
+      <button class="btn big" onclick="saveDraft().then(()=>{dirty=false;renderStatusBar();})">💾 存草稿</button>
+    </div>
     <div id="diff-box" class="hidden" style="margin-top:14px"></div>
   </div>
-
-  <!-- 版本与发布 -->
-  <div class="card">
-    <h3>🚀 第②③④步：发布到测试 → 你确认 → 提升生产</h3>
-    <p class="card-sub">每个版本一行，按钮只会出现在该点的那一步：先「发布到测试」，在测试客户端看过没问题点「✔ 我确认没问题」，最后「🚀 提升生产」（会二次确认）。发错了随时「回滚」到旧版。</p>
+  <div class="card"><h3>📦 版本列表</h3>
+    <p class="card-sub">按钮只出现在该点的那一步。发错随时回滚到旧版（回滚只恢复云端配置，不回退客户端程序）。</p>
     <div style="overflow-x:auto"><table>
-      <thead><tr><th>版本</th><th>状态</th><th>备注 / 内容概要</th><th>创建时间</th><th>你确认时间</th><th>操作</th></tr></thead>
+      <thead><tr><th>版本</th><th>状态</th><th>备注 / 概要</th><th>创建时间</th><th>你确认时间</th><th>操作</th></tr></thead>
       <tbody id="versions-body"><tr><td colspan="6" class="muted">加载中…</td></tr></tbody>
     </table></div>
   </div>
-
-  <!-- 操作记录 -->
-  <div class="card">
-    <h3>🧾 操作记录</h3>
-    <p class="card-sub">每一次发布、确认、提升、回滚都记在这里，出问题能查是谁什么时候动的。</p>
+  <div class="card"><h3>🧾 操作记录</h3>
     <div style="overflow-x:auto"><table>
       <thead><tr><th>时间</th><th>操作</th><th>环境</th><th>版本</th><th>操作者</th><th>结果</th><th>详情</th></tr></thead>
       <tbody id="ops-body"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
@@ -309,10 +270,11 @@
   </div>
 </div>
 
+</div></div>
 <div id="modal-root"></div>
 <div id="toast" class="hidden"></div>
-
 <script>
+
 "use strict";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -399,7 +361,7 @@ async function refreshAll(){
     $("bind-warn").classList.remove("hidden");
     $("bind-warn").innerHTML = `⚙️ 服务端还没配齐（缺 ${esc(missing.join("、"))}），先别发布，找 Muse 处理。`;
   } else $("bind-warn").classList.add("hidden");
-  renderVersions(); renderOps(ops.operations); renderWizard();
+  renderVersions(); renderOps(ops.operations); renderWizard(); renderStatusBar(); renderOverview();
   state.prodConfig = state.testConfig = null;
   if (ov.pointers.prod) try { state.prodConfig = (await api(`/api/admin/version-content?version=${ov.pointers.prod.version}&source=prod`)).envelope.config; } catch {}
   if (ov.pointers.test) try { state.testConfig = (await api(`/api/admin/version-content?version=${ov.pointers.test.version}&source=test`)).envelope.config; } catch {}
@@ -516,15 +478,69 @@ function renderPresetCards(){
   let arr;
   try { arr = parsePresets(); }
   catch(e){ box.innerHTML = `<p class="err">预设参数有误：${esc(e.message)}（打开下方高级区检查）</p>`; return; }
-  if (!arr.length){ box.innerHTML = `<p class="muted">现在没有云端限定宠物。点「一键导入官网当前版本」可以把线上现有的带进来。</p>`; return; }
+  if (!arr.length){ box.innerHTML = `<p class="muted">现在没有云端限定宠物。点总览页「一键导入官网当前版本」把线上现有的带进来，或点上方「＋ 新增一只」。</p>`; return; }
   const sw = (hex,label)=> hex ? `<span class="sw" title="${label} #${esc(hex)}" style="background:#${esc(hex)}"></span>` : "";
-  box.innerHTML = `<div class="preset-grid">` + arr.map(p=>`
+  box.innerHTML = `<div class="preset-grid">` + arr.map((p,i)=>`
     <div class="preset-card">
       <div class="pname">🐾 ${esc(p.Name)}</div>
       <div class="psub">物种：${esc(SPECIES[p.Species] || ("编号 "+p.Species))} · ID <span class="mono">${esc(p.Id)}</span></div>
       <div class="swatches">${sw(p.PrimaryFur,"主毛色")}${sw(p.MarkingFur,"花纹色")}${sw(p.BellyFur,"肚皮色")}${sw(p.LeftEye,"眼睛色")}${sw(p.InnerEar,"耳内色")}${sw(p.AccessoryColor,"配饰色")}</div>
       <div class="sw-labels">色块依次：主毛色 / 花纹 / 肚皮 / 眼睛 / 耳内 / 配饰</div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn small primary" onclick="editPreset(${i})">✏️ 编辑</button>
+        <button class="btn small" onclick="copyPreset(${i})">复制一只</button>
+        <button class="btn small" onclick="deletePreset(${i})">下架删除</button>
+      </div>
+      <div id="preset-editor-${i}"></div>
     </div>`).join("") + `</div>`;
+}
+function savePresets(arr){ $("f-presets").value = JSON.stringify(arr, null, 2); renderPresetCards(); markDirty(); }
+function addPreset(){
+  let arr=[]; try{ arr=parsePresets(); }catch(e){ toast(e.message); return; }
+  const base = arr[0] ? JSON.parse(JSON.stringify(arr[0])) : {Species:0,PrimaryFur:"FFD9E2",MarkingFur:"F29BB0",BellyFur:"FFFDFB",LeftEye:"333333",InnerEar:"F8A8BC",Chub:1.2,HeadScale:1.1,FaceWidth:1.1,EarScale:0.8,Fluff:1.5,EyeSize:1.05,Blush:true};
+  base.Id = "cloud_pet_" + Date.now().toString(36);
+  base.Name = "云端限定·新宠物";
+  arr.push(base); savePresets(arr); editPreset(arr.length-1);
+  toast("已新增一只，改好名字和颜色后去「发布」页生成版本");
+}
+function copyPreset(i){
+  const arr=parsePresets(); const c=JSON.parse(JSON.stringify(arr[i]));
+  c.Id = c.Id + "_copy_" + Date.now().toString(36).slice(-4); c.Name = c.Name + "（副本）";
+  arr.splice(i+1,0,c); savePresets(arr); toast("已复制，记得改名字");
+}
+function deletePreset(i){
+  const arr=parsePresets();
+  if (!confirm(`下架删除「${arr[i].Name}」？\n发布到生产后用户宠物库里就看不到它了（已领养的不受影响以客户端规则为准）。`)) return;
+  arr.splice(i,1); savePresets(arr); toast("已删除，发布后生效");
+}
+const COLOR_FIELDS = [["PrimaryFur","主毛色"],["MarkingFur","花纹色"],["BellyFur","肚皮色"],["LeftEye","眼睛色"],["InnerEar","耳内色"],["Outline","描边色"],["AccessoryColor","配饰色"]];
+const SLIDER_FIELDS = [["Chub","胖瘦",0.6,1.8,0.01],["HeadScale","头大小",0.7,1.5,0.01],["FaceWidth","脸宽",0.7,1.5,0.01],["EarScale","耳朵大小",0.4,1.6,0.01],["Fluff","蓬松度",0.5,2.5,0.01],["EyeSize","眼睛大小",0.6,1.6,0.01]];
+function editPreset(i){
+  const arr=parsePresets(); const p=arr[i]; const box=$("preset-editor-"+i);
+  if (!box) return;
+  if (box.innerHTML){ box.innerHTML=""; return; }
+  box.innerHTML = `<div class="preset-edit">
+    <label class="f">名字</label>
+    <input type="text" value="${esc(p.Name)}" maxlength="60" onchange="updatePreset(${i},'Name',this.value)">
+    <label class="f">物种编号 <span class="tip">（0猫 5卡皮巴拉 8柯基犬，其它编号问Claude）</span></label>
+    <input type="text" value="${p.Species}" onchange="updatePreset(${i},'Species',parseInt(this.value)||0)">
+    <label class="f">颜色 <span class="tip">（点色块选色）</span></label>
+    <div class="color-row">${COLOR_FIELDS.map(([k,label])=>`
+      <label class="color-item"><input type="color" value="#${esc(p[k]||"CCCCCC")}" onchange="updatePreset(${i},'${k}',this.value.slice(1).toUpperCase())"><span>${label}</span></label>`).join("")}
+    </div>
+    ${SLIDER_FIELDS.map(([k,label,min,max,step])=>`
+    <label class="f">${label} <span class="tip" id="sv-${i}-${k}">${p[k]??"默认"}</span></label>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${p[k]??1}" oninput="document.getElementById('sv-${i}-${k}').textContent=this.value" onchange="updatePreset(${i},'${k}',parseFloat(this.value))">`).join("")}
+    <label class="checkline"><input type="checkbox" ${p.Blush?"checked":""} onchange="updatePreset(${i},'Blush',this.checked)"> 腮红</label>
+    <p class="muted" style="margin-top:8px">改完自动写入草稿。外观效果去电脑真机测试应用看，工作台不做预览。</p>
+  </div>`;
+}
+function updatePreset(i,k,v){
+  const arr=parsePresets(); arr[i][k]=v;
+  $("f-presets").value = JSON.stringify(arr, null, 2); markDirty();
+  const keep = $("preset-editor-"+i)?.innerHTML;
+  renderPresetCards();
+  if (keep) editPreset(i);
 }
 function renderFeatureToggles(){
   const box = $("feature-toggles");
@@ -590,7 +606,7 @@ async function loadVersion(version){
     const env = (await api(`/api/admin/version-content?version=${version}&source=${src}`)).envelope;
     fillEditor(env.config, `v${version}`);
     $("f-note").value = env.note || "";
-    $("editor-card").scrollIntoView({behavior:"smooth"});
+    showTab("publish"); window.scrollTo({top:0,behavior:"smooth"});
   } catch(e){ toast(e.message); }
 }
 async function loadDraft(){
@@ -728,6 +744,54 @@ function confirmRollbackProd(v, digest){
 }
 
 $("key-input").addEventListener("keydown", (e)=>{ if(e.key==="Enter") doLogin(); });
+
+// ---------- 页签 / 状态条 / 总览 ----------
+let dirty = false;
+function markDirty(){ dirty = true; renderStatusBar(); }
+function showTab(name){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("hidden", p.id!=="tab-"+name));
+  window.scrollTo({top:0});
+}
+function nextAction(){
+  const {now} = wizardState();
+  const t = state.pointers.test;
+  const testVer = t ? state.versions.find(v=>v.version===t.version) : null;
+  if (dirty) return {label:"💾 先存草稿", fn:()=>{ saveDraft().then(()=>{dirty=false;renderStatusBar();}); }};
+  if (now===1) return {label:"⬇️ 一键导入官网当前版本", fn:()=>{ showTab("overview"); importFromSite(); }};
+  if (now===2 && state.versions.length) return {label:`② 发布 v${state.versions[0].version} 到测试`, fn:()=>publishTest(state.versions[0].version)};
+  if (now===3 && testVer) return {label:"③ ✔ 真机看过，确认没问题", fn:()=>markPassed(testVer.version, testVer.digest)};
+  if (now===4 && testVer) return {label:`④ 🚀 提升 v${testVer.version} 到生产`, fn:()=>confirmPromote(testVer.version, testVer.digest)};
+  return {label:"✏️ 改配置", fn:()=>showTab("pets")};
+}
+function renderStatusBar(){
+  const t=state.pointers.test, p=state.pointers.prod;
+  $("sb-test").textContent = "🧪 测试 " + (t?("v"+t.version):"未发布");
+  $("sb-prod").textContent = "🚀 生产 " + (p?("v"+p.version):"未发布");
+  $("sb-draft").textContent = dirty ? "✏️ 草稿有未保存改动" : (state.editorBase ? "草稿基线："+state.editorBase : "草稿：未载入");
+  $("sb-draft").className = "sb-pill" + (dirty?" warn":"");
+  const na = nextAction();
+  const btn = $("sb-next"); btn.textContent = "下一步：" + na.label; btn.onclick = na.fn;
+}
+function renderOverview(){
+  const t=state.pointers.test, p=state.pointers.prod;
+  const {hint} = wizardState();
+  let changes = "还没改动";
+  try { const rows = diffRows(state.prodConfig, collectConfig());
+    changes = rows.length ? rows.slice(0,6).map(r=>r[0]).join("、") + (rows.length>6?` 等${rows.length}项`:"") : "与生产一致，无改动";
+  } catch { changes = "编辑内容有误，去对应页签检查"; }
+  const testVer = t ? state.versions.find(v=>v.version===t.version) : null;
+  const passed = !!(testVer && testVer.test_passed_digest===testVer.digest);
+  $("ov-answers").innerHTML = `
+    <div class="qa"><h4>🚀 线上用户在用什么？</h4><p>${p?`生产 <b>v${p.version}</b>，${fmtTime(p.updated_at)} 发布`:"还没发布过生产"}</p></div>
+    <div class="qa"><h4>🧪 测试到哪一步？</h4><p>${t?`测试 <b>v${t.version}</b>，${passed?"你已真机确认 ✅":"等你真机看过确认 ⏳"}`:"还没发布测试"}</p></div>
+    <div class="qa"><h4>✏️ 本次改了什么？</h4><p>${esc(changes)}</p></div>
+    <div class="qa"><h4>👉 待处理 / 下一步</h4><p>${hint}</p></div>`;
+}
+document.addEventListener("input", (e)=>{
+  if (e.target.closest("#main-view") && e.target.id!=="key-input") { dirty=true; renderStatusBar(); }
+});
+
 </script>
 </body>
 </html>
