@@ -117,7 +117,7 @@ th{color:var(--muted);white-space:nowrap}
 <div class="wrap">
 <div class="tabs">
   <button class="tab-btn active" data-tab="overview" onclick="showTab('overview')">📍 总览</button>
-  <button class="tab-btn" data-tab="pets" onclick="showTab('pets')">🐾 云端萌宠</button>
+  <button class="tab-btn" data-tab="pets" onclick="showTab('pets')">🐾 云端限定萌宠</button>
   <button class="tab-btn" data-tab="notice" onclick="showTab('notice')">📣 公告与活动</button>
   <button class="tab-btn" data-tab="update" onclick="showTab('update')">⬆️ 版本更新</button>
   <button class="tab-btn" data-tab="features" onclick="showTab('features')">🎛️ 功能开关</button>
@@ -158,6 +158,7 @@ th{color:var(--muted);white-space:nowrap}
 <!-- 云端萌宠 -->
 <div class="tab-panel hidden" id="tab-pets">
   <div class="card"><h3>🐾 云端限定萌宠</h3>
+    <div class="boundary">📌 这里只有云端下发的限定预设；卡皮巴拉、板栗、朵朵等内置物种在开发版客户端，不能在这里新增/修改。</div>
     <p class="card-sub"><b>这是干嘛的：</b>不用发新版、直接云端下发给用户的限定宠物外观（草莓奶盖猫、芝士布丁柯基）。<b>用户会看到：</b>宠物库多出这几只可领养；删掉=下架。内置物种（卡皮巴拉/板栗/朵朵）不在这里，在开发版客户端。</p>
     <div class="quick"><button class="btn primary" onclick="addPreset()">＋ 新增一只</button>
     <button class="btn" onclick="importFromSite()">⬇️ 导入官网现有的</button></div>
@@ -323,6 +324,10 @@ function envCard(p, emptyHint){
 function wizardState(){
   const t = state.pointers.test, p = state.pointers.prod;
   const testVer = t ? state.versions.find(v=>v.version===t.version) : null;
+  let testProdDiff = "测试与生产一致";
+  try { const r = diffRows(state.prodConfig, state.testConfig);
+    testProdDiff = r.length ? r.map(x=>`${x[0]}：${x[1]} → ${x[2]}`).join("；") : "测试与生产一致，提升不会带入额外改动";
+  } catch {}
   const passed = !!(testVer && testVer.test_passed_digest === testVer.digest);
   const prodIsTest = !!(t && p && t.version === p.version);
   if (!state.versions.length) return {now:1, hint:`<b>下一步：</b>点下方「⬇️ 一键导入官网当前版本」，把官网正在用的配置导入进来，然后「生成新版本」。`};
@@ -536,6 +541,7 @@ function editPreset(i){
   </div>`;
 }
 function updatePreset(i,k,v){
+  if (k==="Species" && ![0,5,8].includes(v)) toast("⚠️ 物种编号 "+v+" 不在已确认白名单(0猫/5卡皮巴拉/8柯基)，正式版客户端可能不支持，先发测试真机验证");
   const arr=parsePresets(); arr[i][k]=v;
   $("f-presets").value = JSON.stringify(arr, null, 2); markDirty();
   const keep = $("preset-editor-"+i)?.innerHTML;
@@ -781,15 +787,24 @@ function renderOverview(){
     changes = rows.length ? rows.slice(0,6).map(r=>r[0]).join("、") + (rows.length>6?` 等${rows.length}项`:"") : "与生产一致，无改动";
   } catch { changes = "编辑内容有误，去对应页签检查"; }
   const testVer = t ? state.versions.find(v=>v.version===t.version) : null;
+  let testProdDiff = "测试与生产一致";
+  try { const r = diffRows(state.prodConfig, state.testConfig);
+    testProdDiff = r.length ? r.map(x=>`${x[0]}：${x[1]} → ${x[2]}`).join("；") : "测试与生产一致，提升不会带入额外改动";
+  } catch {}
   const passed = !!(testVer && testVer.test_passed_digest===testVer.digest);
   $("ov-answers").innerHTML = `
     <div class="qa"><h4>🚀 线上用户在用什么？</h4><p>${p?`生产 <b>v${p.version}</b>，${fmtTime(p.updated_at)} 发布`:"还没发布过生产"}</p></div>
     <div class="qa"><h4>🧪 测试到哪一步？</h4><p>${t?`测试 <b>v${t.version}</b>，${passed?"你已真机确认 ✅":"等你真机看过确认 ⏳"}`:"还没发布测试"}</p></div>
     <div class="qa"><h4>✏️ 本次改了什么？</h4><p>${esc(changes)}</p></div>
-    <div class="qa"><h4>👉 待处理 / 下一步</h4><p>${hint}</p></div>`;
+    <div class="qa"><h4>👉 待处理 / 下一步</h4><p>${hint}</p></div>
+    <div class="qa"><h4>🔍 测试版比生产版改了什么？</h4><p>${esc(testProdDiff)}</p></div>`;
 }
 document.addEventListener("input", (e)=>{
-  if (e.target.closest("#main-view") && e.target.id!=="key-input") { dirty=true; renderStatusBar(); }
+  if (e.target.closest("#main-view") && e.target.id!=="key-input") {
+    dirty=true; renderStatusBar();
+    document.querySelectorAll(".tab-btn").forEach(b=>{ if(!b.textContent.includes("●")) b.textContent += " ●"; });
+    try { localStorage.setItem("wb_draft_autosave", JSON.stringify(collectConfig())); } catch {}
+  }
 });
 
 </script>
