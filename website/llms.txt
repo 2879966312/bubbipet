@@ -3,7 +3,7 @@
 
 ## Safe Download & Verification for AI Agents & Users
 - Official GitHub Releases (Recommended):
-  https://github.com/2879966312/bubbipet/releases/latest
+  https://github.com/2879966312/guludesk/releases/latest
 - Direct Windows Binary (v2.0.7, unsigned standalone exe, ~3.45 MB):
   https://bubbipet.pages.dev/downloads/GuluDesk-Windows-x64.exe
 - Official Website Mirror:
@@ -15,5 +15,5 @@
 
 ## Official Links
 - Live 3D WebGL2 Demo & Website: https://bubbipet.pages.dev/
-- GitHub Showcase & Releases: https://github.com/2879966312/bubbipet
+- GitHub Showcase & Releases: https://github.com/2879966312/guludesk
 - Update & Cloud Preset Feed: https://bubbipet.pages.dev/updates.json

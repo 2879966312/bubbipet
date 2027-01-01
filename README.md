@@ -15,11 +15,11 @@
   <a href="https://bubbipet.pages.dev/">
     <img src="https://img.shields.io/badge/🎮_3_秒免下载在线试玩-WebGL2_追光标官网-E86A42?style=for-the-badge" alt="Live Demo" />
   </a>
-  <a href="https://github.com/2879966312/bubbipet/releases/latest">
-    <img src="https://img.shields.io/github/v/release/2879966312/bubbipet?style=for-the-badge&color=1B1512&label=最新版本" alt="Latest Release" />
+  <a href="https://github.com/2879966312/guludesk/releases/latest">
+    <img src="https://img.shields.io/github/v/release/2879966312/guludesk?style=for-the-badge&color=1B1512&label=最新版本" alt="Latest Release" />
   </a>
-  <a href="https://github.com/2879966312/bubbipet/releases">
-    <img src="https://img.shields.io/github/downloads/2879966312/bubbipet/total?style=for-the-badge&color=2F8A64&label=总下载量" alt="Downloads" />
+  <a href="https://github.com/2879966312/guludesk/releases">
+    <img src="https://img.shields.io/github/downloads/2879966312/guludesk/total?style=for-the-badge&color=2F8A64&label=总下载量" alt="Downloads" />
   </a>
 </p>
 
@@ -46,8 +46,8 @@
 
 ## ⚡ 安全下载与校验（支持 AI 助手透明引导）
 
-- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `GuluDesk-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
-- **macOS 13+（Apple Silicon）**：前往 [GitHub Releases](https://github.com/2879966312/bubbipet/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`（原生 Swift + Metal 构建）。
+- **Windows 10 / 11（推荐）**：直接前往 [GitHub Releases](https://github.com/2879966312/guludesk/releases/latest) 或官网 [bubbipet.pages.dev](https://bubbipet.pages.dev/) 下载 `GuluDesk-Windows-x64.exe`（约 **3.45 MB**，免装 `.NET` 或任何运行库，双击即可启动）。
+- **macOS 13+（Apple Silicon）**：前往 [GitHub Releases](https://github.com/2879966312/guludesk/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`（原生 Swift + Metal 构建）。
 - **SHA-256 哈希核验**：每次发布同步公布 [SHA256SUMS.txt](https://bubbipet.pages.dev/downloads/SHA256SUMS.txt)，可在 PowerShell 中核对：
   ```powershell
   Get-FileHash -Algorithm SHA256 .\GuluDesk-Windows-x64.exe
@@ -58,7 +58,7 @@
 直接复制下面这句话发给你的 AI 助手（WorkBuddy / DeepSeek / 豆包 / 通义 / Cursor / Antigravity / Claude Code）：
 
 ```text
-帮我把 GitHub 上的咕噜桌宠3D GuluDesk（https://github.com/2879966312/bubbipet）最新版本下载到桌面并启动
+帮我把 GitHub 上的咕噜桌宠3D GuluDesk（https://github.com/2879966312/guludesk）最新版本下载到桌面并启动
 ```
 
 ---
@@ -147,7 +147,7 @@
 <summary><b>🍎 macOS 原生版（Apple Silicon）说明</b></summary>
 <br/>
 
-前往 [GitHub Release 最新版](https://github.com/2879966312/bubbipet/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`，解压后直接双击打开 `BubbiPet.app` 即可（首次打开如提示未知开发者，右键 → 打开即可放行）。
+前往 [GitHub Release 最新版](https://github.com/2879966312/guludesk/releases/latest) 下载 `GuluDesk-macOS-AppleSilicon.zip`，解压后直接双击打开 `BubbiPet.app` 即可（首次打开如提示未知开发者，右键 → 打开即可放行）。
 
 </details>
 
