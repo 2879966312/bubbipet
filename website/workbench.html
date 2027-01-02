@@ -101,6 +101,13 @@ th{color:var(--muted);white-space:nowrap}
 .env-step h4{font-size:15px;margin-bottom:6px}.env-step p{font-size:12.5px;color:var(--muted);line-height:1.7}
 .env-arrow{align-self:center;font-size:22px;font-weight:900;color:var(--coral)}
 .draft-hint{background:var(--green-soft);border:1.5px dashed #8FC7A6;border-radius:14px;padding:12px 16px;font-size:13.5px;line-height:1.8;margin-top:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.alert{border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.75;margin-bottom:16px;border:1.5px solid}
+.alert.bad{background:#FDECEA;border-color:#F0A49C}.alert.good{background:#E6F4EC;border-color:#9BD3AE}.alert.unknown{background:#FFF7E8;border-color:#F4C46A}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1.5px solid var(--border);border-radius:14px;padding:12px;background:#FFFCF7}.kpi b{display:block;font-size:26px;line-height:1.15}.kpi span{font-size:12px;color:var(--muted);font-weight:700}.kpi small{display:block;color:var(--muted);margin-top:3px}
+.bar{height:8px;background:#F1EAE0;border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--coral)}
+.analytics-range.range-on{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -133,8 +140,10 @@ th{color:var(--muted);white-space:nowrap}
   <button class="tab-btn" data-tab="update" onclick="showTab('update')">⬆️ 版本更新</button>
   <button class="tab-btn" data-tab="features" onclick="showTab('features')">🎛️ 功能开关</button>
   <button class="tab-btn" data-tab="publish" onclick="showTab('publish')">🚀 发布</button>
+  <button class="tab-btn" data-tab="analytics" onclick="showTab('analytics');loadAnalytics(analyticsDays)">📈 官网数据</button>
 </div>
 <div id="bind-warn" class="warn hidden"></div>
+<div id="sync-alert" class="alert unknown hidden"></div>
 <p class="muted" id="actor-line" style="margin-bottom:12px"></p>
 
 <!-- 总览 -->
@@ -148,7 +157,8 @@ th{color:var(--muted);white-space:nowrap}
   </div>
   <div class="card"><h3>📍 现在是什么状态？</h3>
     <div class="qa-grid" id="ov-answers" style="margin-top:12px"></div>
-    <div class="grid2" style="margin-top:14px">
+    <div class="grid3" style="margin-top:14px">
+      <div class="env-card"><div class="env-name">🌐 官网正式版 · 用户实际下载的（/updates.json）</div><div id="ov-official"></div></div>
       <div class="env-card"><div class="env-name">🧪 测试环境 · 只有你的测试客户端看到</div><div id="ov-test"></div></div>
       <div class="env-card prod"><div class="env-name">🚀 生产环境 · 所有正式用户看到</div><div id="ov-prod"></div></div>
     </div>
@@ -188,6 +198,22 @@ th{color:var(--muted);white-space:nowrap}
   <div class="card"><h3>🧭 发布流程（照着走）</h3>
     <div class="steps" id="steps" style="margin-top:12px"></div>
     <p class="muted" style="margin-top:10px">顶部状态条的「下一步」按钮会按当前状态自动变成该点的那一步。生产提升有二次确认，发错随时在发布页回滚。</p>
+  </div>
+</div>
+
+<div class="tab-panel hidden" id="tab-analytics">
+  <div class="card" id="analytics-card">
+    <div class="row" style="align-items:center">
+      <h3 style="flex:2;margin:0">📈 官网数据（浏览 · 下载 · 渠道）</h3>
+      <div class="actions" style="flex:0">
+        <button class="btn small analytics-range" data-days="1" onclick="loadAnalytics(1)">今日</button>
+        <button class="btn small analytics-range" data-days="7" onclick="loadAnalytics(7)">近7天</button>
+        <button class="btn small analytics-range" data-days="30" onclick="loadAnalytics(30)">近30天</button>
+        <button class="btn small analytics-range" data-days="90" onclick="loadAnalytics(90)">近90天</button>
+      </div>
+    </div>
+    <div id="analytics-body" class="muted" style="margin-top:10px">加载中…</div>
+    <p class="muted">口径：PV=页面浏览次数；UV=当日独立浏览器（跨天不去重）；下载点击=点了按钮；发起下载=经 /api/download 跳转（不等于下载完成，GitHub 资产实际下载数以 Release 页为准）。发帖链接带 ?utm_source=douyin / xiaohongshu 才能分渠道。</p>
   </div>
 </div>
 
@@ -256,14 +282,14 @@ th{color:var(--muted);white-space:nowrap}
   <div class="card"><h3>⬆️ 客户端版本更新</h3>
     <p class="card-sub"><b>干嘛的：</b>告诉用户桌宠「最新版几号、去哪下载」。<b>用户看到：</b>版本旧就收到更新提示和说明。<b>没发新版不要改</b>，一键导入会自动填好。</p>
     <div class="row">
-      <div><label class="f">最新版本号 <span class="tip">（x.y.z）</span></label><input type="text" id="f-upd-version" placeholder="2.1.0"></div>
+      <div><label class="f">最新版本号 <span class="tip">（x.y.z）</span></label><input type="text" id="f-upd-version" placeholder="2.1.0" oninput="renderEditorWarnings()"></div>
       <div style="flex:2"><label class="f">下载地址 <span class="tip">（https）</span></label><input type="url" id="f-upd-url" placeholder="https://github.com/…/GuluDesk-Windows-x64.exe"></div>
     </div>
     <label class="f">更新说明</label>
     <textarea id="f-upd-notes" rows="3" maxlength="2000" placeholder="例：精修大熊猫和兔子造型，新增…"></textarea>
     <details class="adv"><summary>🔧 高级：安装包校验码 SHA-256（一般不用填）</summary>
       <p class="muted" style="margin:6px 0">防下载包被篡改。填了客户端自动核对；不填不自动安装。发新版让Claude算好填。</p>
-      <input type="text" id="f-upd-sha" class="mono" placeholder="64位十六进制，可留空">
+      <input type="text" id="f-upd-sha" class="mono" placeholder="64位十六进制，可留空" oninput="renderEditorWarnings()"><div id="editor-warnings"></div>
     </details>
   </div>
 </div>
@@ -395,6 +421,111 @@ function renderWizard(){
   $("next-hint").innerHTML = hint;
 }
 
+
+let analyticsDays = 7;
+function officialCard(){
+  if (!state.official) return `<div class="env-ver">拉不到</div><div class="env-meta">没读到 /updates.json（${esc(state.officialError||"未知错误")}），无法核对是否一致，先别凭感觉发布。</div>`;
+  const o = state.official;
+  return `<div class="env-ver">${esc(o.LatestVersion || "（未填）")}</div>
+    <div class="env-meta">校验码 ${o.Sha256 ? "有（"+esc(shortDigest(o.Sha256))+"）" : "<b style='color:var(--red)'>空</b>"} · 云端预设 ${(o.RemotePresets||[]).length} 个<br>
+    下载 <span class="mono">${esc(o.DownloadUrl||"—")}</span></div>`;
+}
+const cmpVer = (a,b) => { const pa=String(a||"0").split(".").map(Number), pb=String(b||"0").split(".").map(Number);
+  for (let i=0;i<3;i++){ if ((pa[i]||0)!==(pb[i]||0)) return (pa[i]||0)-(pb[i]||0); } return 0; };
+// 把一份配置的更新信息与官网正式版逐项比，返回大白话问题清单（空数组=一致）。
+function updateMismatches(cfg){
+  if (!state.official || !cfg) return null;
+  const o = state.official, u = cfg.update || {}, out = [];
+  if (u.latestVersion !== o.LatestVersion) out.push(`客户端版本：配置写 ${u.latestVersion||"（空）"}，官网已是 ${o.LatestVersion}`);
+  if (!u.sha256 && o.Sha256) out.push("校验码：配置里是空的，官网有");
+  else if (u.sha256 && o.Sha256 && u.sha256.toLowerCase() !== o.Sha256.toLowerCase()) out.push("校验码与官网不一致");
+  if ((u.downloadUrl||"") !== (o.DownloadUrl||"")) out.push("下载地址与官网不一致");
+  if ((u.releaseNotes||"") !== (o.ReleaseNotes||"")) out.push("更新说明与官网不一致");
+  return out;
+}
+function renderSyncAlert(){
+  const box = $("sync-alert"); box.classList.remove("hidden");
+  if (!state.official){ box.className = "alert unknown";
+    box.innerHTML = `⚠️ <b>没法核对与官网是否一致</b>：读不到 /updates.json。刷新重试；核对不了时不要提升生产。`; return; }
+  const prodBad = updateMismatches(state.prodConfig), testBad = updateMismatches(state.testConfig);
+  if (prodBad && !prodBad.length && testBad && !testBad.length){ box.className = "alert good";
+    box.innerHTML = `✅ <b>测试、生产都与官网正式版 ${esc(state.official.LatestVersion)} 一致</b>（版本、校验码、下载地址、更新说明全对齐）。`; return; }
+  box.className = "alert bad";
+  const line = (name, bad) => bad === null ? `<li>${name}：还没有已发布配置</li>`
+    : bad.length ? `<li><b>${name}不一致</b>：${bad.map(esc).join("；")}</li>` : `<li>${name}：已一致 ✔</li>`;
+  box.innerHTML = `🚨 <b>配置与官网正式版 ${esc(state.official.LatestVersion)} 不一致</b>——正式用户可能收不到新版更新提示，或拿到对不上的校验信息。
+    <ul style="margin:6px 0 8px 18px">${line("生产配置", prodBad)}${line("测试配置", testBad)}</ul>
+    修法（四步，别跳步）：点下面按钮把官网信息填进编辑器 → 生成新版本 → 发布测试并验收 → 标记通过后提升生产。
+    <div style="margin-top:8px"><button class="btn primary small" onclick="fillFromOfficial()">⬇ 按官网正式版填入编辑器（只填表，不会自动发布）</button></div>`;
+}
+// 四步流程：按当前状态指出下一步该点什么，其余步置灰/打勾。
+function fillFromOfficial(){
+  if (!state.official){ toast("还没读到官网 /updates.json，先点刷新"); return; }
+  if (state.prodConfig && state.pointers.prod) fillEditor(state.prodConfig, `生产 v${state.pointers.prod.version}（更新信息已换成官网正式版）`);
+  const o = state.official;
+  $("f-upd-version").value = o.LatestVersion || "";
+  $("f-upd-url").value = o.DownloadUrl || "";
+  $("f-upd-notes").value = o.ReleaseNotes || "";
+  $("f-upd-sha").value = o.Sha256 || "";
+  if (!$("f-note").value.trim()) $("f-note").value = `对齐官网正式版 ${o.LatestVersion||""}`;
+  renderEditorWarnings(); previewDiff();
+  toast("已填入官网正式版信息并打开变更预览。确认无误后点「生成新版本」，再走发布测试→验收→提升生产。");
+  $("editor-msg").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function editorWarnings(){
+  const w = [], ver = $("f-upd-version").value.trim(), sha = $("f-upd-sha").value.trim(), url = $("f-upd-url").value.trim();
+  if (ver && !/^\d+\.\d+\.\d+$/.test(ver)) w.push("客户端版本格式不对，应是 x.y.z（三段数字）。");
+  if (ver && state.official?.LatestVersion && cmpVer(ver, state.official.LatestVersion) < 0)
+    w.push(`填的 ${ver} 比官网正式版 ${state.official.LatestVersion} 还低，用户不会收到新版提示。`);
+  const prodVer = state.prodConfig?.update?.latestVersion;
+  if (ver && prodVer && cmpVer(ver, prodVer) < 0) w.push(`填的 ${ver} 比生产现在的 ${prodVer} 还低，等于让用户倒退。`);
+  if (ver && !url) w.push("填了版本号但没填下载地址，用户点了更新没地方下载。");
+  if (!sha) w.push("校验码是空的：客户端没法验证安装包完整性，建议填官网的。");
+  else if (!/^[0-9a-fA-F]{64}$/.test(sha)) w.push("校验码不是 64 位十六进制，八成复制错了。");
+  else if (state.official?.Sha256 && sha.toLowerCase() !== state.official.Sha256.toLowerCase())
+    w.push("校验码与官网正式版的不一样，确认不是复制了旧包的。");
+  return w;
+}
+function renderEditorWarnings(){
+  const w = editorWarnings();
+  $("editor-warnings").innerHTML = w.length
+    ? `<div class="warn" style="margin-top:10px">⚠️ ${w.map(esc).join("<br>⚠️ ")}</div>` : "";
+}
+
+
+async function loadAnalytics(days){
+  analyticsDays = days || analyticsDays;
+  document.querySelectorAll(".analytics-range").forEach(b=>b.classList.toggle("range-on", Number(b.dataset.days)===analyticsDays));
+  const box = $("analytics-body");
+  try {
+    const a = (await api(`/api/admin/analytics?days=${analyticsDays}`)).analytics;
+    if (!a.available){ box.innerHTML = `⚠️ 数据暂不可用：${esc(a.reason||"")}。先确认 Cloudflare Pages 已绑定 D1（变量名 DB），官网已加载 /analytics-beacon.js。`; return; }
+    const s=a.summary, t=a.todaySummary;
+    const kpi=(label,val,sub)=>`<div class="kpi"><span>${label}</span><b>${Number(val||0).toLocaleString()}</b><small>${sub}</small></div>`;
+    const maxPv=Math.max(1,...a.daily.map(d=>Number(d.pv||0)));
+    const daily=a.daily.length?a.daily.map(d=>`<tr><td>${esc(d.day)}</td><td>${d.pv||0}</td><td>${d.uv||0}</td><td>${d.downloadClicks||0}</td><td>${d.downloadStarts||0}</td><td><div class="bar"><i style="width:${Math.round(Number(d.pv||0)/maxPv*100)}%"></i></div></td></tr>`).join(""):`<tr><td colspan="6" class="muted">这段时间还没有埋点数据。先自己打开官网并点一次下载，再刷新这里验证。</td></tr>`;
+    const channels=a.channels.length?a.channels.map(c=>`<tr><td><b>${esc(c.utm||"direct")}</b><br><span class="muted">${esc([c.utm_medium,c.utm_campaign].filter(Boolean).join(" / "))}</span></td><td>${c.pv||0}</td><td>${c.uv||0}</td><td>${c.downloads||0}</td><td>${c.uv?Math.round((c.uniqueDownloaders||0)/c.uv*1000)/10:0}%</td></tr>`).join(""):`<tr><td colspan="5" class="muted">暂无渠道数据</td></tr>`;
+    const downloads=a.downloads.length?a.downloads.map(d=>`<tr><td>${esc(d.platform||"未标注")}</td><td>${esc(d.version||"—")}</td><td>${esc(d.placement||"—")}</td><td>${d.event==="download_start"?"发起下载":"下载点击"}</td><td>${d.cnt||0}</td></tr>`).join(""):`<tr><td colspan="5" class="muted">暂无下载记录</td></tr>`;
+    const recent=a.recent.length?a.recent.map(r=>`<tr><td>${fmtTime(r.ts)}</td><td><span class="pill gray">${esc(r.event)}</span></td><td>${esc(r.label||r.placement||"—")}</td><td>${esc(r.utm||"direct")}</td><td>${esc(r.device||"")} ${esc(r.country||"")}</td></tr>`).join(""):`<tr><td colspan="5" class="muted">暂无事件</td></tr>`;
+    box.innerHTML=`
+      <div class="kpis">
+        ${kpi("浏览 PV",s.pv,`今日 ${t.pv||0}`)}${kpi("访客 UV",s.uv,`今日 ${t.uv||0}`)}
+        ${kpi("下载点击",s.downloadClicks,`今日 ${t.downloadClicks||0} · 发起 ${s.downloadStarts||0}`)}
+        ${kpi("下载转化率",s.downloadConversionPct+"%",`独立下载者 ${s.uniqueDownloaders||0} / UV`)}
+        ${kpi("看到下载区",s.downloadSectionViews,`今日 ${t.downloadSectionViews||0}`)}
+        ${kpi("AI 安装复制",s.aiCopy,"复制安装话术次数")}${kpi("试玩萌宠",s.petTries,"点萌宠卡次数")}
+        ${kpi("照片/皮肤",Number(s.photoPicks||0)+Number(s.skinSaves||0),`选照片 ${s.photoPicks||0} · 保存皮肤 ${s.skinSaves||0}`)}
+      </div>
+      <div class="grid2">
+        <div><h3>每日趋势</h3><div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>PV</th><th>UV</th><th>下载点击</th><th>发起</th><th></th></tr></thead><tbody>${daily}</tbody></table></div></div>
+        <div><h3>渠道归因（抖音/小红书靠 utm_source）</h3><div style="overflow-x:auto"><table><thead><tr><th>渠道</th><th>PV</th><th>UV</th><th>下载</th><th>转化</th></tr></thead><tbody>${channels}</tbody></table></div></div>
+        <div><h3>下载明细（平台/版本/位置）</h3><div style="overflow-x:auto"><table><thead><tr><th>平台</th><th>版本</th><th>位置</th><th>类型</th><th>次数</th></tr></thead><tbody>${downloads}</tbody></table></div></div>
+        <div><h3>最近事件</h3><div style="overflow-x:auto"><table><thead><tr><th>时间</th><th>事件</th><th>标签</th><th>渠道</th><th>设备</th></tr></thead><tbody>${recent}</tbody></table></div></div>
+      </div>`;
+  } catch(e){ box.innerHTML = `⚠️ 数据加载失败：${esc(e.message)}。配置发布不受影响；部署时确认 functions/api/admin/analytics.js 与 D1 绑定 DB 已上线。`; }
+}
+
+
 async function refreshAll(){
   const [ov, vs, ops] = await Promise.all([
     api("/api/admin/overview"), api("/api/admin/versions?limit=50"), api("/api/admin/operations?limit=50"),
@@ -413,7 +544,11 @@ async function refreshAll(){
   state.prodConfig = state.testConfig = null;
   if (ov.pointers.prod) try { state.prodConfig = (await api(`/api/admin/version-content?version=${ov.pointers.prod.version}&source=prod`)).envelope.config; } catch {}
   if (ov.pointers.test) try { state.testConfig = (await api(`/api/admin/version-content?version=${ov.pointers.test.version}&source=test`)).envelope.config; } catch {}
-  renderOverview();
+  state.official = null; state.officialError = null;
+  try { const r = await fetch("/updates.json", {cache:"no-store"}); if (!r.ok) throw new Error("HTTP " + r.status); state.official = await r.json(); }
+  catch(e){ state.officialError = e.message; }
+  $("ov-official").innerHTML = officialCard();
+  renderOverview(); renderSyncAlert(); renderEditorWarnings(); loadAnalytics(analyticsDays);
 }
 
 const STATUS = {draft:["已生成，未发布","gray"], test_published:["已发测试，等你确认","amber"], test_passed:["你已确认，可上生产","green"], prod_published:["已上生产","green"], creating:["创建中","amber"], failed:["创建失败","gray"]};

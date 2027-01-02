@@ -2,6 +2,7 @@
 import { authenticate } from "./auth.js";
 import { createService } from "./service.js";
 import { json, errorResponse, readJsonBody } from "./http.js";
+import { analyticsSummary } from "./analytics.js";
 
 async function admin(context, fn) {
   try {
@@ -57,3 +58,5 @@ export async function handleClientConfig(context) {
     return res;
   }
 }
+
+export const handleAnalytics = (c) => admin(c, async () => ({ analytics: await analyticsSummary(c.env, q(c, "days")) }));

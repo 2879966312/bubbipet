@@ -105,7 +105,7 @@
         </h1>
         <p data-en="Watch it chase your cursor and leave tiny paw prints with every click.">鼠标一动，它就追。轻轻一点，它也跟着按下一枚小爪印。</p>
         <div class="hero-cta-row">
-          <a class="pill lg pill-ink win-download" href="./downloads/GuluDesk-Windows-x64.exe?v=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
+          <a class="pill lg pill-ink win-download" href="/api/download?platform=windows&placement=hero&version=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
           <button class="yarn-button" onclick="tossYarn()" data-en="Toss some yarn">扔个毛线球</button>
         </div>
         <small><a href="#mac-download" data-en="Get the macOS app · Apple Silicon ↓">下载 macOS 版 · Apple Silicon ↓</a></small>
@@ -283,7 +283,7 @@
     </div>
   </section>
 
-  <section class="dl-sec" id="download">
+  <section class="dl-sec" id="download" data-track-section="download">
     <div class="wrap">
       <h2 class="sec-h" data-en="Bring your pet home">把小跟班带回桌面</h2>
       <p class="sec-p" data-en="Choose the version for your computer.">选一个适合你电脑的版本。</p>
@@ -299,7 +299,7 @@
             </div>
           </div>
           <p data-en="As an independent developer, we have not yet purchased a commercial code signing certificate. If Windows SmartScreen shows Windows protected your PC or Unknown publisher on first launch, click More info → Run anyway. You can verify the SHA-256 checksum above.">独立开发暂未购买商业代码签名证书。首次打开如 Windows SmartScreen 提示“Windows 已保护你的电脑”或“未知发布者”，请点击“更多信息 → 仍要运行”，也可核对上方 SHA-256 校验值。</p>
-          <a class="pill pill-gold win-download" href="./downloads/GuluDesk-Windows-x64.exe?v=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
+          <a class="pill pill-gold win-download" href="/api/download?platform=windows&placement=download&version=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
         </div>
         <div class="plat-card" id="mac-download">
           <div>
@@ -312,7 +312,7 @@
               <a href="#wall" data-en="Design online">网页换装</a>
             </div>
           </div>
-          <a class="pill pill-ink mac-download" href="https://github.com/2879966312/guludesk/releases/download/v2.1.1/GuluDesk-macOS-AppleSilicon.zip" download="GuluDesk-macOS-AppleSilicon.zip" data-en="Free for macOS">免费下载 macOS 版</a>
+          <a class="pill pill-ink mac-download" href="/api/download?platform=mac&placement=download&version=2.1.1" download="GuluDesk-macOS-AppleSilicon.zip" data-en="Free for macOS">免费下载 macOS 版</a>
         </div>
         <div class="plat-card">
           <div>
@@ -362,7 +362,7 @@
   <section class="closing">
     <div class="wrap">
       <h2 data-en="See you on the desktop.">那就，桌面见。</h2>
-      <a class="pill lg pill-ink win-download" href="./downloads/GuluDesk-Windows-x64.exe?v=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
+      <a class="pill lg pill-ink win-download" href="/api/download?platform=windows&placement=footer&version=2.1.1" download="GuluDesk-Windows-x64.exe" data-en="Free for Windows">免费下载 Windows 版</a>
     </div>
   </section>
 
@@ -1120,42 +1120,6 @@
     renderUI();
     requestAnimationFrame(tick);
   </script>
-  <!-- Lightweight Privacy-Friendly Cloudflare D1 Analytics Beacon -->
-  <script>
-    (function () {
-      try {
-        const sidKey = "bubbi_sid_" + new Date().toISOString().slice(0, 10);
-        let sid = "";
-        try { sid = localStorage.getItem(sidKey) || ""; if (!sid) { sid = Math.random().toString(36).slice(2, 12); localStorage.setItem(sidKey, sid); } } catch (_) { sid = "anon"; }
-        const qp = new URLSearchParams(location.search);
-        const utm = (qp.get("utm_source") || qp.get("from") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 48);
-        const ref = (document.referrer || "").slice(0, 120);
-        window.bubbiTrack = function (event, label) {
-          try {
-            const payload = JSON.stringify({ event, label: String(label || ""), utm, ref, sid });
-            if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([payload], { type: "application/json" }));
-            else fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
-          } catch (_) {}
-        };
-        window.bubbiTrack("page_view", location.hash || "/");
-        document.addEventListener("click", function (e) {
-          const a = e.target.closest("a[download], a[href*='GuluDesk-Windows'], a[href*='BubbiPet-Windows'], a[href*='releases/latest']");
-          if (a) { window.bubbiTrack("download_click", a.getAttribute("download") || a.textContent.trim().slice(0, 40)); return; }
-          const card = e.target.closest("#skin-wall .skin-card");
-          if (card) {
-            const nm = (card.querySelector(".skin-name, .sk-name") || card).textContent.trim().slice(0, 40);
-            window.bubbiTrack(card.dataset.hiddenPet === "capybara" ? "hidden_capybara_click" : "pet_try_3d", nm);
-            return;
-          }
-          const btn = e.target.closest("button");
-          if (!btn) return;
-          const oc = btn.getAttribute("onclick") || "";
-          if (oc.includes("copyQuickInstall")) window.bubbiTrack("ai_prompt_copy", "ai_install");
-          else if (oc.includes("demoPawClick")) window.bubbiTrack("paw_test_click", oc.includes("true") ? "right_blue" : "left_pink");
-          else if (oc.includes("tossYarn")) window.bubbiTrack("yarn_toss", "yarn");
-        }, true);
-      } catch (_) {}
-    })();
-  </script>
+  <script src="/analytics-beacon.js" defer></script>
 </body>
 </html>
